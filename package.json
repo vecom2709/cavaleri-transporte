@@ -1,0 +1,10 @@
+{
+  "name": "cavaleri-website",
+  "private": true,
+  "description": "Cavaleri S.r.l. – Website 2.0 (Funktion für Angebotsanfragen)",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0",
+    "nodemailer": "^10.6.0"
+  }
+}

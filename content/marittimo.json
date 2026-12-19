@@ -1,0 +1,577 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Collegamenti marittimi Sicilia – continente | Trasporto merci via mare | Cavaleri",
+   "descrizione": "Trasporto merci via mare tra Sicilia e continente: rotte navali da Genova, Ravenna, Livorno, Civitavecchia e Napoli. Carichi assicurati e mezzi televigilati h24."
+  },
+  "hero": {
+   "immagine": "mare-traghetto",
+   "eyebrow": "Collegamenti marittimi",
+   "titolo": "Il ponte logistico tra Sicilia e continente",
+   "testo": "Le nostre merci attraversano il Mediterraneo: dai porti del continente alla Sicilia e ritorno, con la prosecuzione su strada fino al cliente."
+  },
+  "intro": {
+   "titolo": "Il mare come strada principale",
+   "testi": [
+    "Gli automezzi Cavaleri viaggiano soprattutto via mare, sfruttando le rotte navali da Genova, Ravenna, Livorno, Civitavecchia e Napoli, dirette per la Sicilia.",
+    "Un percorso che l'azienda conosce da sempre: già nel 1976 il fondatore Giovanni Cavaleri attraversava per la prima volta lo Stretto di Messina. Oggi le merci viaggiano coperte da assicurazione e tutti gli automezzi sono televigilati 24 ore su 24."
+   ]
+  },
+  "mappa": {
+   "titolo": "I porti dei nostri collegamenti",
+   "istruzione": "Seleziona un porto",
+   "nota": "Tracciati schematici delle rotte, a scopo illustrativo.",
+   "sede": "Sede Cavaleri – Caltanissetta",
+   "legenda_rotta": "Rotta via mare",
+   "legenda_porto": "Porto di imbarco",
+   "legenda_astre": "Piattaforma logistica Astre",
+   "destinazione": "Destinazione",
+   "destinazione_testo": "Sicilia",
+   "mare_label": "Mare"
+  },
+  "porti": [
+   {
+    "id": "genova",
+    "nome": "Genova",
+    "regione": "Liguria",
+    "mare": "Mar Ligure",
+    "lat": 44.405,
+    "lng": 8.93,
+    "arrivo": "nord",
+    "via": [
+     [
+      9.35,
+      43.4
+     ],
+     [
+      10.1,
+      42.35
+     ],
+     [
+      11.9,
+      40.2
+     ],
+     [
+      13.25,
+      38.35
+     ]
+    ],
+    "testo": "Dal porto di Genova, collegamento via mare con la Sicilia per i mezzi e i semirimorchi Cavaleri. All'arrivo la merce prosegue su strada fino alla destinazione."
+   },
+   {
+    "id": "livorno",
+    "nome": "Livorno",
+    "regione": "Toscana",
+    "mare": "Mar Ligure",
+    "lat": 43.55,
+    "lng": 10.3,
+    "arrivo": "nord",
+    "via": [
+     [
+      10.75,
+      42.6
+     ],
+     [
+      11.4,
+      41.3
+     ],
+     [
+      12.6,
+      39.7
+     ],
+     [
+      13.45,
+      38.35
+     ]
+    ],
+    "testo": "Dal porto di Livorno, collegamento via mare con la Sicilia. All'arrivo la merce prosegue su strada fino alla destinazione."
+   },
+   {
+    "id": "civitavecchia",
+    "nome": "Civitavecchia",
+    "regione": "Lazio",
+    "mare": "Mar Tirreno",
+    "lat": 42.09,
+    "lng": 11.79,
+    "arrivo": "nord",
+    "via": [
+     [
+      12.2,
+      41.2
+     ],
+     [
+      13.0,
+      39.9
+     ],
+     [
+      13.65,
+      38.35
+     ]
+    ],
+    "testo": "Dal porto di Civitavecchia, collegamento via mare con la Sicilia per i trasporti da e per il Centro Italia."
+   },
+   {
+    "id": "napoli",
+    "nome": "Napoli",
+    "regione": "Campania",
+    "mare": "Mar Tirreno",
+    "lat": 40.84,
+    "lng": 14.26,
+    "arrivo": "nord",
+    "via": [
+     [
+      14.05,
+      40.62
+     ],
+     [
+      14.0,
+      39.6
+     ],
+     [
+      13.85,
+      38.35
+     ]
+    ],
+    "testo": "Dal porto di Napoli, collegamento via mare con la Sicilia per le merci del Mezzogiorno e del Centro-Sud."
+   },
+   {
+    "id": "ravenna",
+    "nome": "Ravenna",
+    "regione": "Emilia-Romagna",
+    "mare": "Mar Adriatico",
+    "lat": 44.42,
+    "lng": 12.2,
+    "arrivo": "est",
+    "via": [
+     [
+      13.25,
+      44.1
+     ],
+     [
+      14.5,
+      43.15
+     ],
+     [
+      15.75,
+      42.35
+     ],
+     [
+      17.6,
+      41.3
+     ],
+     [
+      18.85,
+      39.95
+     ],
+     [
+      17.9,
+      38.9
+     ],
+     [
+      16.6,
+      37.6
+     ],
+     [
+      15.35,
+      37.45
+     ]
+    ],
+    "testo": "Dal porto di Ravenna, sull'Adriatico, collegamento via mare con la Sicilia per le merci del Nord-Est e dell'Emilia-Romagna."
+   }
+  ],
+  "piattaforme": [
+   {
+    "nome": "Interporto di Bentivoglio",
+    "luogo": "Bologna",
+    "lat": 44.63,
+    "lng": 11.42
+   },
+   {
+    "nome": "Interporto di Maddaloni",
+    "luogo": "Caserta",
+    "lat": 41.04,
+    "lng": 14.38
+   }
+  ],
+  "processo": {
+   "eyebrow": "Come funziona",
+   "titolo": "Dal ritiro alla consegna",
+   "passi": [
+    {
+     "icona": "ritiro",
+     "titolo": "Ritiro",
+     "testo": "Ritiriamo la merce presso il mittente con il mezzo adatto al carico."
+    },
+    {
+     "icona": "carico",
+     "titolo": "Carico",
+     "testo": "Carico, verifica e messa in sicurezza della merce sul semirimorchio."
+    },
+    {
+     "icona": "porto",
+     "titolo": "Porto",
+     "testo": "Il mezzo raggiunge il porto di imbarco e sale a bordo della nave."
+    },
+    {
+     "icona": "nave",
+     "titolo": "Traversata",
+     "testo": "La merce attraversa il mare coperta da assicurazione, con il mezzo televigilato."
+    },
+    {
+     "icona": "approdo",
+     "titolo": "Porto di arrivo",
+     "testo": "Sbarco nel porto di destinazione e ripresa del viaggio su strada."
+    },
+    {
+     "icona": "consegna",
+     "titolo": "Consegna",
+     "testo": "Consegna al cliente, con assistenza in tutte le fasi del trasporto."
+    }
+   ]
+  },
+  "galleria": {
+   "eyebrow": "Dal porto alla strada",
+   "titolo": "Il viaggio delle merci",
+   "immagini": [
+    {
+     "img": "scania-imbarco",
+     "didascalia": "Un trattore Cavaleri accanto alla nave in porto"
+    },
+    {
+     "img": "gallery-11",
+     "didascalia": "Semirimorchio Cavaleri in banchina, pronto per l'imbarco"
+    },
+    {
+     "img": "mare-porto",
+     "didascalia": "Imbarco dei semirimorchi sulla nave Ro-Ro"
+    },
+    {
+     "img": "mare-stiva",
+     "didascalia": "Mezzi fissati nel ponte garage durante la traversata"
+    },
+    {
+     "img": "mare-traghetto",
+     "didascalia": "Nave Ro-Ro in navigazione sul Mediterraneo"
+    },
+    {
+     "img": "ribaltabili-toscana",
+     "didascalia": "Sul continente il viaggio prosegue su strada"
+    }
+   ]
+  },
+  "vantaggi": {
+   "titolo": "Perché scegliere il mare con Cavaleri",
+   "voci": [
+    {
+     "icona": "scudo",
+     "titolo": "Merce assicurata",
+     "testo": "I nostri carichi viaggiano con copertura assicurativa all risk."
+    },
+    {
+     "icona": "radar",
+     "titolo": "Mezzi televigilati h24",
+     "testo": "Tutti gli automezzi sono televigilati 24 ore su 24, anche durante la traversata."
+    },
+    {
+     "icona": "cuffie",
+     "titolo": "Un unico referente",
+     "testo": "Ti assistiamo in tutte le fasi: ritiro, imbarco, traversata e consegna."
+    }
+   ]
+  },
+  "cta": {
+   "titolo": "Devi spedire tra Sicilia e continente?",
+   "testo": "Indicaci porto di partenza o destinazione e la tipologia di merce: prepariamo il tuo preventivo."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Seeverbindungen Sizilien – Festland | Gütertransport per Schiff | Cavaleri",
+   "descrizione": "Gütertransport per Schiff zwischen Sizilien und dem Festland: Schiffsrouten von Genua, Ravenna, Livorno, Civitavecchia und Neapel. Versicherte Ladungen, Fahrzeuge rund um die Uhr überwacht."
+  },
+  "hero": {
+   "eyebrow": "Seeverbindungen",
+   "titolo": "Die logistische Brücke zwischen Sizilien und dem Festland",
+   "testo": "Unsere Waren überqueren das Mittelmeer: von den Häfen des Festlands nach Sizilien und zurück, mit der Weiterfahrt auf der Straße bis zum Kunden."
+  },
+  "intro": {
+   "titolo": "Das Meer als wichtigste Straße",
+   "testi": [
+    "Die Fahrzeuge von Cavaleri reisen vor allem über das Meer und nutzen die Schiffsrouten von Genua, Ravenna, Livorno, Civitavecchia und Neapel nach Sizilien.",
+    "Ein Weg, den das Unternehmen seit jeher kennt: Bereits 1976 überquerte Gründer Giovanni Cavaleri zum ersten Mal die Straße von Messina. Heute reisen die Waren versichert, und alle Fahrzeuge werden rund um die Uhr überwacht."
+   ]
+  },
+  "mappa": {
+   "titolo": "Die Häfen unserer Verbindungen",
+   "istruzione": "Hafen auswählen",
+   "nota": "Schematische Darstellung der Routen, zur Veranschaulichung.",
+   "sede": "Sitz Cavaleri – Caltanissetta",
+   "legenda_rotta": "Seeroute",
+   "legenda_porto": "Einschiffungshafen",
+   "legenda_astre": "Astre-Logistikplattform",
+   "destinazione": "Ziel",
+   "destinazione_testo": "Sizilien",
+   "mare_label": "Meer"
+  },
+  "porti": [
+   {
+    "nome": "Genua",
+    "regione": "Ligurien",
+    "mare": "Ligurisches Meer",
+    "testo": "Vom Hafen Genua aus Seeverbindung nach Sizilien für die Fahrzeuge und Auflieger von Cavaleri. Nach der Ankunft geht die Ware auf der Straße weiter bis zum Ziel."
+   },
+   {
+    "nome": "Livorno",
+    "regione": "Toskana",
+    "mare": "Ligurisches Meer",
+    "testo": "Vom Hafen Livorno aus Seeverbindung nach Sizilien. Nach der Ankunft geht die Ware auf der Straße weiter bis zum Ziel."
+   },
+   {
+    "nome": "Civitavecchia",
+    "regione": "Latium",
+    "mare": "Tyrrhenisches Meer",
+    "testo": "Vom Hafen Civitavecchia aus Seeverbindung nach Sizilien für Transporte von und nach Mittelitalien."
+   },
+   {
+    "nome": "Neapel",
+    "regione": "Kampanien",
+    "mare": "Tyrrhenisches Meer",
+    "testo": "Vom Hafen Neapel aus Seeverbindung nach Sizilien für Waren aus Süd- und Mittelitalien."
+   },
+   {
+    "nome": "Ravenna",
+    "regione": "Emilia-Romagna",
+    "mare": "Adria",
+    "testo": "Vom Hafen Ravenna an der Adria aus Seeverbindung nach Sizilien für Waren aus Nordostitalien und der Emilia-Romagna."
+   }
+  ],
+  "piattaforme": [
+   {
+    "luogo": "Bologna"
+   },
+   {
+    "luogo": "Caserta"
+   }
+  ],
+  "processo": {
+   "eyebrow": "So funktioniert es",
+   "titolo": "Von der Abholung bis zur Zustellung",
+   "passi": [
+    {
+     "titolo": "Abholung",
+     "testo": "Wir holen die Ware beim Versender mit dem passenden Fahrzeug ab."
+    },
+    {
+     "titolo": "Verladung",
+     "testo": "Verladen, Prüfen und Sichern der Ware auf dem Auflieger."
+    },
+    {
+     "titolo": "Hafen",
+     "testo": "Das Fahrzeug erreicht den Einschiffungshafen und fährt an Bord."
+    },
+    {
+     "titolo": "Überfahrt",
+     "testo": "Die Ware überquert versichert das Meer, das Fahrzeug wird überwacht."
+    },
+    {
+     "titolo": "Zielhafen",
+     "testo": "Ausschiffung im Zielhafen, Weiterfahrt auf der Straße."
+    },
+    {
+     "titolo": "Zustellung",
+     "testo": "Zustellung beim Kunden – mit Betreuung in allen Phasen des Transports."
+    }
+   ]
+  },
+  "galleria": {
+   "eyebrow": "Vom Hafen auf die Straße",
+   "titolo": "Die Reise der Waren",
+   "immagini": [
+    {
+     "didascalia": "Eine Cavaleri-Zugmaschine im Hafen neben dem Schiff"
+    },
+    {
+     "didascalia": "Cavaleri-Auflieger am Kai, bereit zur Einschiffung"
+    },
+    {
+     "didascalia": "Verladung der Auflieger auf das Ro-Ro-Schiff"
+    },
+    {
+     "didascalia": "Gesicherte Fahrzeuge auf dem Fahrzeugdeck während der Überfahrt"
+    },
+    {
+     "didascalia": "Ro-Ro-Schiff auf dem Mittelmeer"
+    },
+    {
+     "didascalia": "Auf dem Festland geht die Reise auf der Straße weiter"
+    }
+   ]
+  },
+  "vantaggi": {
+   "titolo": "Warum mit Cavaleri über das Meer",
+   "voci": [
+    {
+     "titolo": "Versicherte Ware",
+     "testo": "Unsere Ladungen sind mit einer All-Risk-Versicherung gedeckt."
+    },
+    {
+     "titolo": "Überwachung rund um die Uhr",
+     "testo": "Alle Fahrzeuge werden rund um die Uhr überwacht – auch während der Überfahrt."
+    },
+    {
+     "titolo": "Ein Ansprechpartner",
+     "testo": "Wir betreuen Sie in allen Phasen: Abholung, Einschiffung, Überfahrt und Zustellung."
+    }
+   ]
+  },
+  "cta": {
+   "titolo": "Versand zwischen Sizilien und dem Festland?",
+   "testo": "Nennen Sie uns Abgangs- oder Zielhafen und die Warenart – wir erstellen Ihr Angebot."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Sea connections Sicily – mainland Italy | Freight by sea | Cavaleri",
+   "descrizione": "Freight transport by sea between Sicily and mainland Italy: shipping routes from Genoa, Ravenna, Livorno, Civitavecchia and Naples. Insured loads and vehicles monitored 24/7."
+  },
+  "hero": {
+   "eyebrow": "Sea connections",
+   "titolo": "The logistics bridge between Sicily and the mainland",
+   "testo": "Our goods cross the Mediterranean: from mainland ports to Sicily and back, continuing by road all the way to the customer."
+  },
+  "intro": {
+   "titolo": "The sea as our main road",
+   "testi": [
+    "Cavaleri vehicles travel mainly by sea, using the shipping routes from Genoa, Ravenna, Livorno, Civitavecchia and Naples to Sicily.",
+    "A route the company has always known: back in 1976 founder Giovanni Cavaleri crossed the Strait of Messina for the first time. Today goods travel insured and all vehicles are monitored around the clock."
+   ]
+  },
+  "mappa": {
+   "titolo": "The ports of our connections",
+   "istruzione": "Select a port",
+   "nota": "Schematic route lines, for illustration.",
+   "sede": "Cavaleri head office – Caltanissetta",
+   "legenda_rotta": "Sea route",
+   "legenda_porto": "Port of departure",
+   "legenda_astre": "Astre logistics platform",
+   "destinazione": "Destination",
+   "destinazione_testo": "Sicily",
+   "mare_label": "Sea"
+  },
+  "porti": [
+   {
+    "nome": "Genoa",
+    "regione": "Liguria",
+    "mare": "Ligurian Sea",
+    "testo": "From the port of Genoa, sea connection to Sicily for Cavaleri vehicles and semi-trailers. On arrival the goods continue by road to their destination."
+   },
+   {
+    "nome": "Livorno",
+    "regione": "Tuscany",
+    "mare": "Ligurian Sea",
+    "testo": "From the port of Livorno, sea connection to Sicily. On arrival the goods continue by road to their destination."
+   },
+   {
+    "nome": "Civitavecchia",
+    "regione": "Lazio",
+    "mare": "Tyrrhenian Sea",
+    "testo": "From the port of Civitavecchia, sea connection to Sicily for transport to and from central Italy."
+   },
+   {
+    "nome": "Naples",
+    "regione": "Campania",
+    "mare": "Tyrrhenian Sea",
+    "testo": "From the port of Naples, sea connection to Sicily for goods from southern and central Italy."
+   },
+   {
+    "nome": "Ravenna",
+    "regione": "Emilia-Romagna",
+    "mare": "Adriatic Sea",
+    "testo": "From the port of Ravenna on the Adriatic, sea connection to Sicily for goods from north-eastern Italy and Emilia-Romagna."
+   }
+  ],
+  "piattaforme": [
+   {
+    "luogo": "Bologna"
+   },
+   {
+    "luogo": "Caserta"
+   }
+  ],
+  "processo": {
+   "eyebrow": "How it works",
+   "titolo": "From collection to delivery",
+   "passi": [
+    {
+     "titolo": "Collection",
+     "testo": "We collect the goods from the sender with the vehicle best suited to the load."
+    },
+    {
+     "titolo": "Loading",
+     "testo": "Loading, checking and securing the goods on the semi-trailer."
+    },
+    {
+     "titolo": "Port",
+     "testo": "The vehicle reaches the port of departure and boards the ship."
+    },
+    {
+     "titolo": "Crossing",
+     "testo": "The goods cross the sea insured, with the vehicle monitored."
+    },
+    {
+     "titolo": "Port of arrival",
+     "testo": "Unloading at the destination port and onward journey by road."
+    },
+    {
+     "titolo": "Delivery",
+     "testo": "Delivery to the customer, with assistance at every stage of transport."
+    }
+   ]
+  },
+  "galleria": {
+   "eyebrow": "From port to road",
+   "titolo": "The journey of your goods",
+   "immagini": [
+    {
+     "didascalia": "A Cavaleri tractor unit at the port next to the ship"
+    },
+    {
+     "didascalia": "Cavaleri semi-trailer on the quay, ready for boarding"
+    },
+    {
+     "didascalia": "Semi-trailers boarding the Ro-Ro ship"
+    },
+    {
+     "didascalia": "Vehicles secured on the garage deck during the crossing"
+    },
+    {
+     "didascalia": "Ro-Ro ship sailing the Mediterranean"
+    },
+    {
+     "didascalia": "On the mainland the journey continues by road"
+    }
+   ]
+  },
+  "vantaggi": {
+   "titolo": "Why go by sea with Cavaleri",
+   "voci": [
+    {
+     "titolo": "Insured goods",
+     "testo": "Our loads travel with all-risk insurance cover."
+    },
+    {
+     "titolo": "Vehicles monitored 24/7",
+     "testo": "All vehicles are monitored around the clock, during the crossing too."
+    },
+    {
+     "titolo": "One point of contact",
+     "testo": "We assist you at every stage: collection, boarding, crossing and delivery."
+    }
+   ]
+  },
+  "cta": {
+   "titolo": "Shipping between Sicily and the mainland?",
+   "testo": "Tell us your port of departure or destination and the type of goods – we will prepare your quote."
+  }
+ }
+}

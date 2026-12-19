@@ -1,0 +1,15 @@
+dist/
+node_modules/
+.netlify/
+_anfragen_lokal/
+media/_vorschau.zip
+media/_pruefung.jpg
+media/_bilder_log.txt
+media/_bilder_err.txt
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+_pruefung/
+media/originali/catalogo/
+media/kie/*.png

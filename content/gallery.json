@@ -1,0 +1,722 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Gallery – foto della flotta, dei trasporti e del deposito | Cavaleri",
+   "descrizione": "Un'ampia fotogallery della Cavaleri S.r.l. e di alcuni dei servizi svolti dal nostro personale qualificato: flotta, trasporti, imbarchi, deposito e materiale edile."
+  },
+  "hero": {
+   "immagine": "gallery-01",
+   "eyebrow": "Gallery",
+   "titolo": "Cavaleri in immagini",
+   "testo": "Un'ampia fotogallery della Cavaleri S.r.l. e di alcuni dei servizi posti in essere dal nostro personale qualificato."
+  },
+  "categorie": {
+   "tutti": "Tutti",
+   "azienda": "Azienda",
+   "flotta": "Flotta",
+   "trasporti": "Trasporti",
+   "marittimo": "Trasporto marittimo",
+   "carico": "Carico e scarico",
+   "legname": "Legname",
+   "edilizia": "Materiali edili",
+   "deposito": "Deposito",
+   "storia": "Storia",
+   "altre": "Altre"
+  },
+  "immagini": [
+   {
+    "img": "flotta-scania",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Trattori Scania della flotta Cavaleri"
+   },
+   {
+    "img": "flotta-schierata",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Trattori Scania schierati sul piazzale"
+   },
+   {
+    "img": "gallery-01",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Trattori stradali in fila, con la scritta «Giovanni»"
+   },
+   {
+    "img": "gallery-13",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Due trattori stradali Cavaleri"
+   },
+   {
+    "img": "gallery-16",
+    "cat": [
+     "azienda",
+     "flotta"
+    ],
+    "didascalia": "Trattore stradale davanti agli uffici"
+   },
+   {
+    "img": "gallery-17",
+    "cat": [
+     "flotta",
+     "deposito"
+    ],
+    "didascalia": "Semirimorchi Cavaleri sul piazzale"
+   },
+   {
+    "img": "gallery-18",
+    "cat": [
+     "flotta",
+     "carico"
+    ],
+    "didascalia": "Pianale carico di materiale edile"
+   },
+   {
+    "img": "trasporti-fila",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Trattori stradali allineati"
+   },
+   {
+    "img": "flotta-fila",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "La flotta sul piazzale"
+   },
+   {
+    "img": "trasporti-8",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Semirimorchio centinato"
+   },
+   {
+    "img": "trasporti-12",
+    "cat": [
+     "flotta",
+     "trasporti"
+    ],
+    "didascalia": "Trattore con semirimorchio centinato"
+   },
+   {
+    "img": "rimorchio-krone",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Semirimorchio centinato con il logo Cavaleri"
+   },
+   {
+    "img": "rimorchio-kogel",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Semirimorchio centinato con il logo Cavaleri"
+   },
+   {
+    "img": "daf-piazzale",
+    "cat": [
+     "flotta"
+    ],
+    "didascalia": "Trattore stradale sul piazzale"
+   },
+   {
+    "img": "scania-aeroporto",
+    "cat": [
+     "flotta",
+     "altre"
+    ],
+    "didascalia": "Trattore Scania Cavaleri"
+   },
+   {
+    "img": "ribaltabile",
+    "cat": [
+     "flotta",
+     "trasporti"
+    ],
+    "didascalia": "Trattore Scania con semirimorchio ribaltabile"
+   },
+   {
+    "img": "ribaltabili-toscana",
+    "cat": [
+     "trasporti"
+    ],
+    "didascalia": "Ribaltabili Cavaleri in viaggio"
+   },
+   {
+    "img": "scania-imbarco",
+    "cat": [
+     "marittimo"
+    ],
+    "didascalia": "Trattore Cavaleri in porto, accanto alla nave"
+   },
+   {
+    "img": "gallery-11",
+    "cat": [
+     "marittimo",
+     "trasporti"
+    ],
+    "didascalia": "Semirimorchio Cavaleri in banchina"
+   },
+   {
+    "img": "gallery-03",
+    "cat": [
+     "trasporti"
+    ],
+    "didascalia": "Trasporto a carico completo"
+   },
+   {
+    "img": "gallery-10",
+    "cat": [
+     "trasporti"
+    ],
+    "didascalia": "Ribaltabile in cava al tramonto"
+   },
+   {
+    "img": "trasporti-1",
+    "cat": [
+     "trasporti"
+    ],
+    "didascalia": "Trasporto inerti"
+   },
+   {
+    "img": "trasporti-2",
+    "cat": [
+     "trasporti"
+    ],
+    "didascalia": "Trasporto cereali durante la trebbiatura"
+   },
+   {
+    "img": "trasporti-3",
+    "cat": [
+     "trasporti"
+    ],
+    "didascalia": "Trasporto rifiuti"
+   },
+   {
+    "img": "trasporti-5",
+    "cat": [
+     "trasporti",
+     "legname"
+    ],
+    "didascalia": "Trasporto legname su pianale"
+   },
+   {
+    "img": "trasporti-11",
+    "cat": [
+     "trasporti",
+     "edilizia"
+    ],
+    "didascalia": "Pianale con materiale edile pallettizzato"
+   },
+   {
+    "img": "gallery-20",
+    "cat": [
+     "trasporti",
+     "altre"
+    ],
+    "didascalia": "Semirimorchio per sfusi di notte"
+   },
+   {
+    "img": "gallery-07",
+    "cat": [
+     "carico",
+     "edilizia"
+    ],
+    "didascalia": "Carico con gru di materiale edile"
+   },
+   {
+    "img": "trasporti-7",
+    "cat": [
+     "carico",
+     "edilizia"
+    ],
+    "didascalia": "Mezzi carichi di pallet sul piazzale"
+   },
+   {
+    "img": "ingrosso-6",
+    "cat": [
+     "carico",
+     "edilizia"
+    ],
+    "didascalia": "Pianale carico di laterizi"
+   },
+   {
+    "img": "gallery-15",
+    "cat": [
+     "carico",
+     "deposito"
+    ],
+    "didascalia": "Movimentazione di pallet con il carrello elevatore"
+   },
+   {
+    "img": "astre-plus",
+    "cat": [
+     "carico",
+     "trasporti"
+    ],
+    "didascalia": "Piattaforma logistica Astre"
+   },
+   {
+    "img": "gallery-09",
+    "cat": [
+     "deposito"
+    ],
+    "didascalia": "Il deposito e il capannone"
+   },
+   {
+    "img": "gallery-14",
+    "cat": [
+     "deposito",
+     "flotta"
+    ],
+    "didascalia": "Semirimorchi e materiale sul piazzale"
+   },
+   {
+    "img": "gallery-06",
+    "cat": [
+     "deposito",
+     "edilizia"
+    ],
+    "didascalia": "Pietra pallettizzata nel deposito"
+   },
+   {
+    "img": "gallery-12",
+    "cat": [
+     "legname",
+     "deposito"
+    ],
+    "didascalia": "Legname nel deposito"
+   },
+   {
+    "img": "gallery-19",
+    "cat": [
+     "edilizia"
+    ],
+    "didascalia": "Laterizi pronti per la consegna"
+   },
+   {
+    "img": "gallery-08",
+    "cat": [
+     "edilizia"
+    ],
+    "didascalia": "Esposizione di coperture"
+   },
+   {
+    "img": "gallery-04",
+    "cat": [
+     "edilizia"
+    ],
+    "didascalia": "Pietra di rivestimento"
+   },
+   {
+    "img": "sede-coperture",
+    "cat": [
+     "edilizia"
+    ],
+    "didascalia": "Esposizione di tegole e coppi"
+   },
+   {
+    "img": "gallery-02",
+    "cat": [
+     "azienda",
+     "edilizia"
+    ],
+    "didascalia": "La sede con l'esposizione delle coperture"
+   },
+   {
+    "img": "gallery-05",
+    "cat": [
+     "azienda"
+    ],
+    "didascalia": "Gli uffici Cavaleri"
+   },
+   {
+    "img": "azienda-sede",
+    "cat": [
+     "azienda"
+    ],
+    "didascalia": "La sede di Caltanissetta"
+   },
+   {
+    "img": "lavoro-cabina",
+    "cat": [
+     "altre"
+    ],
+    "didascalia": "Al lavoro in cabina"
+   },
+   {
+    "img": "storia-1974",
+    "cat": [
+     "storia"
+    ],
+    "didascalia": "1974 – il primo autocarro OM-150"
+   },
+   {
+    "img": "storia-1989",
+    "cat": [
+     "storia"
+    ],
+    "didascalia": "Serradifalco, 1989"
+   }
+  ],
+  "video": [
+   {
+    "src": "piazzale",
+    "poster": "piazzale-poster",
+    "cat": [
+     "azienda",
+     "flotta"
+    ],
+    "didascalia": "Il piazzale Cavaleri"
+   }
+  ],
+  "nota": "Tutte le immagini di questa pagina sono fotografie dell'azienda."
+ },
+ "de": {
+  "seo": {
+   "titolo": "Galerie – Fotos der Flotte, der Transporte und des Lagers | Cavaleri",
+   "descrizione": "Eine umfangreiche Fotogalerie der Cavaleri S.r.l. und einiger Leistungen unseres qualifizierten Personals: Flotte, Transporte, Einschiffung, Lager und Baustoffe."
+  },
+  "hero": {
+   "eyebrow": "Galerie",
+   "titolo": "Cavaleri in Bildern",
+   "testo": "Eine umfangreiche Fotogalerie der Cavaleri S.r.l. und einiger Leistungen unseres qualifizierten Personals."
+  },
+  "categorie": {
+   "tutti": "Alle",
+   "azienda": "Unternehmen",
+   "flotta": "Flotte",
+   "trasporti": "Transporte",
+   "marittimo": "Seetransport",
+   "carico": "Be- und Entladen",
+   "legname": "Holz",
+   "edilizia": "Baustoffe",
+   "deposito": "Lager",
+   "storia": "Geschichte",
+   "altre": "Weitere"
+  },
+  "immagini": [
+   {
+    "didascalia": "Scania-Zugmaschinen der Cavaleri-Flotte"
+   },
+   {
+    "didascalia": "Scania-Zugmaschinen aufgereiht auf dem Gelände"
+   },
+   {
+    "didascalia": "Zugmaschinen in einer Reihe, mit dem Schriftzug „Giovanni“"
+   },
+   {
+    "didascalia": "Zwei Cavaleri-Zugmaschinen"
+   },
+   {
+    "didascalia": "Zugmaschine vor den Büros"
+   },
+   {
+    "didascalia": "Cavaleri-Auflieger auf dem Gelände"
+   },
+   {
+    "didascalia": "Pritsche mit Baustoffen beladen"
+   },
+   {
+    "didascalia": "Aufgereihte Zugmaschinen"
+   },
+   {
+    "didascalia": "Die Flotte auf dem Gelände"
+   },
+   {
+    "didascalia": "Planenauflieger"
+   },
+   {
+    "didascalia": "Zugmaschine mit Planenauflieger"
+   },
+   {
+    "didascalia": "Planenauflieger mit Cavaleri-Logo"
+   },
+   {
+    "didascalia": "Planenauflieger mit Cavaleri-Logo"
+   },
+   {
+    "didascalia": "Zugmaschine auf dem Gelände"
+   },
+   {
+    "didascalia": "Scania-Zugmaschine von Cavaleri"
+   },
+   {
+    "didascalia": "Scania-Zugmaschine mit Kippauflieger"
+   },
+   {
+    "didascalia": "Cavaleri-Kipper unterwegs"
+   },
+   {
+    "didascalia": "Cavaleri-Zugmaschine im Hafen neben dem Schiff"
+   },
+   {
+    "didascalia": "Cavaleri-Auflieger am Kai"
+   },
+   {
+    "didascalia": "Komplettladung"
+   },
+   {
+    "didascalia": "Kipper im Steinbruch bei Sonnenuntergang"
+   },
+   {
+    "didascalia": "Schüttguttransport"
+   },
+   {
+    "didascalia": "Getreidetransport während der Ernte"
+   },
+   {
+    "didascalia": "Abfalltransport"
+   },
+   {
+    "didascalia": "Holztransport auf der Pritsche"
+   },
+   {
+    "didascalia": "Pritsche mit palettierten Baustoffen"
+   },
+   {
+    "didascalia": "Auflieger für lose Ware bei Nacht"
+   },
+   {
+    "didascalia": "Verladen von Baustoffen per Kran"
+   },
+   {
+    "didascalia": "Fahrzeuge mit Paletten beladen"
+   },
+   {
+    "didascalia": "Pritsche mit Ziegeln beladen"
+   },
+   {
+    "didascalia": "Palettenumschlag mit dem Gabelstapler"
+   },
+   {
+    "didascalia": "Logistikplattform von Astre"
+   },
+   {
+    "didascalia": "Das Lager und die Halle"
+   },
+   {
+    "didascalia": "Auflieger und Material auf dem Gelände"
+   },
+   {
+    "didascalia": "Palettierter Naturstein im Lager"
+   },
+   {
+    "didascalia": "Holz im Lager"
+   },
+   {
+    "didascalia": "Ziegel bereit zur Auslieferung"
+   },
+   {
+    "didascalia": "Ausstellung von Dacheindeckungen"
+   },
+   {
+    "didascalia": "Verblendstein"
+   },
+   {
+    "didascalia": "Ausstellung von Dachziegeln"
+   },
+   {
+    "didascalia": "Der Sitz mit der Ausstellung der Dacheindeckungen"
+   },
+   {
+    "didascalia": "Die Büros von Cavaleri"
+   },
+   {
+    "didascalia": "Der Sitz in Caltanissetta"
+   },
+   {
+    "didascalia": "Bei der Arbeit im Führerhaus"
+   },
+   {
+    "didascalia": "1974 – der erste Lkw, ein OM-150"
+   },
+   {
+    "didascalia": "Serradifalco, 1989"
+   }
+  ],
+  "video": [
+   {
+    "didascalia": "Das Betriebsgelände von Cavaleri"
+   }
+  ],
+  "nota": "Alle Bilder auf dieser Seite sind Fotografien des Unternehmens."
+ },
+ "en": {
+  "seo": {
+   "titolo": "Gallery – photos of the fleet, transport and depot | Cavaleri",
+   "descrizione": "An extensive photo gallery of Cavaleri S.r.l. and some of the services carried out by our qualified staff: fleet, transport, boarding, depot and building materials."
+  },
+  "hero": {
+   "eyebrow": "Gallery",
+   "titolo": "Cavaleri in pictures",
+   "testo": "An extensive photo gallery of Cavaleri S.r.l. and some of the services carried out by our qualified staff."
+  },
+  "categorie": {
+   "tutti": "All",
+   "azienda": "Company",
+   "flotta": "Fleet",
+   "trasporti": "Transport",
+   "marittimo": "Sea transport",
+   "carico": "Loading and unloading",
+   "legname": "Timber",
+   "edilizia": "Building materials",
+   "deposito": "Depot",
+   "storia": "History",
+   "altre": "Other"
+  },
+  "immagini": [
+   {
+    "didascalia": "Scania tractor units of the Cavaleri fleet"
+   },
+   {
+    "didascalia": "Scania tractor units lined up in the yard"
+   },
+   {
+    "didascalia": "Tractor units in a row, with the “Giovanni” lettering"
+   },
+   {
+    "didascalia": "Two Cavaleri tractor units"
+   },
+   {
+    "didascalia": "Tractor unit in front of the offices"
+   },
+   {
+    "didascalia": "Cavaleri semi-trailers in the yard"
+   },
+   {
+    "didascalia": "Flatbed loaded with building materials"
+   },
+   {
+    "didascalia": "Tractor units lined up"
+   },
+   {
+    "didascalia": "The fleet in the yard"
+   },
+   {
+    "didascalia": "Curtainsider semi-trailer"
+   },
+   {
+    "didascalia": "Tractor unit with curtainsider semi-trailer"
+   },
+   {
+    "didascalia": "Curtainsider semi-trailer with the Cavaleri logo"
+   },
+   {
+    "didascalia": "Curtainsider semi-trailer with the Cavaleri logo"
+   },
+   {
+    "didascalia": "Tractor unit in the yard"
+   },
+   {
+    "didascalia": "Cavaleri Scania tractor unit"
+   },
+   {
+    "didascalia": "Scania tractor unit with tipper semi-trailer"
+   },
+   {
+    "didascalia": "Cavaleri tippers on the road"
+   },
+   {
+    "didascalia": "Cavaleri tractor unit at the port, next to the ship"
+   },
+   {
+    "didascalia": "Cavaleri semi-trailer on the quay"
+   },
+   {
+    "didascalia": "Full-load transport"
+   },
+   {
+    "didascalia": "Tipper at the quarry at sunset"
+   },
+   {
+    "didascalia": "Aggregates transport"
+   },
+   {
+    "didascalia": "Grain transport during the harvest"
+   },
+   {
+    "didascalia": "Waste transport"
+   },
+   {
+    "didascalia": "Timber transport on a flatbed"
+   },
+   {
+    "didascalia": "Flatbed with palletised building materials"
+   },
+   {
+    "didascalia": "Bulk semi-trailer at night"
+   },
+   {
+    "didascalia": "Crane loading of building materials"
+   },
+   {
+    "didascalia": "Vehicles loaded with pallets in the yard"
+   },
+   {
+    "didascalia": "Flatbed loaded with bricks"
+   },
+   {
+    "didascalia": "Pallet handling with a forklift"
+   },
+   {
+    "didascalia": "Astre logistics platform"
+   },
+   {
+    "didascalia": "The depot and warehouse"
+   },
+   {
+    "didascalia": "Semi-trailers and materials in the yard"
+   },
+   {
+    "didascalia": "Palletised stone at the depot"
+   },
+   {
+    "didascalia": "Timber at the depot"
+   },
+   {
+    "didascalia": "Bricks ready for delivery"
+   },
+   {
+    "didascalia": "Roofing showroom"
+   },
+   {
+    "didascalia": "Cladding stone"
+   },
+   {
+    "didascalia": "Roof tile display"
+   },
+   {
+    "didascalia": "The head office with the roofing display"
+   },
+   {
+    "didascalia": "The Cavaleri offices"
+   },
+   {
+    "didascalia": "The Caltanissetta head office"
+   },
+   {
+    "didascalia": "At work in the cab"
+   },
+   {
+    "didascalia": "1974 – the first truck, an OM-150"
+   },
+   {
+    "didascalia": "Serradifalco, 1989"
+   }
+  ],
+  "video": [
+   {
+    "didascalia": "The Cavaleri yard"
+   }
+  ],
+  "nota": "All images on this page are photographs of the company."
+ }
+}

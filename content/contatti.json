@@ -1,0 +1,84 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Contatti – Cavaleri S.r.l., Via Empedocle 6, Caltanissetta",
+   "descrizione": "Contatta Cavaleri S.r.l. a Caltanissetta: telefono 0934 931551, e-mail info@cavaleri.it. Amministrazione, logistica, commercio e deposito."
+  },
+  "hero": {
+   "immagine": "contatti-flotta",
+   "eyebrow": "Contatti",
+   "titolo": "Parliamo del tuo trasporto",
+   "testo": "Contattaci per richiedere informazioni sui servizi di trasporto e i dettagli sull'ingrosso di materiale edile."
+  },
+  "sede_titolo": "Sede e uffici",
+  "reparti_titolo": "I nostri referenti",
+  "mappa": {
+   "titolo": "Come raggiungerci",
+   "consenso": "Per mostrare la mappa interattiva carichiamo Google Maps: in quel caso Google riceve il tuo indirizzo IP. Puoi anche usare i link al percorso senza caricare la mappa.",
+   "bottone": "Carica Google Maps",
+   "google": "Percorso con Google Maps",
+   "apple": "Percorso con Apple Mappe",
+   "waze": "Apri in Waze"
+  },
+  "social_titolo": "Seguici",
+  "form": {
+   "titolo": "Richiedi il preventivo del tuo trasporto",
+   "testo": "Il nostro assistente ti guida in pochi passi.",
+   "bottone": "Apri il modulo di richiesta"
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Kontakt – Cavaleri S.r.l., Via Empedocle 6, Caltanissetta",
+   "descrizione": "Kontaktieren Sie die Cavaleri S.r.l. in Caltanissetta: Telefon +39 0934 931551, E-Mail info@cavaleri.it. Verwaltung, Logistik, Vertrieb und Lager."
+  },
+  "hero": {
+   "eyebrow": "Kontakt",
+   "titolo": "Sprechen wir über Ihren Transport",
+   "testo": "Kontaktieren Sie uns für Informationen zu unseren Transportleistungen und zum Baustoffgroßhandel."
+  },
+  "sede_titolo": "Sitz und Büros",
+  "reparti_titolo": "Ihre Ansprechpartner",
+  "mappa": {
+   "titolo": "Anfahrt",
+   "consenso": "Für die interaktive Karte laden wir Google Maps: Dabei erhält Google Ihre IP-Adresse. Die Routenlinks funktionieren auch ohne die Karte zu laden.",
+   "bottone": "Google Maps laden",
+   "google": "Route mit Google Maps",
+   "apple": "Route mit Apple Karten",
+   "waze": "In Waze öffnen"
+  },
+  "social_titolo": "Folgen Sie uns",
+  "form": {
+   "titolo": "Fordern Sie Ihr Transportangebot an",
+   "testo": "Unser Assistent führt Sie in wenigen Schritten zum Ziel.",
+   "bottone": "Anfrageformular öffnen"
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Contact – Cavaleri S.r.l., Via Empedocle 6, Caltanissetta",
+   "descrizione": "Contact Cavaleri S.r.l. in Caltanissetta: phone +39 0934 931551, e-mail info@cavaleri.it. Administration, logistics, sales and depot."
+  },
+  "hero": {
+   "eyebrow": "Contact",
+   "titolo": "Let's talk about your transport",
+   "testo": "Contact us for information on our transport services and details on our building materials wholesale."
+  },
+  "sede_titolo": "Head office",
+  "reparti_titolo": "Your contacts",
+  "mappa": {
+   "titolo": "How to reach us",
+   "consenso": "To show the interactive map we load Google Maps: Google then receives your IP address. The direction links also work without loading the map.",
+   "bottone": "Load Google Maps",
+   "google": "Directions with Google Maps",
+   "apple": "Directions with Apple Maps",
+   "waze": "Open in Waze"
+  },
+  "social_titolo": "Follow us",
+  "form": {
+   "titolo": "Request a quote for your transport",
+   "testo": "Our assistant guides you in a few steps.",
+   "bottone": "Open the request form"
+  }
+ }
+}

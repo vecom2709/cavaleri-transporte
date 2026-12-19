@@ -1,0 +1,293 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Richiedi un preventivo di trasporto | Cavaleri S.r.l.",
+   "descrizione": "Richiedi online il preventivo per il tuo trasporto o per materiale edile: carico completo, groupage, collegamenti via mare tra Sicilia e continente."
+  },
+  "hero": {
+   "eyebrow": "Preventivo",
+   "titolo": "Richiedi un preventivo",
+   "testo": "Rispondi a poche domande: ricevi un preventivo su misura per il tuo trasporto o il tuo materiale edile."
+  },
+  "passi": [
+   "Richiesta",
+   "Contatto",
+   "Dettagli",
+   "Riepilogo"
+  ],
+  "obbligatori": "I campi contrassegnati con * sono obbligatori.",
+  "campi": {
+   "tipo_richiesta": "Di cosa hai bisogno?",
+   "tipo_trasporto": "Un trasporto",
+   "tipo_edilizia": "Materiale edile",
+   "cliente": "Sei un privato o un'azienda?",
+   "privato": "Privato",
+   "azienda": "Azienda",
+   "ragione_sociale": "Ragione sociale",
+   "referente": "Nome e cognome",
+   "telefono": "Telefono",
+   "email": "E-mail",
+   "citta": "Città",
+   "servizio": "Tipo di trasporto",
+   "servizio_altro": "Altro / non so",
+   "partenza": "Luogo di ritiro",
+   "partenza_ph": "Città, CAP o indirizzo",
+   "destinazione": "Luogo di destinazione",
+   "destinazione_ph": "Città, CAP o indirizzo",
+   "data": "Data di ritiro desiderata",
+   "carico": "Tipo di carico",
+   "carico_completo": "Carico completo",
+   "carico_groupage": "Groupage (carico parziale)",
+   "carico_nonso": "Non so",
+   "merce": "Tipologia di merce",
+   "merce_ph": "es. laterizi, pallet di alimentari, legname…",
+   "peso": "Peso del carico (kg)",
+   "misure": "Dimensioni / misure del carico",
+   "misure_ph": "es. 13,6 m di pianale, 120×80×150 cm…",
+   "pallet": "Numero di pallet",
+   "prodotti": "Prodotti richiesti",
+   "quantita": "Quantità indicative",
+   "quantita_ph": "es. 3 pallet di forati 8x24x30",
+   "consegna": "Consegna in cantiere?",
+   "consegna_si": "Sì, con consegna",
+   "consegna_no": "No, ritiro in deposito",
+   "luogo_consegna": "Luogo di consegna",
+   "note": "Altre informazioni",
+   "note_ph": "Tempi, orari, mezzi di scarico, accesso al cantiere…",
+   "allegati": "Documenti o foto (facoltativo)",
+   "allegati_aiuto": "Fino a 3 file PDF, JPG, PNG, WEBP o HEIC, in tutto massimo 4 MB.",
+   "privacy": "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati per ricevere il preventivo.",
+   "privacy_link": "Leggi l'informativa"
+  },
+  "bottoni": {
+   "avanti": "Avanti",
+   "indietro": "Indietro",
+   "invia": "Invia la richiesta",
+   "modifica": "Modifica",
+   "nuova": "Nuova richiesta",
+   "rimuovi": "Rimuovi"
+  },
+  "riepilogo": {
+   "titolo": "Controlla la tua richiesta",
+   "testo": "Verifica i dati prima dell'invio. Puoi tornare indietro per modificarli.",
+   "nessuno": "—"
+  },
+  "errori": {
+   "obbligatorio": "Campo obbligatorio.",
+   "email": "Inserisci un indirizzo e-mail valido.",
+   "telefono": "Inserisci un numero di telefono valido.",
+   "privacy": "Per inviare la richiesta è necessario il consenso.",
+   "file_tipo": "Formato non ammesso.",
+   "file_peso": "I file superano 4 MB in totale.",
+   "file_num": "Massimo 3 file.",
+   "invio": "Invio non riuscito. Riprova o chiamaci al +39 0934 931551.",
+   "riepilogo": "Controlla i campi evidenziati."
+  },
+  "successo": {
+   "titolo": "Richiesta inviata",
+   "testo": "Grazie! Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.",
+   "riferimento": "Numero di riferimento",
+   "conferma_email": "Ti abbiamo inviato una conferma all'indirizzo indicato.",
+   "vorschau": "Anteprima locale: la richiesta è stata verificata e salvata solo su questo computer, non inviata."
+  },
+  "invio_in_corso": "Invio in corso…",
+  "aside": {
+   "titolo": "Preferisci parlarne?",
+   "testo": "Chiamaci dal lunedì al venerdì, dalle 8:00 alle 18:00."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Transportangebot anfordern | Cavaleri S.r.l.",
+   "descrizione": "Fordern Sie online Ihr Angebot für einen Transport oder für Baustoffe an: Komplettladung, Sammelgut, Seeverbindungen zwischen Sizilien und dem Festland."
+  },
+  "hero": {
+   "eyebrow": "Angebot",
+   "titolo": "Angebot anfordern",
+   "testo": "Beantworten Sie wenige Fragen und erhalten Sie ein individuelles Angebot für Ihren Transport oder Ihre Baustoffe."
+  },
+  "passi": [
+   "Anfrage",
+   "Kontakt",
+   "Details",
+   "Übersicht"
+  ],
+  "obbligatori": "Mit * gekennzeichnete Felder sind Pflichtfelder.",
+  "campi": {
+   "tipo_richiesta": "Was benötigen Sie?",
+   "tipo_trasporto": "Einen Transport",
+   "tipo_edilizia": "Baustoffe",
+   "cliente": "Sind Sie Privatkunde oder Unternehmen?",
+   "privato": "Privatkunde",
+   "azienda": "Unternehmen",
+   "ragione_sociale": "Firmenname",
+   "referente": "Vor- und Nachname",
+   "telefono": "Telefon",
+   "email": "E-Mail",
+   "citta": "Ort",
+   "servizio": "Transportart",
+   "servizio_altro": "Anderes / weiß nicht",
+   "partenza": "Abholort",
+   "partenza_ph": "Ort, PLZ oder Adresse",
+   "destinazione": "Zielort",
+   "destinazione_ph": "Ort, PLZ oder Adresse",
+   "data": "Gewünschter Abholtermin",
+   "carico": "Ladungsart",
+   "carico_completo": "Komplettladung",
+   "carico_groupage": "Sammelgut (Teilladung)",
+   "carico_nonso": "Weiß nicht",
+   "merce": "Warenart",
+   "merce_ph": "z. B. Ziegel, Lebensmittelpaletten, Holz…",
+   "peso": "Gewicht der Ladung (kg)",
+   "misure": "Abmessungen der Ladung",
+   "misure_ph": "z. B. 13,6 m Ladefläche, 120×80×150 cm…",
+   "pallet": "Anzahl Paletten",
+   "prodotti": "Gewünschte Produkte",
+   "quantita": "Ungefähre Mengen",
+   "quantita_ph": "z. B. 3 Paletten Lochziegel 8x24x30",
+   "consegna": "Lieferung auf die Baustelle?",
+   "consegna_si": "Ja, mit Lieferung",
+   "consegna_no": "Nein, Abholung im Lager",
+   "luogo_consegna": "Lieferort",
+   "note": "Weitere Informationen",
+   "note_ph": "Termine, Uhrzeiten, Entlademöglichkeiten, Zufahrt zur Baustelle…",
+   "allegati": "Dokumente oder Fotos (optional)",
+   "allegati_aiuto": "Bis zu 3 Dateien (PDF, JPG, PNG, WEBP oder HEIC), zusammen höchstens 4 MB.",
+   "privacy": "Ich habe die Datenschutzhinweise gelesen und willige in die Verarbeitung meiner Daten zur Erstellung des Angebots ein.",
+   "privacy_link": "Datenschutzhinweise lesen"
+  },
+  "bottoni": {
+   "avanti": "Weiter",
+   "indietro": "Zurück",
+   "invia": "Anfrage senden",
+   "modifica": "Ändern",
+   "nuova": "Neue Anfrage",
+   "rimuovi": "Entfernen"
+  },
+  "riepilogo": {
+   "titolo": "Prüfen Sie Ihre Anfrage",
+   "testo": "Kontrollieren Sie die Angaben vor dem Absenden. Sie können zurückgehen und sie ändern.",
+   "nessuno": "—"
+  },
+  "errori": {
+   "obbligatorio": "Pflichtfeld.",
+   "email": "Bitte eine gültige E-Mail-Adresse eingeben.",
+   "telefono": "Bitte eine gültige Telefonnummer eingeben.",
+   "privacy": "Zum Senden der Anfrage ist Ihre Einwilligung erforderlich.",
+   "file_tipo": "Dateiformat nicht erlaubt.",
+   "file_peso": "Die Dateien sind zusammen größer als 4 MB.",
+   "file_num": "Höchstens 3 Dateien.",
+   "invio": "Senden fehlgeschlagen. Bitte erneut versuchen oder anrufen: +39 0934 931551.",
+   "riepilogo": "Bitte prüfen Sie die markierten Felder."
+  },
+  "successo": {
+   "titolo": "Anfrage gesendet",
+   "testo": "Vielen Dank! Wir haben Ihre Anfrage erhalten und melden uns so schnell wie möglich.",
+   "riferimento": "Referenznummer",
+   "conferma_email": "Wir haben Ihnen eine Bestätigung an die angegebene Adresse geschickt.",
+   "vorschau": "Lokale Vorschau: Die Anfrage wurde geprüft und nur auf diesem Rechner gespeichert, nicht versendet."
+  },
+  "invio_in_corso": "Wird gesendet…",
+  "aside": {
+   "titolo": "Lieber persönlich?",
+   "testo": "Rufen Sie uns an – Montag bis Freitag von 8:00 bis 18:00 Uhr."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Request a transport quote | Cavaleri S.r.l.",
+   "descrizione": "Request a quote online for your transport or building materials: full load, groupage, sea connections between Sicily and mainland Italy."
+  },
+  "hero": {
+   "eyebrow": "Quote",
+   "titolo": "Request a quote",
+   "testo": "Answer a few questions and receive a tailored quote for your transport or building materials."
+  },
+  "passi": [
+   "Request",
+   "Contact",
+   "Details",
+   "Summary"
+  ],
+  "obbligatori": "Fields marked with * are required.",
+  "campi": {
+   "tipo_richiesta": "What do you need?",
+   "tipo_trasporto": "Transport",
+   "tipo_edilizia": "Building materials",
+   "cliente": "Are you a private customer or a company?",
+   "privato": "Private customer",
+   "azienda": "Company",
+   "ragione_sociale": "Company name",
+   "referente": "First and last name",
+   "telefono": "Phone",
+   "email": "E-mail",
+   "citta": "Town / city",
+   "servizio": "Type of transport",
+   "servizio_altro": "Other / not sure",
+   "partenza": "Collection point",
+   "partenza_ph": "Town, postcode or address",
+   "destinazione": "Destination",
+   "destinazione_ph": "Town, postcode or address",
+   "data": "Preferred collection date",
+   "carico": "Type of load",
+   "carico_completo": "Full load",
+   "carico_groupage": "Groupage (part load)",
+   "carico_nonso": "Not sure",
+   "merce": "Type of goods",
+   "merce_ph": "e.g. bricks, food pallets, timber…",
+   "peso": "Load weight (kg)",
+   "misure": "Load dimensions",
+   "misure_ph": "e.g. 13.6 m of deck, 120×80×150 cm…",
+   "pallet": "Number of pallets",
+   "prodotti": "Products required",
+   "quantita": "Approximate quantities",
+   "quantita_ph": "e.g. 3 pallets of hollow bricks 8x24x30",
+   "consegna": "Delivery to site?",
+   "consegna_si": "Yes, with delivery",
+   "consegna_no": "No, collection at the depot",
+   "luogo_consegna": "Delivery location",
+   "note": "Further information",
+   "note_ph": "Timing, hours, unloading equipment, site access…",
+   "allegati": "Documents or photos (optional)",
+   "allegati_aiuto": "Up to 3 PDF, JPG, PNG, WEBP or HEIC files, 4 MB in total.",
+   "privacy": "I have read the privacy notice and consent to the processing of my data in order to receive the quote.",
+   "privacy_link": "Read the privacy notice"
+  },
+  "bottoni": {
+   "avanti": "Next",
+   "indietro": "Back",
+   "invia": "Send request",
+   "modifica": "Edit",
+   "nuova": "New request",
+   "rimuovi": "Remove"
+  },
+  "riepilogo": {
+   "titolo": "Check your request",
+   "testo": "Please check your details before sending. You can go back to change them.",
+   "nessuno": "—"
+  },
+  "errori": {
+   "obbligatorio": "Required field.",
+   "email": "Please enter a valid e-mail address.",
+   "telefono": "Please enter a valid phone number.",
+   "privacy": "Your consent is required to send the request.",
+   "file_tipo": "File type not allowed.",
+   "file_peso": "The files exceed 4 MB in total.",
+   "file_num": "Maximum 3 files.",
+   "invio": "Sending failed. Please try again or call us on +39 0934 931551.",
+   "riepilogo": "Please check the highlighted fields."
+  },
+  "successo": {
+   "titolo": "Request sent",
+   "testo": "Thank you! We have received your request and will reply as soon as possible.",
+   "riferimento": "Reference number",
+   "conferma_email": "We have sent a confirmation to the address you provided.",
+   "vorschau": "Local preview: the request was validated and saved on this computer only, not sent."
+  },
+  "invio_in_corso": "Sending…",
+  "aside": {
+   "titolo": "Prefer to talk?",
+   "testo": "Call us Monday to Friday, 8:00 am to 6:00 pm."
+  }
+ }
+}

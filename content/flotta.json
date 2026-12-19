@@ -1,0 +1,238 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "La nostra flotta – trattori Scania, centinati, ribaltabili, pianali | Cavaleri",
+   "descrizione": "La flotta Cavaleri: trattori stradali Scania e semirimorchi centinati, ribaltabili e pianali per carichi completi, groupage, inerti, legname e materiale edile. Mezzi televigilati h24."
+  },
+  "hero": {
+   "immagine": "flotta-scania",
+   "eyebrow": "Flotta",
+   "titolo": "La nostra flotta",
+   "testo": "Mezzi diversificati per tipologia e dimensioni, per soddisfare qualunque esigenza della committenza."
+  },
+  "intro": {
+   "titolo": "Il mezzo giusto per ogni carico",
+   "testi": [
+    "Dal primo OM-150 del 1974 alla flotta di oggi: Cavaleri dispone di trattori stradali e semirimorchi diversificati per tipologia e dimensioni, in modo da soddisfare qualunque esigenza della propria committenza.",
+    "Tutti gli automezzi sono televigilati 24 ore su 24 e le merci viaggiano coperte da assicurazione. Le immagini di questa pagina mostrano mezzi della flotta Cavaleri."
+   ]
+  },
+  "filtro_tutti": "Tutta la flotta",
+  "categorie": [
+   {
+    "id": "scania",
+    "titolo": "Trattori stradali Scania",
+    "testo": "I trattori Scania con la livrea bianca Cavaleri e la scritta «Giovanni».",
+    "immagini": [
+     "flotta-scania",
+     "flotta-schierata",
+     "scania-aeroporto",
+     "scania-imbarco"
+    ]
+   },
+   {
+    "id": "trattori",
+    "titolo": "Trattori stradali",
+    "testo": "Trattori stradali di diverse marche impiegati per tutte le tipologie di trasporto.",
+    "immagini": [
+     "gallery-13",
+     "gallery-01",
+     "gallery-16",
+     "daf-piazzale",
+     "trasporti-8"
+    ]
+   },
+   {
+    "id": "centinati",
+    "titolo": "Semirimorchi centinati",
+    "testo": "Semirimorchi telonati per carichi completi, groupage e merce pallettizzata.",
+    "immagini": [
+     "rimorchio-krone",
+     "rimorchio-kogel",
+     "gallery-17",
+     "trasporti-12",
+     "gallery-03"
+    ]
+   },
+   {
+    "id": "ribaltabili",
+    "titolo": "Semirimorchi ribaltabili",
+    "testo": "Ribaltabili per inerti, sabbia, ghiaia e materiali sfusi.",
+    "immagini": [
+     "ribaltabile",
+     "ribaltabili-toscana",
+     "gallery-10",
+     "trasporti-1"
+    ]
+   },
+   {
+    "id": "pianali",
+    "titolo": "Semirimorchi pianali",
+    "testo": "Pianali per legname, laterizi e materiale edile, con carico e scarico anche con gru.",
+    "immagini": [
+     "trasporti-5",
+     "gallery-07",
+     "gallery-18",
+     "trasporti-11",
+     "ingrosso-6"
+    ]
+   },
+   {
+    "id": "speciali",
+    "titolo": "Trasporto rifiuti e sfusi",
+    "testo": "Mezzi impiegati per il trasporto di rifiuti e materiali sfusi.",
+    "immagini": [
+     "trasporti-3",
+     "gallery-20"
+    ]
+   }
+  ],
+  "punti": [
+   {
+    "icona": "radar",
+    "titolo": "Televigilanza h24",
+    "testo": "Tutti gli automezzi sono televigilati 24 ore su 24."
+   },
+   {
+    "icona": "scudo",
+    "titolo": "Carichi assicurati",
+    "testo": "Le merci viaggiano con copertura assicurativa all risk."
+   },
+   {
+    "icona": "camion",
+    "titolo": "Mezzi diversificati",
+    "testo": "Tipologie e dimensioni diverse per ogni esigenza di carico."
+   }
+  ],
+  "cta": {
+   "titolo": "Quale mezzo serve al tuo carico?",
+   "testo": "Indicaci merce, peso e misure: scegliamo noi il mezzo più adatto."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Unsere Flotte – Scania-Zugmaschinen, Planen-, Kipp- und Pritschenauflieger | Cavaleri",
+   "descrizione": "Die Flotte von Cavaleri: Scania-Zugmaschinen sowie Planen-, Kipp- und Pritschenauflieger für Komplettladungen, Sammelgut, Schüttgut, Holz und Baustoffe. Fahrzeuge rund um die Uhr überwacht."
+  },
+  "hero": {
+   "eyebrow": "Flotte",
+   "titolo": "Unsere Flotte",
+   "testo": "Fahrzeuge unterschiedlicher Art und Größe – für jede Anforderung unserer Auftraggeber."
+  },
+  "intro": {
+   "titolo": "Das passende Fahrzeug für jede Ladung",
+   "testi": [
+    "Vom ersten OM-150 im Jahr 1974 bis zur heutigen Flotte: Cavaleri verfügt über Zugmaschinen und Auflieger unterschiedlicher Art und Größe, um jede Anforderung der Auftraggeber zu erfüllen.",
+    "Alle Fahrzeuge werden rund um die Uhr überwacht, die Waren reisen versichert. Die Bilder auf dieser Seite zeigen Fahrzeuge der Cavaleri-Flotte."
+   ]
+  },
+  "filtro_tutti": "Gesamte Flotte",
+  "categorie": [
+   {
+    "titolo": "Scania-Zugmaschinen",
+    "testo": "Die Scania-Zugmaschinen in der weißen Cavaleri-Lackierung mit dem Schriftzug „Giovanni“."
+   },
+   {
+    "titolo": "Zugmaschinen",
+    "testo": "Zugmaschinen verschiedener Marken für alle Transportarten."
+   },
+   {
+    "titolo": "Planenauflieger",
+    "testo": "Planenauflieger für Komplettladungen, Sammelgut und palettierte Ware."
+   },
+   {
+    "titolo": "Kippauflieger",
+    "testo": "Kipper für Schüttgut, Sand, Kies und lose Materialien."
+   },
+   {
+    "titolo": "Pritschenauflieger",
+    "testo": "Pritschen für Holz, Ziegel und Baustoffe – Be- und Entladung auch per Kran."
+   },
+   {
+    "titolo": "Abfall- und Schüttguttransporte",
+    "testo": "Fahrzeuge für den Transport von Abfällen und losen Materialien."
+   }
+  ],
+  "punti": [
+   {
+    "titolo": "Überwachung rund um die Uhr",
+    "testo": "Alle Fahrzeuge werden rund um die Uhr überwacht."
+   },
+   {
+    "titolo": "Versicherte Ladungen",
+    "testo": "Die Waren reisen mit All-Risk-Versicherung."
+   },
+   {
+    "titolo": "Vielfältiger Fuhrpark",
+    "testo": "Unterschiedliche Typen und Größen für jede Ladung."
+   }
+  ],
+  "cta": {
+   "titolo": "Welches Fahrzeug braucht Ihre Ladung?",
+   "testo": "Nennen Sie uns Ware, Gewicht und Maße – wir wählen das passende Fahrzeug."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Our fleet – Scania tractor units, curtainsiders, tippers, flatbeds | Cavaleri",
+   "descrizione": "The Cavaleri fleet: Scania tractor units and curtainsider, tipper and flatbed semi-trailers for full loads, groupage, aggregates, timber and building materials. Vehicles monitored 24/7."
+  },
+  "hero": {
+   "eyebrow": "Fleet",
+   "titolo": "Our fleet",
+   "testo": "Vehicles of different types and sizes, to meet every customer requirement."
+  },
+  "intro": {
+   "titolo": "The right vehicle for every load",
+   "testi": [
+    "From the first OM-150 in 1974 to today's fleet: Cavaleri operates tractor units and semi-trailers of different types and sizes to meet every customer requirement.",
+    "All vehicles are monitored around the clock and goods travel insured. The images on this page show vehicles of the Cavaleri fleet."
+   ]
+  },
+  "filtro_tutti": "Whole fleet",
+  "categorie": [
+   {
+    "titolo": "Scania tractor units",
+    "testo": "The Scania tractor units in white Cavaleri livery with the “Giovanni” lettering."
+   },
+   {
+    "titolo": "Tractor units",
+    "testo": "Tractor units of various makes used for every type of transport."
+   },
+   {
+    "titolo": "Curtainsider semi-trailers",
+    "testo": "Curtainsiders for full loads, groupage and palletised goods."
+   },
+   {
+    "titolo": "Tipper semi-trailers",
+    "testo": "Tippers for aggregates, sand, gravel and bulk materials."
+   },
+   {
+    "titolo": "Flatbed semi-trailers",
+    "testo": "Flatbeds for timber, bricks and building materials, with crane loading and unloading."
+   },
+   {
+    "titolo": "Waste and bulk transport",
+    "testo": "Vehicles used for waste and bulk material transport."
+   }
+  ],
+  "punti": [
+   {
+    "titolo": "24/7 monitoring",
+    "testo": "All vehicles are monitored around the clock."
+   },
+   {
+    "titolo": "Insured loads",
+    "testo": "Goods travel with all-risk insurance cover."
+   },
+   {
+    "titolo": "Diversified fleet",
+    "testo": "Different types and sizes for every kind of load."
+   }
+  ],
+  "cta": {
+   "titolo": "Which vehicle does your load need?",
+   "testo": "Tell us the goods, weight and dimensions – we will choose the right vehicle."
+  }
+ }
+}

@@ -1,0 +1,249 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Cavaleri S.r.l. – Trasporti nazionali e internazionali | Sicilia – continente via mare",
+   "descrizione": "Trasporti nazionali e internazionali, collegamenti via mare tra Sicilia e continente, groupage, distribuzione pallet, deposito e ingrosso di materiale edile. Cavaleri S.r.l., Caltanissetta, dal 1974."
+  },
+  "hero": {
+   "immagine": "hero",
+   "kicker": "Trasporti nazionali e internazionali",
+   "titolo": "La Sicilia, connessa al continente.",
+   "testo": "Logistica integrata, collegamenti via mare e soluzioni di trasporto su tutto il territorio nazionale ed europeo.",
+   "cta_secondaria": "Scopri i collegamenti via mare"
+  },
+  "vantaggi": [
+   {
+    "icona": "nave",
+    "titolo": "Collegamenti via mare",
+    "testo": "Rotte navali da Genova, Ravenna, Livorno, Civitavecchia e Napoli verso la Sicilia.",
+    "link": "marittimo"
+   },
+   {
+    "icona": "italia",
+    "titolo": "Trasporti nazionali",
+    "testo": "Carichi completi, groupage e distribuzione pallet su tutto il territorio nazionale.",
+    "link": "trasporti"
+   },
+   {
+    "icona": "europa",
+    "titolo": "Trasporti internazionali",
+    "testo": "I nostri automezzi percorrono ogni giorno le strade d'Italia e d'Europa.",
+    "link": "trasporti"
+   }
+  ],
+  "intro": {
+   "eyebrow": "L'azienda",
+   "titolo": "Dal 1974 trasporti e ingrosso edile, dal cuore della Sicilia.",
+   "testi": [
+    "L'azienda Cavaleri S.r.l. opera da anni nel settore dei trasporti ed è guidata da tre giovani fratelli: Francesco Cavaleri (responsabile commerciale), Antonino (responsabile logistica) e Giusy (responsabile amministrativa).",
+    "Dispone di una flotta diversificata per tipologia e dimensioni, in modo da soddisfare qualunque esigenza della committenza, di un capannone coperto di circa 2.000 metri quadri e di un piazzale di ben 30.000 metri quadri."
+   ],
+   "link": "La nostra storia",
+   "immagine": "flotta-scania"
+  },
+  "kpi_titolo": "Cavaleri in numeri",
+  "mare": {
+   "eyebrow": "Collegamenti via mare",
+   "titolo": "Il ponte logistico tra Sicilia e continente",
+   "testo": "Gli automezzi Cavaleri viaggiano soprattutto via mare, sfruttando le rotte navali da Genova, Ravenna, Livorno, Civitavecchia e Napoli, dirette per la Sicilia. Seleziona un porto sulla mappa per i dettagli del collegamento.",
+   "link": "Tutti i dettagli sui collegamenti marittimi"
+  },
+  "servizi": {
+   "eyebrow": "Servizi",
+   "titolo": "Cosa trasportiamo",
+   "testo": "Specializzati nei trasporti a carico completo, effettuiamo anche trasporto rifiuti e carichi in groupage, fornendo assistenza ai clienti in tutte le fasi del trasporto."
+  },
+  "flotta": {
+   "eyebrow": "Flotta",
+   "titolo": "La nostra flotta",
+   "testo": "Trattori stradali e semirimorchi diversificati per tipologia e dimensioni: centinati, ribaltabili, pianali. Tutti gli automezzi sono televigilati 24 ore su 24 e le merci viaggiano coperte da assicurazione.",
+   "link": "Scopri la flotta",
+   "immagine": "flotta-scania"
+  },
+  "rete": {
+   "eyebrow": "Partner e rete logistica",
+   "titolo": "Una rete che porta la Sicilia in tutta Italia",
+   "testo": "A fine 2018 Cavaleri S.r.l. ha aderito al consorzio Astre Italia. Con Astre Plus e le piattaforme logistiche degli interporti di Bentivoglio (BO) e Maddaloni (CE) distribuiamo pallet anche in piccoli quantitativi su tutto il territorio nazionale.",
+   "monier": "Da circa 40 anni siamo trasportatore ufficiale Monier.",
+   "link": "Partner e rete"
+  },
+  "edilizia": {
+   "eyebrow": "Ingrosso edilizia",
+   "titolo": "Materiali per l'edilizia, dal deposito al cantiere",
+   "testo": "Una lunga esperienza nella vendita e nel commercio di materiali per l'edilizia: ampi spazi espositivi, consulenza su tutte le tipologie trattate e mezzi propri per le consegne in cantiere.",
+   "link": "Vai all'ingrosso edilizia",
+   "immagine": "coperture-esposizione"
+  },
+  "gallery": {
+   "eyebrow": "Gallery",
+   "titolo": "Cavaleri in immagini",
+   "link": "Apri la gallery",
+   "immagini": [
+    "flotta-scania",
+    "gallery-11",
+    "gallery-07",
+    "gallery-13",
+    "ribaltabili-toscana",
+    "gallery-02",
+    "astre-plus",
+    "gallery-10",
+    "gallery-19",
+    "scania-imbarco"
+   ]
+  },
+  "cta": {
+   "titolo": "Hai una merce da spostare?",
+   "testo": "Raccontaci cosa, da dove e per dove: ti rispondiamo con un preventivo su misura."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Cavaleri S.r.l. – Nationale und internationale Transporte | Sizilien – Festland per Schiff",
+   "descrizione": "Nationale und internationale Transporte, Seeverbindungen zwischen Sizilien und dem Festland, Sammelgut, Palettenverteilung, Lager und Baustoffgroßhandel. Cavaleri S.r.l., Caltanissetta, seit 1974."
+  },
+  "hero": {
+   "kicker": "Nationale und internationale Transporte",
+   "titolo": "Sizilien, verbunden mit dem Festland.",
+   "testo": "Integrierte Logistik, Seeverbindungen und Transportlösungen in ganz Italien und Europa.",
+   "cta_secondaria": "Die Seeverbindungen entdecken"
+  },
+  "vantaggi": [
+   {
+    "titolo": "Seeverbindungen",
+    "testo": "Schiffsrouten von Genua, Ravenna, Livorno, Civitavecchia und Neapel nach Sizilien."
+   },
+   {
+    "titolo": "Nationale Transporte",
+    "testo": "Komplettladungen, Sammelgut und Palettenverteilung in ganz Italien."
+   },
+   {
+    "titolo": "Internationale Transporte",
+    "testo": "Unsere Fahrzeuge sind täglich auf den Straßen Italiens und Europas unterwegs."
+   }
+  ],
+  "intro": {
+   "eyebrow": "Das Unternehmen",
+   "titolo": "Seit 1974 Transporte und Baustoffhandel aus dem Herzen Siziliens.",
+   "testi": [
+    "Die Cavaleri S.r.l. ist seit vielen Jahren im Transportwesen tätig und wird von drei jungen Geschwistern geführt: Francesco Cavaleri (Vertrieb), Antonino (Logistik) und Giusy (Verwaltung).",
+    "Das Unternehmen verfügt über einen nach Art und Größe vielfältigen Fuhrpark für jede Anforderung seiner Auftraggeber, über eine überdachte Halle von rund 2.000 Quadratmetern und ein Betriebsgelände von 30.000 Quadratmetern."
+   ],
+   "link": "Unsere Geschichte"
+  },
+  "kpi_titolo": "Cavaleri in Zahlen",
+  "mare": {
+   "eyebrow": "Seeverbindungen",
+   "titolo": "Die logistische Brücke zwischen Sizilien und dem Festland",
+   "testo": "Die Fahrzeuge von Cavaleri reisen vor allem über das Meer – auf den Schiffsrouten von Genua, Ravenna, Livorno, Civitavecchia und Neapel nach Sizilien. Wählen Sie einen Hafen auf der Karte für die Details der Verbindung.",
+   "link": "Alle Details zu den Seeverbindungen"
+  },
+  "servizi": {
+   "eyebrow": "Leistungen",
+   "titolo": "Was wir transportieren",
+   "testo": "Spezialisiert auf Komplettladungen, übernehmen wir auch Abfalltransporte und Sammelgut und betreuen unsere Kunden in allen Phasen des Transports."
+  },
+  "flotta": {
+   "eyebrow": "Flotte",
+   "titolo": "Unsere Flotte",
+   "testo": "Zugmaschinen und Sattelauflieger unterschiedlicher Art und Größe: Planen-, Kipp- und Pritschenauflieger. Alle Fahrzeuge werden rund um die Uhr überwacht, die Waren reisen versichert.",
+   "link": "Die Flotte ansehen"
+  },
+  "rete": {
+   "eyebrow": "Partner und Logistiknetz",
+   "titolo": "Ein Netzwerk, das Sizilien mit ganz Italien verbindet",
+   "testo": "Ende 2018 ist die Cavaleri S.r.l. dem Konsortium Astre Italia beigetreten. Mit Astre Plus und den Logistikplattformen der Interporti Bentivoglio (BO) und Maddaloni (CE) verteilen wir Paletten auch in kleinen Mengen in ganz Italien.",
+   "monier": "Seit rund 40 Jahren sind wir offizieller Transporteur für Monier.",
+   "link": "Partner und Netzwerk"
+  },
+  "edilizia": {
+   "eyebrow": "Baustoffhandel",
+   "titolo": "Baustoffe – vom Lager bis zur Baustelle",
+   "testo": "Langjährige Erfahrung im Verkauf und Handel von Baustoffen: großzügige Ausstellungsflächen, Beratung zu allen Produkten und eigene Fahrzeuge für die Lieferung auf die Baustelle.",
+   "link": "Zum Baustoffhandel"
+  },
+  "gallery": {
+   "eyebrow": "Galerie",
+   "titolo": "Cavaleri in Bildern",
+   "link": "Galerie öffnen"
+  },
+  "cta": {
+   "titolo": "Haben Sie Ware zu transportieren?",
+   "testo": "Sagen Sie uns, was, von wo und wohin – wir antworten mit einem individuellen Angebot."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Cavaleri S.r.l. – National and international transport | Sicily – mainland by sea",
+   "descrizione": "National and international transport, sea connections between Sicily and mainland Italy, groupage, pallet distribution, warehousing and building materials wholesale. Cavaleri S.r.l., Caltanissetta, since 1974."
+  },
+  "hero": {
+   "kicker": "National and international transport",
+   "titolo": "Sicily, connected to the mainland.",
+   "testo": "Integrated logistics, sea connections and transport solutions across Italy and Europe.",
+   "cta_secondaria": "Explore our sea connections"
+  },
+  "vantaggi": [
+   {
+    "titolo": "Sea connections",
+    "testo": "Shipping routes from Genoa, Ravenna, Livorno, Civitavecchia and Naples to Sicily."
+   },
+   {
+    "titolo": "National transport",
+    "testo": "Full loads, groupage and pallet distribution throughout Italy."
+   },
+   {
+    "titolo": "International transport",
+    "testo": "Our vehicles travel the roads of Italy and Europe every day."
+   }
+  ],
+  "intro": {
+   "eyebrow": "The company",
+   "titolo": "Transport and building materials since 1974, from the heart of Sicily.",
+   "testi": [
+    "Cavaleri S.r.l. has been active in the transport sector for many years and is run by three young siblings: Francesco Cavaleri (sales), Antonino (logistics) and Giusy (administration).",
+    "The company operates a fleet that varies in type and size to meet every customer requirement, a covered warehouse of about 2,000 square metres and a yard of no less than 30,000 square metres."
+   ],
+   "link": "Our history"
+  },
+  "kpi_titolo": "Cavaleri in figures",
+  "mare": {
+   "eyebrow": "Sea connections",
+   "titolo": "The logistics bridge between Sicily and the mainland",
+   "testo": "Cavaleri vehicles travel mainly by sea, using the shipping routes from Genoa, Ravenna, Livorno, Civitavecchia and Naples to Sicily. Select a port on the map to see the details of the connection.",
+   "link": "All details on our sea connections"
+  },
+  "servizi": {
+   "eyebrow": "Services",
+   "titolo": "What we transport",
+   "testo": "Specialised in full-load transport, we also carry waste and groupage loads, assisting our customers throughout every stage of transport."
+  },
+  "flotta": {
+   "eyebrow": "Fleet",
+   "titolo": "Our fleet",
+   "testo": "Tractor units and semi-trailers of different types and sizes: curtainsiders, tippers and flatbeds. All vehicles are monitored around the clock and goods travel insured.",
+   "link": "Discover the fleet"
+  },
+  "rete": {
+   "eyebrow": "Partners and logistics network",
+   "titolo": "A network linking Sicily to all of Italy",
+   "testo": "At the end of 2018 Cavaleri S.r.l. joined the Astre Italia consortium. With Astre Plus and the logistics platforms at the Bentivoglio (BO) and Maddaloni (CE) freight villages we distribute pallets, even in small quantities, throughout Italy.",
+   "monier": "For about 40 years we have been the official carrier for Monier.",
+   "link": "Partners and network"
+  },
+  "edilizia": {
+   "eyebrow": "Building materials",
+   "titolo": "Building materials, from our depot to your site",
+   "testo": "Long experience in selling and trading building materials: large showrooms, advice on every product range and our own vehicles for deliveries straight to the construction site.",
+   "link": "Go to building materials"
+  },
+  "gallery": {
+   "eyebrow": "Gallery",
+   "titolo": "Cavaleri in pictures",
+   "link": "Open the gallery"
+  },
+  "cta": {
+   "titolo": "Do you have goods to move?",
+   "testo": "Tell us what, from where and to where – we will reply with a tailored quote."
+  }
+ }
+}

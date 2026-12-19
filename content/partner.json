@@ -1,0 +1,380 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Partner e rete logistica: Astre Italia, Astre Plus, Monier | Cavaleri",
+   "descrizione": "La rete di Cavaleri S.r.l.: consorzio Astre Italia, distribuzione pallet Astre Plus con le piattaforme di Bentivoglio (BO) e Maddaloni (CE), trasportatore ufficiale Monier e marchi di materiale edile."
+  },
+  "hero": {
+   "immagine": "astre-plus",
+   "eyebrow": "Partner",
+   "titolo": "Partner e rete logistica",
+   "testo": "Collaborazioni solide che portano le merci dalla Sicilia in tutta Italia, e dall'Italia in Sicilia."
+  },
+  "rete": {
+   "eyebrow": "Rete di trasporto",
+   "titolo": "Due piattaforme logistiche Astre",
+   "testi": [
+    "Con una visione lungimirante ed al passo con i tempi, a fine 2018 Cavaleri S.r.l. ha aderito al consorzio «Astre Italia», parte di una rete europea di piccole e medie imprese del trasporto e della logistica.",
+    "Attraverso Astre Plus ci occupiamo della distribuzione di pallet anche in piccoli quantitativi: un servizio di trasporto veloce che permette di ridurre i costi e aumentare la qualità del servizio, consegnando le merci in tempi molto ristretti e coprendo l'intero territorio nazionale."
+   ],
+   "piattaforme_titolo": "Piattaforme in Italia",
+   "piattaforme": [
+    {
+     "nome": "Interporto di Bentivoglio",
+     "luogo": "Bentivoglio (BO)"
+    },
+    {
+     "nome": "Interporto di Maddaloni",
+     "luogo": "Maddaloni (CE)"
+    }
+   ],
+   "logo": "logo-astre"
+  },
+  "vantaggi": {
+   "titolo": "Cosa significa la rete per i clienti",
+   "voci": [
+    {
+     "icona": "pallet",
+     "titolo": "Anche piccoli quantitativi",
+     "testo": "Spedisci pochi pallet senza pagare un mezzo intero."
+    },
+    {
+     "icona": "orologio",
+     "titolo": "Tempi ristretti",
+     "testo": "Un servizio veloce, con consegne in tempi molto ristretti."
+    },
+    {
+     "icona": "italia",
+     "titolo": "Tutta Italia",
+     "testo": "Copertura dell'intero territorio nazionale tramite le piattaforme Astre."
+    },
+    {
+     "icona": "euro",
+     "titolo": "Costi ridotti",
+     "testo": "Il consolidamento dei carichi riduce i costi di trasporto."
+    }
+   ]
+  },
+  "partner_titolo": "Partner",
+  "partner": [
+   {
+    "id": "astre-italia",
+    "nome": "Astre Italia",
+    "logo": "logo-astre",
+    "url": "",
+    "tipo": "Rete di trasporto",
+    "testo": "Consorzio di imprese di trasporto e logistica, parte della rete europea Astre. Cavaleri ne fa parte da fine 2018."
+   },
+   {
+    "id": "astre-plus",
+    "nome": "Astre Plus",
+    "logo": "logo-astre",
+    "url": "",
+    "tipo": "Distribuzione pallet",
+    "testo": "Il network per la distribuzione di pallet della rete Astre, con piattaforme presso gli interporti di Bentivoglio (BO) e Maddaloni (CE)."
+   },
+   {
+    "id": "monier",
+    "nome": "Monier",
+    "logo": "marchio-02",
+    "url": "https://www.bmigroup.com/it/",
+    "tipo": "Committente",
+    "testo": "Cavaleri S.r.l. è trasportatore ufficiale Monier da circa 40 anni."
+   }
+  ],
+  "marchi": {
+   "eyebrow": "Materiale edile",
+   "titolo": "Fornitori e marchi trattati",
+   "testo": "I principali marchi trattati nel nostro ingrosso di materiale edile.",
+   "visita": "Sito ufficiale"
+  },
+  "elenco_marchi": [
+   {
+    "id": "monier",
+    "nome": "Monier",
+    "logo": "marchio-02",
+    "url": "https://www.bmigroup.com/it/",
+    "testo": "Tegole e sistemi di copertura. Marchio di BMI Group. Cavaleri è trasportatore ufficiale Monier da circa 40 anni."
+   },
+   {
+    "id": "wierer",
+    "nome": "Wierer",
+    "logo": "marchio-01",
+    "url": "https://www.bmigroup.com/it/",
+    "testo": "Tegole in calcestruzzo e sistemi per coperture. Marchio di BMI Group."
+   },
+   {
+    "id": "colacem",
+    "nome": "Colacem",
+    "logo": "marchio-04",
+    "url": "https://www.colacem.com/",
+    "testo": "Cemento e leganti idraulici."
+   },
+   {
+    "id": "poroton",
+    "nome": "Poroton",
+    "logo": "marchio-05",
+    "url": "https://www.poroton.it/",
+    "testo": "Blocchi in laterizio alleggerito per murature."
+   },
+   {
+    "id": "leca",
+    "nome": "Leca",
+    "logo": "marchio-08",
+    "url": "https://www.leca.it/",
+    "testo": "Soluzioni leggere e isolanti per l'edilizia."
+   },
+   {
+    "id": "unicalce",
+    "nome": "Unicalce",
+    "logo": "marchio-10",
+    "url": "https://www.unicalce.it/",
+    "testo": "Calce e prodotti a base di calce per l'edilizia."
+   },
+   {
+    "id": "la-moderna",
+    "nome": "La Moderna – La Fauci",
+    "logo": "marchio-06",
+    "url": "",
+    "testo": "Laterizi prodotti in Sicilia."
+   },
+   {
+    "id": "calcementi-jonici",
+    "nome": "Calcementi Jonici",
+    "logo": "marchio-09",
+    "url": "",
+    "testo": "Cemento e leganti."
+   },
+   {
+    "id": "bacchi",
+    "nome": "Bacchi",
+    "logo": "marchio-07",
+    "url": "",
+    "testo": "Marchio di materiali per l'edilizia trattato da Cavaleri."
+   },
+   {
+    "id": "laquattro",
+    "nome": "Laquattro Srl",
+    "logo": "marchio-03",
+    "url": "",
+    "testo": "Fornitore di materiali per l'edilizia trattato da Cavaleri."
+   }
+  ],
+  "cta": {
+   "titolo": "Spedisci con la nostra rete",
+   "testo": "Pallet, groupage o carico completo: scegliamo insieme la soluzione più conveniente."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Partner und Logistiknetz: Astre Italia, Astre Plus, Monier | Cavaleri",
+   "descrizione": "Das Netzwerk der Cavaleri S.r.l.: Konsortium Astre Italia, Palettenverteilung Astre Plus mit den Plattformen Bentivoglio (BO) und Maddaloni (CE), offizieller Transporteur für Monier und Baustoffmarken."
+  },
+  "hero": {
+   "eyebrow": "Partner",
+   "titolo": "Partner und Logistiknetz",
+   "testo": "Verlässliche Partnerschaften, die Waren von Sizilien in ganz Italien verteilen – und aus Italien nach Sizilien bringen."
+  },
+  "rete": {
+   "eyebrow": "Transportnetz",
+   "titolo": "Zwei Astre-Logistikplattformen",
+   "testi": [
+    "Mit Weitblick ist die Cavaleri S.r.l. Ende 2018 dem Konsortium „Astre Italia“ beigetreten, Teil eines europäischen Netzwerks kleiner und mittlerer Transport- und Logistikunternehmen.",
+    "Über Astre Plus übernehmen wir die Verteilung von Paletten auch in kleinen Mengen: ein schneller Transportservice, der Kosten senkt und die Qualität erhöht – mit Zustellung in sehr kurzer Zeit in ganz Italien."
+   ],
+   "piattaforme_titolo": "Plattformen in Italien",
+   "piattaforme": [
+    {
+     "nome": "Interporto Bentivoglio"
+    },
+    {
+     "nome": "Interporto Maddaloni"
+    }
+   ]
+  },
+  "vantaggi": {
+   "titolo": "Was das Netzwerk für Kunden bedeutet",
+   "voci": [
+    {
+     "titolo": "Auch kleine Mengen",
+     "testo": "Versenden Sie wenige Paletten, ohne ein ganzes Fahrzeug zu bezahlen."
+    },
+    {
+     "titolo": "Kurze Laufzeiten",
+     "testo": "Ein schneller Service mit Zustellung in sehr kurzer Zeit."
+    },
+    {
+     "titolo": "Ganz Italien",
+     "testo": "Abdeckung des gesamten Staatsgebiets über die Astre-Plattformen."
+    },
+    {
+     "titolo": "Geringere Kosten",
+     "testo": "Die Bündelung von Ladungen senkt die Transportkosten."
+    }
+   ]
+  },
+  "partner_titolo": "Partner",
+  "partner": [
+   {
+    "tipo": "Transportnetz",
+    "testo": "Konsortium von Transport- und Logistikunternehmen, Teil des europäischen Astre-Netzwerks. Cavaleri ist seit Ende 2018 Mitglied."
+   },
+   {
+    "tipo": "Palettenverteilung",
+    "testo": "Das Palettennetzwerk von Astre mit Plattformen in den Interporti Bentivoglio (BO) und Maddaloni (CE)."
+   },
+   {
+    "tipo": "Auftraggeber",
+    "testo": "Die Cavaleri S.r.l. ist seit rund 40 Jahren offizieller Transporteur für Monier."
+   }
+  ],
+  "marchi": {
+   "eyebrow": "Baustoffe",
+   "titolo": "Lieferanten und geführte Marken",
+   "testo": "Die wichtigsten Marken in unserem Baustoffgroßhandel.",
+   "visita": "Offizielle Website"
+  },
+  "elenco_marchi": [
+   {
+    "testo": "Dachziegel und Dachsysteme. Marke der BMI Group. Cavaleri ist seit rund 40 Jahren offizieller Transporteur für Monier."
+   },
+   {
+    "testo": "Betondachsteine und Dachsysteme. Marke der BMI Group."
+   },
+   {
+    "testo": "Zement und hydraulische Bindemittel."
+   },
+   {
+    "testo": "Porosierte Ziegelblöcke für Mauerwerk."
+   },
+   {
+    "testo": "Leichte und dämmende Lösungen für den Bau."
+   },
+   {
+    "testo": "Kalk und Kalkprodukte für den Bau."
+   },
+   {
+    "testo": "Ziegel aus sizilianischer Herstellung."
+   },
+   {
+    "testo": "Zement und Bindemittel."
+   },
+   {
+    "testo": "Baustoffmarke im Sortiment von Cavaleri."
+   },
+   {
+    "testo": "Baustofflieferant im Sortiment von Cavaleri."
+   }
+  ],
+  "cta": {
+   "titolo": "Versenden Sie mit unserem Netzwerk",
+   "testo": "Paletten, Sammelgut oder Komplettladung: Gemeinsam finden wir die günstigste Lösung."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Partners and logistics network: Astre Italia, Astre Plus, Monier | Cavaleri",
+   "descrizione": "The Cavaleri S.r.l. network: Astre Italia consortium, Astre Plus pallet distribution with platforms in Bentivoglio (BO) and Maddaloni (CE), official carrier for Monier and building materials brands."
+  },
+  "hero": {
+   "eyebrow": "Partners",
+   "titolo": "Partners and logistics network",
+   "testo": "Strong partnerships that move goods from Sicily across Italy – and from Italy to Sicily."
+  },
+  "rete": {
+   "eyebrow": "Transport network",
+   "titolo": "Two Astre logistics platforms",
+   "testi": [
+    "With a far-sighted vision, at the end of 2018 Cavaleri S.r.l. joined the “Astre Italia” consortium, part of a European network of small and medium-sized transport and logistics companies.",
+    "Through Astre Plus we distribute pallets even in small quantities: a fast transport service that reduces costs and raises service quality, delivering goods in very short times throughout Italy."
+   ],
+   "piattaforme_titolo": "Platforms in Italy",
+   "piattaforme": [
+    {
+     "nome": "Bentivoglio freight village"
+    },
+    {
+     "nome": "Maddaloni freight village"
+    }
+   ]
+  },
+  "vantaggi": {
+   "titolo": "What the network means for customers",
+   "voci": [
+    {
+     "titolo": "Even small quantities",
+     "testo": "Ship a few pallets without paying for a whole vehicle."
+    },
+    {
+     "titolo": "Short transit times",
+     "testo": "A fast service with deliveries in very short times."
+    },
+    {
+     "titolo": "All of Italy",
+     "testo": "Coverage of the whole country through the Astre platforms."
+    },
+    {
+     "titolo": "Lower costs",
+     "testo": "Consolidating loads reduces transport costs."
+    }
+   ]
+  },
+  "partner_titolo": "Partners",
+  "partner": [
+   {
+    "tipo": "Transport network",
+    "testo": "Consortium of transport and logistics companies, part of the European Astre network. Cavaleri has been a member since the end of 2018."
+   },
+   {
+    "tipo": "Pallet distribution",
+    "testo": "Astre's pallet network, with platforms at the Bentivoglio (BO) and Maddaloni (CE) freight villages."
+   },
+   {
+    "tipo": "Customer",
+    "testo": "Cavaleri S.r.l. has been the official carrier for Monier for about 40 years."
+   }
+  ],
+  "marchi": {
+   "eyebrow": "Building materials",
+   "titolo": "Suppliers and brands we stock",
+   "testo": "The main brands in our building materials wholesale business.",
+   "visita": "Official website"
+  },
+  "elenco_marchi": [
+   {
+    "testo": "Roof tiles and roofing systems. A BMI Group brand. Cavaleri has been the official carrier for Monier for about 40 years."
+   },
+   {
+    "testo": "Concrete roof tiles and roofing systems. A BMI Group brand."
+   },
+   {
+    "testo": "Cement and hydraulic binders."
+   },
+   {
+    "testo": "Lightweight clay blocks for masonry."
+   },
+   {
+    "testo": "Lightweight and insulating solutions for construction."
+   },
+   {
+    "testo": "Lime and lime-based building products."
+   },
+   {
+    "testo": "Bricks made in Sicily."
+   },
+   {
+    "testo": "Cement and binders."
+   },
+   {
+    "testo": "Building materials brand stocked by Cavaleri."
+   },
+   {
+    "testo": "Building materials supplier stocked by Cavaleri."
+   }
+  ],
+  "cta": {
+   "titolo": "Ship with our network",
+   "testo": "Pallets, groupage or full load: together we will choose the most cost-effective solution."
+  }
+ }
+}

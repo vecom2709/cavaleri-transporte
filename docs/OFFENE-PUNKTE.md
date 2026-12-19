@@ -1,0 +1,45 @@
+# Cavaleri 2.0 – offene Punkte und nötige Freigaben
+
+Stand: 19.12.2026 · alles Folgende ist **nicht erfunden, sondern bewusst offen gelassen** und muss von Cavaleri bestätigt werden. Bis dahin steht auf der Website nur, was belegt ist.
+
+## Widersprüche in den Originalangaben (bitte klären)
+
+| Thema | Originalseite sagt | Umgang jetzt |
+|---|---|---|
+| **Flottengröße** | Home + Azienda: „circa 80 mezzi“ · Trasporti: „circa 50 unità“ · Katalog 2017: Flotte ohne Zahl | **Keine Zahl veröffentlicht.** Sobald bestätigt: Verwaltung → Impostazioni generali → Numeri chiave → neue Zeile (z. B. „circa 80 · mezzi“). Vermutung, nicht belegt: 50 = Zugmaschinen, 80 = inkl. Auflieger. |
+| E-Mail | Fußzeile: info@cavaleri.it · Meta-Beschreibung Kontakt: info@cavaleritrasporti.it · Auflieger: logistica@cavaleri.it | Überall **info@cavaleri.it**. Bitte bestätigen, an welche Adresse Angebotsanfragen gehen sollen. |
+| Telefon | Fußzeile der Vorlage nennt zusätzlich +39 0934 575872 (Text über eine „Villa“ – gehört offensichtlich zu einer anderen Firma) | **Nicht übernommen.** Verwendet: 0934 931551 und 0934 584577. |
+| Rechtssitz | Katalog 2017: Sede legale Via Cavalieri di Vittorio Veneto 85, Serradifalco · seit 02/2019 Sitz Via Empedocle 6, Caltanissetta | Angegeben ist Via Empedocle 6. Bitte bestätigen, ob dort auch der **eingetragene Rechtssitz** ist. |
+
+## Bilder
+
+- **Kopfbild Startseite** = die gelieferte Designvorlage (KI-bearbeitet: Logo aus dem Himmel entfernt, auf 4K hochgerechnet). Die fünf Scania im Bild sind eine Montage → auf der Seite als **„Visualizzazione grafica“** gekennzeichnet. Wenn es ein echtes Foto der Flotte vor dem Gebäude gibt: bitte schicken, dann entfällt die Kennzeichnung.
+- **Seeverbindungen**: Laderaum, Fähre auf See und Hafenverladung sind KI-Visualisierungen (gekennzeichnet). Echte Fotos von Cavaleri: Scania neben dem Schiff, Auflieger am Kai. Weitere echte Fähr-/Hafenfotos wären ideal.
+- **Produktbilder Frangisoli und Fontane** sind Visualisierungen (gekennzeichnet) – echte Fotos aus der Ausstellung würden sie ersetzen.
+- **Porträts** der drei Geschäftsführer stammen von der alten Website. Einwilligung zur weiteren Veröffentlichung bitte kurz bestätigen lassen.
+- Kein Bild zeigt erfundene Kennzeichen oder fremde Reederei-Logos; das reale Foto mit „Tirrenia cargo“ im Hintergrund ist ein Originalfoto von Cavaleri.
+
+## Partner und Marken
+
+- Websites **verlinkt** (öffentlich bekannte Herstellerseiten): Monier und Wierer (BMI Group), Colacem, Poroton, Leca, Unicalce – bitte kurz prüfen.
+- **Ohne Link**, weil die offizielle Adresse nicht sicher belegt ist: Astre Italia, Astre Plus, La Moderna (La Fauci), Calcementi Jonici, Bacchi, Laquattro Srl.
+- Beschreibungen der Marken sind neutral gehalten („Marchio trattato da Cavaleri“), es wurde **keine Partnerschaft** hinzugefügt.
+
+## Angaben, die fehlen (für Pflichtangaben/Vertrauen)
+
+- REA-Nummer, Gesellschaftskapital, PEC-Adresse (für das Impressum einer S.r.l. üblich).
+- Eintragung im Albo nazionale degli autotrasportatori, ggf. Albo Gestori Ambientali (Abfalltransport).
+- Seit wann genau „trasportatore ufficiale Monier“ (Originalseite: „circa 40 anni“).
+- Öffnungszeiten Mo–Fr 8–18 Uhr stammen aus Uwes Angaben, nicht von der alten Seite – bitte bestätigen.
+- WhatsApp: **nicht eingerichtet**, weil keine Nummer bestätigt ist.
+- Häfen in Sizilien (Ankunft) sind auf der Karte bewusst nicht benannt – nur „Sicilia“. Keine Fahrpläne, Reedereien oder Laufzeiten veröffentlicht.
+- „Azolo“ ist wie auf der Originalseite nur genannt, ohne eigene Beschreibung.
+- Katalog-PDF ist die Ausgabe 2017 (mit Preisen) – Hinweis „Edizione 2017“ steht dabei. Neuere Fassung?
+
+## Technik vor dem Livegang
+
+1. Netlify mit dem GitHub-Repository verbinden (Zweig `v2` zur Vorschau, später `main`).
+2. Umgebungsvariablen setzen: `FORM_SECRET` (beliebige lange Zeichenkette), optional `SMTP_*` und `MAIL_TO`.
+3. Netlify → Forms: Formularerkennung einschalten, E-Mail-Benachrichtigung „preventivo“ an die bestätigte Adresse.
+4. Für die Verwaltung: GitHub-OAuth bei Netlify hinterlegen, Mitarbeiter als Mitglieder des Repositorys einladen.
+5. Zum Livegang: `INDICIZZA=1`, Domain cavaleri.it auf Netlify umstellen (DNS), alte Adressen leiten automatisch weiter.

@@ -1,0 +1,957 @@
+{
+ "_logo": {
+  "w": 2286,
+  "h": 707
+ },
+ "hero": {
+  "w": 5912,
+  "h": 2816,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2400,
+   3200,
+   3840
+  ],
+  "herkunft": "visual"
+ },
+ "flotta-scania": {
+  "w": 2040,
+  "h": 1536,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2040
+  ],
+  "herkunft": "foto"
+ },
+ "flotta-schierata": {
+  "w": 1152,
+  "h": 1085,
+  "breiten": [
+   480,
+   800,
+   1152
+  ],
+  "herkunft": "foto"
+ },
+ "scania-aeroporto": {
+  "w": 944,
+  "h": 1076,
+  "breiten": [
+   480,
+   800,
+   944
+  ],
+  "herkunft": "foto"
+ },
+ "scania-imbarco": {
+  "w": 1500,
+  "h": 843,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1500
+  ],
+  "herkunft": "foto"
+ },
+ "ribaltabile": {
+  "w": 1500,
+  "h": 1200,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1500
+  ],
+  "herkunft": "foto"
+ },
+ "ribaltabili-toscana": {
+  "w": 1500,
+  "h": 758,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1500
+  ],
+  "herkunft": "foto"
+ },
+ "rimorchio-kogel": {
+  "w": 1152,
+  "h": 1228,
+  "breiten": [
+   480,
+   800,
+   1152
+  ],
+  "herkunft": "foto"
+ },
+ "rimorchio-krone": {
+  "w": 1152,
+  "h": 1228,
+  "breiten": [
+   480,
+   800,
+   1152
+  ],
+  "herkunft": "foto"
+ },
+ "daf-piazzale": {
+  "w": 1152,
+  "h": 1085,
+  "breiten": [
+   480,
+   800,
+   1152
+  ],
+  "herkunft": "foto"
+ },
+ "lavoro-cabina": {
+  "w": 464,
+  "h": 832,
+  "breiten": [
+   464
+  ],
+  "herkunft": "foto"
+ },
+ "persona-francesco": {
+  "w": 390,
+  "h": 488,
+  "breiten": [
+   390
+  ],
+  "herkunft": "foto"
+ },
+ "persona-giusy": {
+  "w": 397,
+  "h": 496,
+  "breiten": [
+   397
+  ],
+  "herkunft": "foto"
+ },
+ "persona-tonino": {
+  "w": 397,
+  "h": 496,
+  "breiten": [
+   397
+  ],
+  "herkunft": "foto"
+ },
+ "sede-piazzale": {
+  "w": 1600,
+  "h": 655,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "sede-deposito": {
+  "w": 1600,
+  "h": 655,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "sede-semirimorchi": {
+  "w": 1600,
+  "h": 655,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "flotta-fila": {
+  "w": 1061,
+  "h": 500,
+  "breiten": [
+   480,
+   800,
+   1061
+  ],
+  "herkunft": "foto"
+ },
+ "sede-uffici": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "sede-coperture": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "deposito-laterizi": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "coperture-esposizione": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "azienda-sede": {
+  "w": 1600,
+  "h": 550,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "storia-1989": {
+  "w": 1061,
+  "h": 500,
+  "breiten": [
+   480,
+   800,
+   1061
+  ],
+  "herkunft": "foto"
+ },
+ "contatti-flotta": {
+  "w": 1600,
+  "h": 550,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "flotta-panorama": {
+  "w": 1920,
+  "h": 300,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ],
+  "herkunft": "foto"
+ },
+ "astre-plus": {
+  "w": 1637,
+  "h": 668,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   1637
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-fila": {
+  "w": 1600,
+  "h": 550,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-panorama": {
+  "w": 1600,
+  "h": 550,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "storia-1974": {
+  "w": 2480,
+  "h": 1596,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2400,
+   2480
+  ],
+  "herkunft": "catalogo"
+ },
+ "logo-astre": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "logo"
+ },
+ "trasporti-1": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-2": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-3": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-4": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-5": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-6": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-7": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-8": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-9": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-10": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-11": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "trasporti-12": {
+  "w": 520,
+  "h": 350,
+  "breiten": [
+   480,
+   520
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-1": {
+  "w": 790,
+  "h": 400,
+  "breiten": [
+   480,
+   790
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-2": {
+  "w": 790,
+  "h": 400,
+  "breiten": [
+   480,
+   790
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-3": {
+  "w": 785,
+  "h": 400,
+  "breiten": [
+   480,
+   785
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-4": {
+  "w": 785,
+  "h": 400,
+  "breiten": [
+   480,
+   785
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-5": {
+  "w": 785,
+  "h": 400,
+  "breiten": [
+   480,
+   785
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-6": {
+  "w": 785,
+  "h": 400,
+  "breiten": [
+   480,
+   785
+  ],
+  "herkunft": "foto"
+ },
+ "ingrosso-7": {
+  "w": 785,
+  "h": 400,
+  "breiten": [
+   480,
+   785
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-01": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-02": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-03": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-04": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-05": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-06": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-07": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-08": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-09": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-10": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-11": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-12": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-13": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-14": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-15": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-16": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-17": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-18": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-19": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "gallery-20": {
+  "w": 900,
+  "h": 600,
+  "breiten": [
+   480,
+   800,
+   900
+  ],
+  "herkunft": "foto"
+ },
+ "marchio-01": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-02": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-03": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-04": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-05": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-06": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-07": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-08": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-09": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "marchio-10": {
+  "w": 360,
+  "h": 216,
+  "breiten": [
+   360
+  ],
+  "herkunft": "logo"
+ },
+ "prod-forati": {
+  "w": 2237,
+  "h": 417,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2237
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-tavelle": {
+  "w": 1010,
+  "h": 333,
+  "breiten": [
+   480,
+   800,
+   1010
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-poroton": {
+  "w": 1283,
+  "h": 455,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1283
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-mattone": {
+  "w": 328,
+  "h": 410,
+  "breiten": [
+   328
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-tufo": {
+  "w": 437,
+  "h": 401,
+  "breiten": [
+   437
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-cemento": {
+  "w": 601,
+  "h": 273,
+  "breiten": [
+   480,
+   601
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-inerti": {
+  "w": 459,
+  "h": 447,
+  "breiten": [
+   459
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-granulati": {
+  "w": 2332,
+  "h": 393,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2332
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-porfido": {
+  "w": 2480,
+  "h": 712,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2400,
+   2480
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-cubetti": {
+  "w": 2480,
+  "h": 596,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2400,
+   2480
+  ],
+  "herkunft": "catalogo"
+ },
+ "prod-rivestimento": {
+  "w": 793,
+  "h": 674,
+  "breiten": [
+   480,
+   793
+  ],
+  "herkunft": "catalogo"
+ },
+ "mare-stiva": {
+  "w": 2752,
+  "h": 1536,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2400,
+   2752
+  ],
+  "herkunft": "visual"
+ },
+ "mare-traghetto": {
+  "w": 2752,
+  "h": 1536,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2400,
+   2752
+  ],
+  "herkunft": "visual"
+ },
+ "mare-porto": {
+  "w": 2752,
+  "h": 1536,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600,
+   2400,
+   2752
+  ],
+  "herkunft": "visual"
+ },
+ "prod-frangisoli": {
+  "w": 1200,
+  "h": 896,
+  "breiten": [
+   480,
+   800,
+   1200
+  ],
+  "herkunft": "visual"
+ },
+ "prod-fontana": {
+  "w": 1200,
+  "h": 896,
+  "breiten": [
+   480,
+   800,
+   1200
+  ],
+  "herkunft": "visual"
+ },
+ "piazzale-poster": {
+  "w": 464,
+  "h": 832,
+  "breiten": [
+   464
+  ],
+  "herkunft": "foto"
+ }
+}

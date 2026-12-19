@@ -1,0 +1,155 @@
+# Cavaleri S.r.l. – Website 2.0 (Netlify)
+[build]
+  command = "python3 tools/build.py"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# ---- Weiterleitungen der bisherigen Adressen (www.cavaleri.it) ----
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/azienda.php"
+  to = "/azienda/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/trasporti.php"
+  to = "/trasporti/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ingrosso-edilizia.php"
+  to = "/ingrosso-edilizia/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/gallery.php"
+  to = "/gallery/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contatti.php"
+  to = "/contatti/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/servizi"
+  to = "/trasporti/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/images/*"
+  to = "/gallery/"
+  status = 301
+# ---- Adressen der Vorgängerfassung (Netlify-Vorschau) ----
+[[redirects]]
+  from = "/edilizia/*"
+  to = "/ingrosso-edilizia/"
+  status = 301
+[[redirects]]
+  from = "/rotta/*"
+  to = "/collegamenti-marittimi/"
+  status = 301
+[[redirects]]
+  from = "/deposito/*"
+  to = "/trasporti/deposito-logistica/"
+  status = 301
+[[redirects]]
+  from = "/groupage/*"
+  to = "/trasporti/groupage/"
+  status = 301
+[[redirects]]
+  from = "/lavora/*"
+  to = "/contatti/"
+  status = 301
+[[redirects]]
+  from = "/de/edilizia/*"
+  to = "/de/ingrosso-edilizia/"
+  status = 301
+[[redirects]]
+  from = "/en/edilizia/*"
+  to = "/en/ingrosso-edilizia/"
+  status = 301
+[[redirects]]
+  from = "/de/rotta/*"
+  to = "/de/collegamenti-marittimi/"
+  status = 301
+[[redirects]]
+  from = "/en/rotta/*"
+  to = "/en/collegamenti-marittimi/"
+  status = 301
+# ---- Sprachfassungen: eigene 404-Seiten ----
+[[redirects]]
+  from = "/de/*"
+  to = "/de/404.html"
+  status = 404
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404
+
+# ---- Sicherheit (zuerst die allgemeine Regel, danach die besonderen) ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; connect-src 'self' https://api.github.com https://api.netlify.com https://raw.githubusercontent.com https://*.githubusercontent.com; frame-src 'self' https://api.netlify.com https://github.com; form-action 'self' https://github.com; base-uri 'self'; object-src 'none'"
+[[headers]]
+  for = "/__forms.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/marke/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

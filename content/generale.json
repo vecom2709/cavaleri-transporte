@@ -1,0 +1,444 @@
+{
+ "it": {
+  "sito": {
+   "nome": "Cavaleri S.r.l.",
+   "claim": "Trasporti nazionali e internazionali"
+  },
+  "dati": {
+   "ragione_sociale": "Cavaleri S.r.l.",
+   "via": "Via Empedocle 6",
+   "zona": "Zona Industriale",
+   "cap": "93100",
+   "citta": "Caltanissetta",
+   "provincia": "CL",
+   "paese": "Italia",
+   "piva": "01764920854",
+   "telefoni": [
+    "+39 0934 931551",
+    "+39 0934 584577"
+   ],
+   "email": "info@cavaleri.it",
+   "lat": 37.46503,
+   "lng": 14.05186,
+   "orari": "Lunedì – venerdì, 8:00 – 18:00"
+  },
+  "social": {
+   "facebook": "https://www.facebook.com/cavaleritrasporti/",
+   "instagram": "https://www.instagram.com/cavaleritrasporti/",
+   "youtube": "https://www.youtube.com/channel/UCK0ooeE9STA91G86iuXrLNQ"
+  },
+  "catalogo": {
+   "file": "/cavaleri-srl-catalogo.pdf",
+   "titolo": "Catalogo aziendale",
+   "testo": "Scarica il nostro catalogo (edizione 2017).",
+   "bottone": "Scarica il catalogo (PDF, 29 MB)"
+  },
+  "nav": {
+   "home": "Home",
+   "azienda": "Azienda",
+   "trasporti": "Trasporti",
+   "flotta": "Flotta",
+   "marittimo": "Collegamenti marittimi",
+   "edilizia": "Ingrosso Edilizia",
+   "partner": "Partner",
+   "gallery": "Gallery",
+   "contatti": "Contatti"
+  },
+  "cta_preventivo": "Richiedi un preventivo",
+  "lingue": {
+   "it": "Italiano",
+   "de": "Deutsch",
+   "en": "English",
+   "etichetta": "Lingua"
+  },
+  "ui": {
+   "salta": "Vai al contenuto",
+   "menu": "Menu",
+   "chiudi": "Chiudi",
+   "home_logo": "Cavaleri S.r.l. – Home",
+   "scopri": "Scopri di più",
+   "tutti": "Tutti",
+   "precedente": "Precedente",
+   "successivo": "Successivo",
+   "apri_immagine": "Apri immagine",
+   "ingrandisci": "Ingrandisci",
+   "schermo_intero": "Schermo intero",
+   "visual": "Visualizzazione grafica",
+   "visual_nota": "Immagine generata a scopo illustrativo, non è una fotografia dell'azienda.",
+   "catalogo_nota": "Immagine dal catalogo Cavaleri",
+   "chiama": "Chiama",
+   "scrivi": "Scrivi un'e-mail",
+   "percorso": "Calcola il percorso",
+   "torna_su": "Torna su",
+   "leggi": "Leggi tutto",
+   "richiedi_offerta": "Richiedi un'offerta",
+   "dettagli": "Dettagli",
+   "tel": "Tel.",
+   "email": "E-mail",
+   "piva": "P.IVA",
+   "sede": "Sede",
+   "orari": "Orari",
+   "breadcrumb": "Percorso di navigazione",
+   "altri_servizi": "Altri servizi",
+   "mezzi": "Con quali mezzi",
+   "vantaggi": "Cosa ti garantiamo",
+   "galleria_di": "Immagine {n} di {t}",
+   "nessun_risultato": "Nessuna immagine in questa categoria.",
+   "video": "Video",
+   "riproduci": "Riproduci video"
+  },
+  "footer": {
+   "testo": "Trasporti nazionali e internazionali, deposito, groupage e ingrosso di materiale edile. Dal 1974 dal cuore della Sicilia.",
+   "col_azienda": "Azienda",
+   "col_servizi": "Servizi",
+   "col_contatti": "Contatti",
+   "col_social": "Social",
+   "privacy": "Privacy policy",
+   "note": "Note legali",
+   "diritti": "Tutti i diritti riservati.",
+   "crediti": "Realizzazione: Vecom Design"
+  },
+  "kpi": [
+   {
+    "numero": 1974,
+    "formato": "anno",
+    "prefisso": "",
+    "suffisso": "",
+    "etichetta": "Anno di fondazione a Serradifalco",
+    "icona": "calendario"
+   },
+   {
+    "numero": 30,
+    "formato": "numero",
+    "prefisso": "circa ",
+    "suffisso": "",
+    "etichetta": "dipendenti e autisti qualificati",
+    "icona": "persone"
+   },
+   {
+    "numero": 2000,
+    "formato": "numero",
+    "prefisso": "",
+    "suffisso": " m²",
+    "etichetta": "di capannone coperto",
+    "icona": "magazzino"
+   },
+   {
+    "numero": 30000,
+    "formato": "numero",
+    "prefisso": "",
+    "suffisso": " m²",
+    "etichetta": "di piazzale",
+    "icona": "piazzale"
+   },
+   {
+    "numero": 24,
+    "formato": "h24",
+    "prefisso": "",
+    "suffisso": "",
+    "etichetta": "automezzi televigilati, 24 ore su 24",
+    "icona": "scudo"
+   },
+   {
+    "numero": 40,
+    "formato": "numero",
+    "prefisso": "circa ",
+    "suffisso": " anni",
+    "etichetta": "trasportatore ufficiale Monier",
+    "icona": "stretta"
+   }
+  ],
+  "contatti": [
+   {
+    "reparto": "Amministrazione",
+    "nome": "Giusy Cavaleri",
+    "ruolo": "Responsabile area finanziaria",
+    "tel": "+39 366 356 7922",
+    "email": "giusy@cavaleri.it",
+    "foto": "persona-giusy"
+   },
+   {
+    "reparto": "Logistica",
+    "nome": "Tonino Cavaleri",
+    "ruolo": "Responsabile logistica e controllo efficienza mezzi",
+    "tel": "+39 348 806 3773",
+    "email": "tonino@cavaleri.it",
+    "foto": "persona-tonino"
+   },
+   {
+    "reparto": "Commercio",
+    "nome": "Francesco Cavaleri",
+    "ruolo": "Amministratore e responsabile commerciale",
+    "tel": "+39 348 806 3771",
+    "email": "francesco@cavaleri.it",
+    "foto": "persona-francesco"
+   },
+   {
+    "reparto": "Deposito",
+    "nome": "Liborio Romano",
+    "ruolo": "Deposito",
+    "tel": "+39 0934 931551",
+    "email": "romano.liborio@bmigroup.com",
+    "foto": ""
+   }
+  ],
+  "seo": {
+   "descrizione": "Cavaleri S.r.l. – trasporti nazionali e internazionali, collegamenti via mare tra Sicilia e continente, deposito, groupage e ingrosso di materiale edile a Caltanissetta."
+  },
+  "errore404": {
+   "titolo": "Pagina non trovata",
+   "testo": "La pagina che cerchi non esiste o è stata spostata. Nel nuovo sito trovi tutti i contenuti a partire dalla home.",
+   "bottone": "Torna alla home"
+  }
+ },
+ "de": {
+  "sito": {
+   "claim": "Nationale und internationale Transporte"
+  },
+  "dati": {
+   "paese": "Italien",
+   "orari": "Montag – Freitag, 8:00 – 18:00 Uhr"
+  },
+  "catalogo": {
+   "titolo": "Firmenkatalog",
+   "testo": "Laden Sie unseren Katalog herunter (Ausgabe 2017).",
+   "bottone": "Katalog herunterladen (PDF, 29 MB)"
+  },
+  "nav": {
+   "home": "Home",
+   "azienda": "Unternehmen",
+   "trasporti": "Transporte",
+   "flotta": "Flotte",
+   "marittimo": "Seeverbindungen",
+   "edilizia": "Baustoffhandel",
+   "partner": "Partner",
+   "gallery": "Galerie",
+   "contatti": "Kontakt"
+  },
+  "cta_preventivo": "Angebot anfordern",
+  "lingue": {
+   "etichetta": "Sprache"
+  },
+  "ui": {
+   "salta": "Zum Inhalt springen",
+   "menu": "Menü",
+   "chiudi": "Schließen",
+   "home_logo": "Cavaleri S.r.l. – Startseite",
+   "scopri": "Mehr erfahren",
+   "tutti": "Alle",
+   "precedente": "Zurück",
+   "successivo": "Weiter",
+   "apri_immagine": "Bild öffnen",
+   "ingrandisci": "Vergrößern",
+   "schermo_intero": "Vollbild",
+   "visual": "Grafische Visualisierung",
+   "visual_nota": "Zur Veranschaulichung erzeugtes Bild, keine Fotografie des Unternehmens.",
+   "catalogo_nota": "Bild aus dem Cavaleri-Katalog",
+   "chiama": "Anrufen",
+   "scrivi": "E-Mail schreiben",
+   "percorso": "Route berechnen",
+   "torna_su": "Nach oben",
+   "leggi": "Weiterlesen",
+   "richiedi_offerta": "Angebot anfordern",
+   "dettagli": "Details",
+   "tel": "Tel.",
+   "email": "E-Mail",
+   "piva": "USt-IdNr. (P.IVA)",
+   "sede": "Sitz",
+   "orari": "Öffnungszeiten",
+   "breadcrumb": "Brotkrumen-Navigation",
+   "altri_servizi": "Weitere Leistungen",
+   "mezzi": "Mit welchen Fahrzeugen",
+   "vantaggi": "Was wir Ihnen garantieren",
+   "galleria_di": "Bild {n} von {t}",
+   "nessun_risultato": "Keine Bilder in dieser Kategorie.",
+   "video": "Video",
+   "riproduci": "Video abspielen"
+  },
+  "footer": {
+   "testo": "Nationale und internationale Transporte, Lager, Sammelgut und Baustoffgroßhandel. Seit 1974 aus dem Herzen Siziliens.",
+   "col_azienda": "Unternehmen",
+   "col_servizi": "Leistungen",
+   "col_contatti": "Kontakt",
+   "col_social": "Social Media",
+   "privacy": "Datenschutz",
+   "note": "Impressum",
+   "diritti": "Alle Rechte vorbehalten.",
+   "crediti": "Umsetzung: Vecom Design"
+  },
+  "kpi": [
+   {
+    "etichetta": "Gründungsjahr in Serradifalco"
+   },
+   {
+    "prefisso": "rund ",
+    "etichetta": "Mitarbeiter und qualifizierte Fahrer"
+   },
+   {
+    "etichetta": "überdachte Lagerhalle"
+   },
+   {
+    "etichetta": "Betriebsgelände"
+   },
+   {
+    "etichetta": "Fahrzeugüberwachung rund um die Uhr"
+   },
+   {
+    "prefisso": "rund ",
+    "suffisso": " Jahre",
+    "etichetta": "offizieller Transporteur für Monier"
+   }
+  ],
+  "contatti": [
+   {
+    "reparto": "Verwaltung",
+    "ruolo": "Leitung Finanzen"
+   },
+   {
+    "reparto": "Logistik",
+    "ruolo": "Leitung Logistik und Fuhrparkkontrolle"
+   },
+   {
+    "reparto": "Vertrieb",
+    "ruolo": "Geschäftsführer und Vertriebsleiter"
+   },
+   {
+    "reparto": "Lager",
+    "ruolo": "Lager"
+   }
+  ],
+  "seo": {
+   "descrizione": "Cavaleri S.r.l. – nationale und internationale Transporte, Seeverbindungen zwischen Sizilien und dem Festland, Lager, Sammelgut und Baustoffgroßhandel in Caltanissetta."
+  },
+  "errore404": {
+   "titolo": "Seite nicht gefunden",
+   "testo": "Die gesuchte Seite existiert nicht oder wurde verschoben. Auf der neuen Website finden Sie alle Inhalte ab der Startseite.",
+   "bottone": "Zur Startseite"
+  }
+ },
+ "en": {
+  "sito": {
+   "claim": "National and international transport"
+  },
+  "dati": {
+   "paese": "Italy",
+   "orari": "Monday – Friday, 8:00 am – 6:00 pm"
+  },
+  "catalogo": {
+   "titolo": "Company catalogue",
+   "testo": "Download our catalogue (2017 edition).",
+   "bottone": "Download the catalogue (PDF, 29 MB)"
+  },
+  "nav": {
+   "home": "Home",
+   "azienda": "Company",
+   "trasporti": "Transport",
+   "flotta": "Fleet",
+   "marittimo": "Sea connections",
+   "edilizia": "Building materials",
+   "partner": "Partners",
+   "gallery": "Gallery",
+   "contatti": "Contact"
+  },
+  "cta_preventivo": "Request a quote",
+  "lingue": {
+   "etichetta": "Language"
+  },
+  "ui": {
+   "salta": "Skip to content",
+   "menu": "Menu",
+   "chiudi": "Close",
+   "home_logo": "Cavaleri S.r.l. – Home",
+   "scopri": "Learn more",
+   "tutti": "All",
+   "precedente": "Previous",
+   "successivo": "Next",
+   "apri_immagine": "Open image",
+   "ingrandisci": "Zoom",
+   "schermo_intero": "Full screen",
+   "visual": "Graphic visualisation",
+   "visual_nota": "Image generated for illustration purposes, not a photograph of the company.",
+   "catalogo_nota": "Image from the Cavaleri catalogue",
+   "chiama": "Call",
+   "scrivi": "Send an e-mail",
+   "percorso": "Get directions",
+   "torna_su": "Back to top",
+   "leggi": "Read more",
+   "richiedi_offerta": "Request an offer",
+   "dettagli": "Details",
+   "tel": "Tel.",
+   "email": "E-mail",
+   "piva": "VAT no.",
+   "sede": "Head office",
+   "orari": "Opening hours",
+   "breadcrumb": "Breadcrumb",
+   "altri_servizi": "Other services",
+   "mezzi": "Which vehicles",
+   "vantaggi": "What we guarantee",
+   "galleria_di": "Image {n} of {t}",
+   "nessun_risultato": "No images in this category.",
+   "video": "Video",
+   "riproduci": "Play video"
+  },
+  "footer": {
+   "testo": "National and international transport, warehousing, groupage and building materials wholesale. Since 1974, from the heart of Sicily.",
+   "col_azienda": "Company",
+   "col_servizi": "Services",
+   "col_contatti": "Contact",
+   "col_social": "Social",
+   "privacy": "Privacy policy",
+   "note": "Legal notice",
+   "diritti": "All rights reserved.",
+   "crediti": "Website by Vecom Design"
+  },
+  "kpi": [
+   {
+    "etichetta": "founded in Serradifalco"
+   },
+   {
+    "prefisso": "about ",
+    "etichetta": "employees and qualified drivers"
+   },
+   {
+    "etichetta": "covered warehouse"
+   },
+   {
+    "etichetta": "yard"
+   },
+   {
+    "etichetta": "vehicles monitored around the clock"
+   },
+   {
+    "prefisso": "about ",
+    "suffisso": " years",
+    "etichetta": "official carrier for Monier"
+   }
+  ],
+  "contatti": [
+   {
+    "reparto": "Administration",
+    "ruolo": "Head of finance"
+   },
+   {
+    "reparto": "Logistics",
+    "ruolo": "Head of logistics and fleet efficiency"
+   },
+   {
+    "reparto": "Sales",
+    "ruolo": "Managing director and head of sales"
+   },
+   {
+    "reparto": "Warehouse",
+    "ruolo": "Warehouse"
+   }
+  ],
+  "seo": {
+   "descrizione": "Cavaleri S.r.l. – national and international transport, sea connections between Sicily and mainland Italy, warehousing, groupage and building materials wholesale in Caltanissetta."
+  },
+  "errore404": {
+   "titolo": "Page not found",
+   "testo": "The page you are looking for does not exist or has moved. You will find all content of the new website starting from the home page.",
+   "bottone": "Back to home"
+  }
+ }
+}

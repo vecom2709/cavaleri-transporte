@@ -1,0 +1,619 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Ingrosso materiale edile a Caltanissetta | Laterizi, pietra, cemento, inerti | Cavaleri",
+   "descrizione": "Ingrosso di materiale edile a Caltanissetta: forati, mattoni pieni, Poroton, coperture, frangisoli, pietra di rivestimento, fontane, cemento, legname, tufo, azolo, pietrisco e sabbia. Consegna in cantiere."
+  },
+  "hero": {
+   "immagine": "ingrosso-panorama",
+   "eyebrow": "Ingrosso edilizia",
+   "titolo": "Ingrosso di materiale edile",
+   "testo": "Una lunga esperienza nella vendita e nel commercio di materiali per l'edilizia."
+  },
+  "intro": {
+   "titolo": "Un assortimento completo, da vedere dal vivo",
+   "testi": [
+    "Disponiamo di ampi spazi espositivi ove poter visionare un assortimento completo di prodotti per l'edilizia.",
+    "Forniamo un servizio accurato di vendita e consulenza su tutte le tipologie trattate e trattiamo solo prodotti di qualità dei marchi più affermati."
+   ]
+  },
+  "servizi": [
+   {
+    "icona": "cuffie",
+    "titolo": "Consulenza",
+    "testo": "Ti aiutiamo a scegliere il materiale giusto per ogni lavorazione."
+   },
+   {
+    "icona": "occhio",
+    "titolo": "Esposizione",
+    "testo": "Ampi spazi espositivi per vedere i prodotti dal vivo."
+   },
+   {
+    "icona": "magazzino",
+    "titolo": "Deposito",
+    "testo": "Materiale disponibile nel nostro deposito di Caltanissetta."
+   },
+   {
+    "icona": "camion",
+    "titolo": "Consegna in cantiere",
+    "testo": "Mezzi propri per le consegne di materiale edile direttamente in cantiere."
+   }
+  ],
+  "catalogo_titolo": "I nostri prodotti",
+  "catalogo_testo": "Seleziona una famiglia di prodotti. Prezzi e disponibilità su richiesta.",
+  "gruppi": {
+   "tutti": "Tutti",
+   "laterizi": "Laterizi e coperture",
+   "pietre": "Pietre e tufo",
+   "leganti": "Cemento e inerti",
+   "legno": "Legname",
+   "esterni": "Arredo esterni"
+  },
+  "prodotti": [
+   {
+    "id": "forati",
+    "gruppo": "laterizi",
+    "titolo": "Laterizi forati",
+    "immagine": "prod-forati",
+    "testo": "Forati per tamponamento e per tramezzatura, in diversi formati.",
+    "voci": [
+     "Forati per tamponamento",
+     "Forati per tramezzatura",
+     "Forato tipo 8x24x30",
+     "Forato tipo 6x24x30",
+     "Forato tipo 8x12x24"
+    ]
+   },
+   {
+    "id": "mattoni",
+    "gruppo": "laterizi",
+    "titolo": "Mattoni pieni",
+    "immagine": "prod-mattone",
+    "testo": "Mattoni pieni e pressati per murature e finiture faccia a vista.",
+    "voci": [
+     "Mattoni pieni",
+     "Mattone pressato"
+    ]
+   },
+   {
+    "id": "poroton",
+    "gruppo": "laterizi",
+    "titolo": "Blocchi Poroton",
+    "immagine": "prod-poroton",
+    "testo": "Blocchi in laterizio alleggerito per murature portanti e di tamponamento.",
+    "voci": [
+     "Poroton P600",
+     "Poroton P700",
+     "Poroton P800"
+    ]
+   },
+   {
+    "id": "tavelle",
+    "gruppo": "laterizi",
+    "titolo": "Tavelloni e tavelle",
+    "immagine": "prod-tavelle",
+    "testo": "Elementi in laterizio per solai, coperture e sottofondi.",
+    "voci": [
+     "Tavellone H6x25, lunghezza da 50 a 220 cm",
+     "Tavella Perret 3x25x50"
+    ]
+   },
+   {
+    "id": "coperture",
+    "gruppo": "laterizi",
+    "titolo": "Laterizi e coperture",
+    "immagine": "coperture-esposizione",
+    "testo": "Assortimento completo di tegole e coperture, visibile nella nostra esposizione.",
+    "voci": [
+     "Tegole",
+     "Coppi",
+     "Accessori per coperture"
+    ]
+   },
+   {
+    "id": "frangisoli",
+    "gruppo": "laterizi",
+    "titolo": "Frangisoli",
+    "immagine": "prod-frangisoli",
+    "testo": "Elementi frangisole per schermature e pareti ventilate.",
+    "voci": [
+     "Frangisoli"
+    ]
+   },
+   {
+    "id": "rivestimento",
+    "gruppo": "pietre",
+    "titolo": "Pietra di rivestimento",
+    "immagine": "prod-rivestimento",
+    "testo": "Scorza calcarea da cava, listelli e squadrati per rivestimenti di pregio.",
+    "voci": [
+     "Scorza calcarea da cava",
+     "Listelli tranciati",
+     "Squadrato tranciato"
+    ]
+   },
+   {
+    "id": "porfido",
+    "gruppo": "pietre",
+    "titolo": "Porfido e cubetti",
+    "immagine": "prod-cubetti",
+    "testo": "Porfido del Trentino in lastrame e cubetti, cubetti e sampietrini per pavimentazioni.",
+    "voci": [
+     "Porfido del Trentino – lastrame",
+     "Cubetti di porfido",
+     "Cubetti e sampietrini"
+    ]
+   },
+   {
+    "id": "granulati",
+    "gruppo": "pietre",
+    "titolo": "Granulati e ciottoli decorativi",
+    "immagine": "prod-granulati",
+    "testo": "Granulati e ciottoli selezionati e lavati, provenienti dalle cave di marmo italiane.",
+    "voci": [
+     "Bianco Carrara",
+     "Rosso Verona",
+     "Giallo Siena",
+     "Verde Alpi",
+     "Nero Ebano",
+     "Grigio Bardiglio",
+     "Brecciolino Firenze",
+     "Misti italiani"
+    ]
+   },
+   {
+    "id": "tufo",
+    "gruppo": "pietre",
+    "titolo": "Conci di tufo",
+    "immagine": "prod-tufo",
+    "testo": "Conci e blocchi di tufo per murature tradizionali.",
+    "voci": [
+     "Conci di tufo",
+     "Blocchi di tufo"
+    ]
+   },
+   {
+    "id": "fontane",
+    "gruppo": "esterni",
+    "titolo": "Fontane per esterni",
+    "immagine": "prod-fontana",
+    "testo": "Fontane e complementi in pietra per giardini e spazi esterni.",
+    "voci": [
+     "Fontane per esterni",
+     "Pietre ornamentali da giardino"
+    ]
+   },
+   {
+    "id": "cemento",
+    "gruppo": "leganti",
+    "titolo": "Cemento",
+    "immagine": "prod-cemento",
+    "testo": "Cemento in sacchi nelle classi di resistenza più richieste.",
+    "voci": [
+     "Cemento 32,5R",
+     "Cemento 42,5R",
+     "Cemento bianco 32,5R"
+    ]
+   },
+   {
+    "id": "inerti",
+    "gruppo": "leganti",
+    "titolo": "Inerti: sabbia, pietrisco, azolo",
+    "immagine": "prod-inerti",
+    "testo": "Inerti per calcestruzzi, malte e sottofondi.",
+    "voci": [
+     "Sabbia",
+     "Pietrisco",
+     "Azolo"
+    ]
+   },
+   {
+    "id": "legname",
+    "gruppo": "legno",
+    "titolo": "Legname",
+    "immagine": "gallery-12",
+    "testo": "Legname da costruzione in travi e tavole, disponibile a deposito.",
+    "voci": [
+     "Travi",
+     "Tavole",
+     "Legname da costruzione"
+    ]
+   }
+  ],
+  "scheda_voci": "Disponibile",
+  "scheda_richiesta": "Richiedi un'offerta per questo prodotto",
+  "marchi": {
+   "eyebrow": "Fornitori",
+   "titolo": "I principali marchi trattati",
+   "testo": "I nostri partner nella fornitura di materiale edile."
+  },
+  "catalogo": {
+   "titolo": "Catalogo aziendale",
+   "testo": "Il catalogo Cavaleri raccoglie granulati, pietre, porfido e laterizi. Edizione 2017: per prezzi e disponibilità aggiornati contattaci."
+  },
+  "cta": {
+   "titolo": "Ti serve materiale in cantiere?",
+   "testo": "Indicaci prodotti, quantità e luogo di consegna: prepariamo la tua offerta."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Baustoffgroßhandel in Caltanissetta | Ziegel, Naturstein, Zement, Zuschlagstoffe | Cavaleri",
+   "descrizione": "Baustoffgroßhandel in Caltanissetta: Lochziegel, Vollziegel, Poroton, Dacheindeckungen, Sonnenschutzelemente, Verblendstein, Brunnen, Zement, Holz, Tuff, Azolo, Schotter und Sand. Lieferung auf die Baustelle."
+  },
+  "hero": {
+   "eyebrow": "Baustoffhandel",
+   "titolo": "Baustoffgroßhandel",
+   "testo": "Langjährige Erfahrung im Verkauf und Handel von Baustoffen."
+  },
+  "intro": {
+   "titolo": "Ein komplettes Sortiment – live zu sehen",
+   "testi": [
+    "Auf unseren großzügigen Ausstellungsflächen können Sie ein komplettes Sortiment an Baustoffen besichtigen.",
+    "Wir bieten sorgfältigen Verkauf und Beratung zu allen Produktgruppen und führen ausschließlich Qualitätsprodukte namhafter Marken."
+   ]
+  },
+  "servizi": [
+   {
+    "titolo": "Beratung",
+    "testo": "Wir helfen Ihnen, das richtige Material für jede Arbeit zu wählen."
+   },
+   {
+    "titolo": "Ausstellung",
+    "testo": "Großzügige Ausstellungsflächen, um die Produkte live zu sehen."
+   },
+   {
+    "titolo": "Lager",
+    "testo": "Material vorrätig in unserem Lager in Caltanissetta."
+   },
+   {
+    "titolo": "Lieferung auf die Baustelle",
+    "testo": "Eigene Fahrzeuge für die Lieferung von Baustoffen direkt auf die Baustelle."
+   }
+  ],
+  "catalogo_titolo": "Unsere Produkte",
+  "catalogo_testo": "Wählen Sie eine Produktgruppe. Preise und Verfügbarkeit auf Anfrage.",
+  "gruppi": {
+   "tutti": "Alle",
+   "laterizi": "Ziegel und Dach",
+   "pietre": "Naturstein und Tuff",
+   "leganti": "Zement und Zuschlagstoffe",
+   "legno": "Holz",
+   "esterni": "Außenbereich"
+  },
+  "prodotti": [
+   {
+    "titolo": "Hochlochziegel",
+    "testo": "Lochziegel für Ausfachung und Trennwände in verschiedenen Formaten.",
+    "voci": [
+     "Lochziegel für Ausfachung",
+     "Lochziegel für Trennwände",
+     "Lochziegel 8x24x30",
+     "Lochziegel 6x24x30",
+     "Lochziegel 8x12x24"
+    ]
+   },
+   {
+    "titolo": "Vollziegel",
+    "testo": "Voll- und Pressziegel für Mauerwerk und Sichtmauerwerk.",
+    "voci": [
+     "Vollziegel",
+     "Pressziegel"
+    ]
+   },
+   {
+    "titolo": "Poroton-Blöcke",
+    "testo": "Porosierte Ziegelblöcke für tragendes Mauerwerk und Ausfachung.",
+    "voci": [
+     "Poroton P600",
+     "Poroton P700",
+     "Poroton P800"
+    ]
+   },
+   {
+    "titolo": "Ziegeldielen und Ziegelplatten",
+    "testo": "Ziegelelemente für Decken, Dächer und Unterböden.",
+    "voci": [
+     "Ziegeldiele H6x25, Länge 50 bis 220 cm",
+     "Ziegelplatte Perret 3x25x50"
+    ]
+   },
+   {
+    "titolo": "Ziegel und Dacheindeckungen",
+    "testo": "Komplettes Sortiment an Dachziegeln und Eindeckungen, zu sehen in unserer Ausstellung.",
+    "voci": [
+     "Dachziegel",
+     "Mönch-Nonne-Ziegel",
+     "Zubehör für Dächer"
+    ]
+   },
+   {
+    "titolo": "Sonnenschutzelemente",
+    "testo": "Brise-Soleil-Elemente für Verschattung und hinterlüftete Fassaden.",
+    "voci": [
+     "Sonnenschutzelemente (Frangisoli)"
+    ]
+   },
+   {
+    "titolo": "Verblendstein",
+    "testo": "Kalksteinplatten aus dem Steinbruch, Riemchen und Quader für hochwertige Verkleidungen.",
+    "voci": [
+     "Kalkstein-Bruchplatten",
+     "Gespaltene Riemchen",
+     "Gespaltene Quader"
+    ]
+   },
+   {
+    "titolo": "Porphyr und Pflastersteine",
+    "testo": "Porphyr aus dem Trentino als Platten und Würfel, Pflastersteine und Sampietrini.",
+    "voci": [
+     "Trentiner Porphyr – Platten",
+     "Porphyrwürfel",
+     "Pflastersteine und Sampietrini"
+    ]
+   },
+   {
+    "titolo": "Zierkies und Ziersplitt",
+    "testo": "Ausgewählte, gewaschene Splitte und Kiesel aus italienischen Marmorbrüchen.",
+    "voci": [
+     "Bianco Carrara",
+     "Rosso Verona",
+     "Giallo Siena",
+     "Verde Alpi",
+     "Nero Ebano",
+     "Grigio Bardiglio",
+     "Brecciolino Firenze",
+     "Italienische Mischungen"
+    ]
+   },
+   {
+    "titolo": "Tuffsteinquader",
+    "testo": "Tuffsteinquader und -blöcke für traditionelles Mauerwerk.",
+    "voci": [
+     "Tuffsteinquader",
+     "Tuffsteinblöcke"
+    ]
+   },
+   {
+    "titolo": "Gartenbrunnen",
+    "testo": "Brunnen und Steinelemente für Gärten und Außenbereiche.",
+    "voci": [
+     "Brunnen für außen",
+     "Ziersteine für den Garten"
+    ]
+   },
+   {
+    "titolo": "Zement",
+    "testo": "Sackzement in den gefragtesten Festigkeitsklassen.",
+    "voci": [
+     "Zement 32,5R",
+     "Zement 42,5R",
+     "Weißzement 32,5R"
+    ]
+   },
+   {
+    "titolo": "Zuschlagstoffe: Sand, Schotter, Azolo",
+    "testo": "Zuschlagstoffe für Beton, Mörtel und Unterbau.",
+    "voci": [
+     "Sand",
+     "Schotter",
+     "Azolo"
+    ]
+   },
+   {
+    "titolo": "Bauholz",
+    "testo": "Bauholz als Balken und Bretter, ab Lager verfügbar.",
+    "voci": [
+     "Balken",
+     "Bretter",
+     "Bauholz"
+    ]
+   }
+  ],
+  "scheda_voci": "Verfügbar",
+  "scheda_richiesta": "Angebot für dieses Produkt anfordern",
+  "marchi": {
+   "eyebrow": "Lieferanten",
+   "titolo": "Die wichtigsten Marken",
+   "testo": "Unsere Partner bei der Lieferung von Baustoffen."
+  },
+  "catalogo": {
+   "titolo": "Firmenkatalog",
+   "testo": "Der Cavaleri-Katalog umfasst Zierkies, Natursteine, Porphyr und Ziegel. Ausgabe 2017: Aktuelle Preise und Verfügbarkeit erfahren Sie bei uns."
+  },
+  "cta": {
+   "titolo": "Brauchen Sie Material auf der Baustelle?",
+   "testo": "Nennen Sie uns Produkte, Mengen und Lieferort – wir erstellen Ihr Angebot."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Building materials wholesale in Caltanissetta | Bricks, stone, cement, aggregates | Cavaleri",
+   "descrizione": "Building materials wholesale in Caltanissetta: hollow bricks, solid bricks, Poroton, roofing, brise-soleil, cladding stone, fountains, cement, timber, tuff, azolo, crushed stone and sand. Delivery to site."
+  },
+  "hero": {
+   "eyebrow": "Building materials",
+   "titolo": "Building materials wholesale",
+   "testo": "Long experience in selling and trading building materials."
+  },
+  "intro": {
+   "titolo": "A complete range, to see in person",
+   "testi": [
+    "In our large showrooms you can view a complete range of building products.",
+    "We offer careful sales and advice on every product range and only stock quality products from established brands."
+   ]
+  },
+  "servizi": [
+   {
+    "titolo": "Advice",
+    "testo": "We help you choose the right material for every job."
+   },
+   {
+    "titolo": "Showroom",
+    "testo": "Large display areas to see the products in person."
+   },
+   {
+    "titolo": "Depot",
+    "testo": "Materials in stock at our depot in Caltanissetta."
+   },
+   {
+    "titolo": "Delivery to site",
+    "testo": "Our own vehicles for delivering building materials straight to the construction site."
+   }
+  ],
+  "catalogo_titolo": "Our products",
+  "catalogo_testo": "Select a product family. Prices and availability on request.",
+  "gruppi": {
+   "tutti": "All",
+   "laterizi": "Bricks and roofing",
+   "pietre": "Stone and tuff",
+   "leganti": "Cement and aggregates",
+   "legno": "Timber",
+   "esterni": "Outdoor"
+  },
+  "prodotti": [
+   {
+    "titolo": "Hollow bricks",
+    "testo": "Hollow bricks for infill and partition walls, in various sizes.",
+    "voci": [
+     "Hollow bricks for infill walls",
+     "Hollow bricks for partition walls",
+     "Hollow brick 8x24x30",
+     "Hollow brick 6x24x30",
+     "Hollow brick 8x12x24"
+    ]
+   },
+   {
+    "titolo": "Solid bricks",
+    "testo": "Solid and pressed bricks for masonry and facing work.",
+    "voci": [
+     "Solid bricks",
+     "Pressed brick"
+    ]
+   },
+   {
+    "titolo": "Poroton blocks",
+    "testo": "Lightweight clay blocks for load-bearing and infill masonry.",
+    "voci": [
+     "Poroton P600",
+     "Poroton P700",
+     "Poroton P800"
+    ]
+   },
+   {
+    "titolo": "Clay planks and tiles",
+    "testo": "Clay elements for floors, roofs and screeds.",
+    "voci": [
+     "Clay plank H6x25, length 50 to 220 cm",
+     "Perret clay tile 3x25x50"
+    ]
+   },
+   {
+    "titolo": "Bricks and roofing",
+    "testo": "A complete range of roof tiles and roofing, on display in our showroom.",
+    "voci": [
+     "Roof tiles",
+     "Pantiles",
+     "Roofing accessories"
+    ]
+   },
+   {
+    "titolo": "Brise-soleil elements",
+    "testo": "Sun-screening elements for shading and ventilated walls.",
+    "voci": [
+     "Brise-soleil (frangisoli)"
+    ]
+   },
+   {
+    "titolo": "Cladding stone",
+    "testo": "Quarry limestone slabs, strips and ashlars for high-quality cladding.",
+    "voci": [
+     "Quarry limestone slabs",
+     "Split strips",
+     "Split ashlars"
+    ]
+   },
+   {
+    "titolo": "Porphyry and setts",
+    "testo": "Trentino porphyry as slabs and cubes, setts and sampietrini for paving.",
+    "voci": [
+     "Trentino porphyry – slabs",
+     "Porphyry cubes",
+     "Setts and sampietrini"
+    ]
+   },
+   {
+    "titolo": "Decorative gravel and pebbles",
+    "testo": "Selected, washed granules and pebbles from Italian marble quarries.",
+    "voci": [
+     "Bianco Carrara",
+     "Rosso Verona",
+     "Giallo Siena",
+     "Verde Alpi",
+     "Nero Ebano",
+     "Grigio Bardiglio",
+     "Brecciolino Firenze",
+     "Italian mixes"
+    ]
+   },
+   {
+    "titolo": "Tuff blocks",
+    "testo": "Tuff ashlars and blocks for traditional masonry.",
+    "voci": [
+     "Tuff ashlars",
+     "Tuff blocks"
+    ]
+   },
+   {
+    "titolo": "Outdoor fountains",
+    "testo": "Stone fountains and features for gardens and outdoor areas.",
+    "voci": [
+     "Outdoor fountains",
+     "Ornamental garden stones"
+    ]
+   },
+   {
+    "titolo": "Cement",
+    "testo": "Bagged cement in the most requested strength classes.",
+    "voci": [
+     "Cement 32.5R",
+     "Cement 42.5R",
+     "White cement 32.5R"
+    ]
+   },
+   {
+    "titolo": "Aggregates: sand, crushed stone, azolo",
+    "testo": "Aggregates for concrete, mortar and sub-bases.",
+    "voci": [
+     "Sand",
+     "Crushed stone",
+     "Azolo"
+    ]
+   },
+   {
+    "titolo": "Timber",
+    "testo": "Construction timber as beams and boards, available from stock.",
+    "voci": [
+     "Beams",
+     "Boards",
+     "Construction timber"
+    ]
+   }
+  ],
+  "scheda_voci": "Available",
+  "scheda_richiesta": "Request an offer for this product",
+  "marchi": {
+   "eyebrow": "Suppliers",
+   "titolo": "Main brands we stock",
+   "testo": "Our partners in the supply of building materials."
+  },
+  "catalogo": {
+   "titolo": "Company catalogue",
+   "testo": "The Cavaleri catalogue covers decorative gravel, stone, porphyry and bricks. 2017 edition: contact us for current prices and availability."
+  },
+  "cta": {
+   "titolo": "Need materials on site?",
+   "testo": "Tell us the products, quantities and delivery location – we will prepare your offer."
+  }
+ }
+}

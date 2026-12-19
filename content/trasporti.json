@@ -1,0 +1,491 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Trasporti nazionali e internazionali dalla Sicilia | Carico completo, groupage | Cavaleri",
+   "descrizione": "Trasporto merci in conto terzi in Italia ed Europa: carico completo, groupage, distribuzione pallet, inerti, cereali, legname, materiale edile e rifiuti. Carichi assicurati all risk."
+  },
+  "hero": {
+   "immagine": "trasporti-fila",
+   "eyebrow": "Trasporti",
+   "titolo": "Trasporti nazionali e internazionali",
+   "testo": "Trasporti nazionali ed internazionali, groupage e logistica: da Caltanissetta verso tutta Italia ed Europa."
+  },
+  "intro": {
+   "titolo": "Trasporti e logistica",
+   "testi": [
+    "Il core business della nostra società è a tutt'oggi rappresentato dall'attività di trasporto in conto terzi. Quotidianamente i nostri automezzi percorrono le strade di tutta Italia ed Europa per soddisfare le molteplici e differenti richieste dei nostri clienti.",
+    "I nostri carichi viaggiano con copertura assicurativa all risk; ci occupiamo altresì della logistica ed effettuiamo trasporti a carico completo e groupage."
+   ]
+  },
+  "ambiti": [
+   {
+    "icona": "italia",
+    "titolo": "Trasporti nazionali",
+    "testo": "Collegamenti quotidiani tra la Sicilia e tutto il territorio nazionale, via terra e via mare."
+   },
+   {
+    "icona": "europa",
+    "titolo": "Trasporti internazionali",
+    "testo": "Trasporti verso l'Europa con mezzi diversificati per tipologia e dimensioni."
+   },
+   {
+    "icona": "magazzino",
+    "titolo": "Logistica",
+    "testo": "Deposito, groupage e distribuzione pallet con la rete Astre."
+   }
+  ],
+  "servizi_titolo": "Cosa trasportiamo",
+  "servizi_testo": "Specializzati nei trasporti a carico completo, effettuiamo anche trasporto rifiuti e carichi in groupage. Forniamo assistenza ai nostri clienti durante tutte le fasi del trasporto.",
+  "servizi": [
+   {
+    "id": "inerti",
+    "titolo": "Trasporto inerti",
+    "immagine": "ribaltabile",
+    "icona": "cumulo",
+    "breve": "Sabbia, ghiaia, pietrisco e materiali da cava trasportati con semirimorchi ribaltabili.",
+    "testi": [
+     "Il trasporto di inerti richiede mezzi robusti e operazioni di scarico rapide. Cavaleri trasporta sabbia, ghiaia, pietrisco e materiale di cava dalla cava al cantiere o all'impianto di destinazione.",
+     "Per questi carichi impieghiamo trattori stradali con semirimorchi ribaltabili, adatti allo scarico diretto del materiale."
+    ],
+    "mezzi": "Trattori stradali con semirimorchi ribaltabili.",
+    "galleria": [
+     "ribaltabile",
+     "trasporti-1",
+     "gallery-10",
+     "ribaltabili-toscana"
+    ]
+   },
+   {
+    "id": "cereali",
+    "titolo": "Trasporto cereali",
+    "immagine": "trasporti-2",
+    "icona": "spiga",
+    "breve": "Trasporto di cereali e prodotti agricoli, dal campo ai centri di stoccaggio.",
+    "testi": [
+     "Il trasporto di cereali è legato alla storia dell'azienda: già alla fine degli anni '70 Cavaleri collaborava con diversi consorzi agrari del Nord Italia e del Mezzogiorno.",
+     "Trasportiamo cereali e prodotti agricoli con mezzi adatti al carico, verso centri di stoccaggio, molini e aziende di trasformazione."
+    ],
+    "mezzi": "Trattori stradali con semirimorchi adatti al trasporto di merce sfusa.",
+    "galleria": [
+     "trasporti-2",
+     "flotta-scania",
+     "gallery-13"
+    ]
+   },
+   {
+    "id": "rifiuti",
+    "titolo": "Trasporto rifiuti",
+    "immagine": "trasporti-3",
+    "icona": "riciclo",
+    "breve": "Trasporto di rifiuti verso impianti di trattamento e recupero.",
+    "testi": [
+     "Accanto ai trasporti a carico completo, Cavaleri effettua anche il trasporto di rifiuti, con l'assistenza al cliente in tutte le fasi del trasporto.",
+     "Contattaci indicando tipologia e quantità del materiale: verifichiamo insieme la soluzione di trasporto più adatta."
+    ],
+    "mezzi": "Trattori stradali con semirimorchi adatti alla tipologia di rifiuto.",
+    "galleria": [
+     "trasporti-3",
+     "gallery-20",
+     "gallery-14"
+    ]
+   },
+   {
+    "id": "carico-completo",
+    "titolo": "Trasporto a carico completo",
+    "immagine": "gallery-03",
+    "icona": "camion",
+    "breve": "Il nostro core business: un mezzo dedicato al tuo carico, dal ritiro alla consegna.",
+    "testi": [
+     "Il core business della nostra società è ancora oggi rappresentato dall'attività di trasporto in conto terzi. Quotidianamente i nostri automezzi percorrono le strade di tutta Italia ed Europa per soddisfare le richieste dei clienti.",
+     "Con il carico completo il mezzo è dedicato alla tua merce: nessuna sosta per altri clienti, tempi più brevi e meno movimentazioni."
+    ],
+    "mezzi": "Trattori stradali con semirimorchi centinati o pianali, in base al carico.",
+    "galleria": [
+     "gallery-03",
+     "rimorchio-krone",
+     "trasporti-12",
+     "trasporti-8"
+    ]
+   },
+   {
+    "id": "legname",
+    "titolo": "Trasporto legname",
+    "immagine": "trasporti-5",
+    "icona": "tronchi",
+    "breve": "Travi, tavole e legname da costruzione trasportati con semirimorchi pianali.",
+    "testi": [
+     "Il legname è tra i primi carichi della storia Cavaleri: nel 1974 il fondatore Giovanni Cavaleri trasportava legna da ardere e materiale edile in tutta la Sicilia.",
+     "Oggi trasportiamo travi, tavole e legname da costruzione con semirimorchi pianali, con carico fissato e protetto per il viaggio."
+    ],
+    "mezzi": "Trattori stradali con semirimorchi pianali.",
+    "galleria": [
+     "trasporti-5",
+     "gallery-12",
+     "ingrosso-4"
+    ]
+   },
+   {
+    "id": "materiale-edile",
+    "titolo": "Trasporto materiale edile",
+    "immagine": "gallery-07",
+    "icona": "mattoni",
+    "breve": "Laterizi, coperture e materiali da costruzione, dal produttore al cantiere.",
+    "testi": [
+     "Dal 1979 Cavaleri è specializzata nel trasporto di laterizi e da circa 40 anni è trasportatore ufficiale Monier.",
+     "Trasportiamo laterizi, tegole, blocchi, pallet di materiale da costruzione e disponiamo di mezzi per le consegne direttamente in cantiere."
+    ],
+    "mezzi": "Trattori stradali con semirimorchi pianali e centinati.",
+    "galleria": [
+     "gallery-07",
+     "gallery-18",
+     "ingrosso-6",
+     "trasporti-11"
+    ]
+   },
+   {
+    "id": "groupage",
+    "titolo": "Groupage",
+    "immagine": "rimorchio-kogel",
+    "icona": "colli",
+    "breve": "Carichi parziali consolidati con altre spedizioni: paghi solo lo spazio che usi.",
+    "testi": [
+     "Quando la merce non riempie un intero mezzo, il groupage unisce più spedizioni sullo stesso viaggio: una soluzione economica anche per piccoli volumi.",
+     "Effettuiamo carichi in groupage su tutto il territorio nazionale, con assistenza in tutte le fasi del trasporto."
+    ],
+    "mezzi": "Trattori stradali con semirimorchi centinati.",
+    "galleria": [
+     "rimorchio-kogel",
+     "gallery-17",
+     "trasporti-12",
+     "rimorchio-krone"
+    ]
+   },
+   {
+    "id": "distribuzione-pallet",
+    "titolo": "Distribuzione pallet",
+    "immagine": "astre-plus",
+    "icona": "pallet",
+    "breve": "Distribuzione di pallet anche in piccoli quantitativi, su tutto il territorio nazionale.",
+    "testi": [
+     "Ci occupiamo della distribuzione di pallet anche in piccoli quantitativi: un servizio di trasporto veloce che permette di ridurre i costi e aumentare la qualità del servizio, consegnando le merci in tempi molto ristretti e coprendo l'intero territorio nazionale.",
+     "Il servizio si appoggia alla rete Astre Plus e alle piattaforme logistiche degli interporti di Bentivoglio (BO) e Maddaloni (CE)."
+    ],
+    "mezzi": "Rete Astre Plus con piattaforme a Bentivoglio (BO) e Maddaloni (CE).",
+    "galleria": [
+     "astre-plus",
+     "trasporti-7",
+     "gallery-15"
+    ]
+   },
+   {
+    "id": "deposito-logistica",
+    "titolo": "Deposito e logistica",
+    "immagine": "gallery-09",
+    "icona": "magazzino",
+    "breve": "Capannone coperto di circa 2.000 m² e piazzale di 30.000 m² a Caltanissetta.",
+    "testi": [
+     "Nella zona industriale di Caltanissetta, al centro della Sicilia, disponiamo di un capannone coperto di circa 2.000 metri quadri e di un piazzale di ben 30.000 metri quadri.",
+     "Oltre al trasporto ci occupiamo della logistica: da febbraio 2019 Cavaleri gestisce anche la logistica dello stabilimento nell'area industriale di Caltanissetta."
+    ],
+    "mezzi": "Capannone coperto, piazzale e mezzi per la movimentazione.",
+    "galleria": [
+     "gallery-09",
+     "gallery-14",
+     "gallery-06",
+     "gallery-12"
+    ]
+   }
+  ],
+  "garanzie": [
+   {
+    "icona": "scudo",
+    "titolo": "Copertura all risk",
+    "testo": "Le merci trasportate viaggiano coperte da assicurazione."
+   },
+   {
+    "icona": "radar",
+    "titolo": "Televigilanza h24",
+    "testo": "Tutti gli automezzi sono televigilati 24 ore su 24."
+   },
+   {
+    "icona": "cuffie",
+    "titolo": "Assistenza continua",
+    "testo": "Ti seguiamo in tutte le fasi del trasporto."
+   }
+  ],
+  "cta": {
+   "titolo": "Pronto a spedire?",
+   "testo": "Descrivici la merce, il percorso e i tempi: ti rispondiamo con un preventivo su misura."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Nationale und internationale Transporte aus Sizilien | Komplettladung, Sammelgut | Cavaleri",
+   "descrizione": "Gewerblicher Gütertransport in Italien und Europa: Komplettladung, Sammelgut, Palettenverteilung, Schüttgut, Getreide, Holz, Baustoffe und Abfälle. Ladungen All-Risk-versichert."
+  },
+  "hero": {
+   "eyebrow": "Transporte",
+   "titolo": "Nationale und internationale Transporte",
+   "testo": "Nationale und internationale Transporte, Sammelgut und Logistik: von Caltanissetta in ganz Italien und Europa."
+  },
+  "intro": {
+   "titolo": "Transport und Logistik",
+   "testi": [
+    "Das Kerngeschäft unseres Unternehmens ist bis heute der gewerbliche Gütertransport. Täglich sind unsere Fahrzeuge auf den Straßen Italiens und Europas unterwegs, um die vielfältigen und unterschiedlichen Anforderungen unserer Kunden zu erfüllen.",
+    "Unsere Ladungen sind All-Risk-versichert; außerdem übernehmen wir Logistikaufgaben und fahren Komplettladungen und Sammelgut."
+   ]
+  },
+  "ambiti": [
+   {
+    "titolo": "Nationale Transporte",
+    "testo": "Tägliche Verbindungen zwischen Sizilien und ganz Italien – über Land und über das Meer."
+   },
+   {
+    "titolo": "Internationale Transporte",
+    "testo": "Transporte nach Europa mit Fahrzeugen unterschiedlicher Art und Größe."
+   },
+   {
+    "titolo": "Logistik",
+    "testo": "Lager, Sammelgut und Palettenverteilung mit dem Astre-Netzwerk."
+   }
+  ],
+  "servizi_titolo": "Was wir transportieren",
+  "servizi_testo": "Spezialisiert auf Komplettladungen, übernehmen wir auch Abfalltransporte und Sammelgut. Wir betreuen unsere Kunden in allen Phasen des Transports.",
+  "servizi": [
+   {
+    "titolo": "Schüttguttransporte",
+    "breve": "Sand, Kies, Schotter und Steinmaterial – transportiert mit Kippaufliegern.",
+    "testi": [
+     "Der Transport von Schüttgut erfordert robuste Fahrzeuge und schnelles Abladen. Cavaleri transportiert Sand, Kies, Schotter und Steinbruchmaterial vom Steinbruch zur Baustelle oder zum Zielwerk.",
+     "Dafür setzen wir Zugmaschinen mit Kippaufliegern ein, die das Material direkt abkippen können."
+    ],
+    "mezzi": "Zugmaschinen mit Kippaufliegern."
+   },
+   {
+    "titolo": "Getreidetransporte",
+    "breve": "Transport von Getreide und Agrarprodukten vom Feld zu den Lagerstätten.",
+    "testi": [
+     "Getreidetransporte gehören zur Geschichte des Unternehmens: Schon Ende der 1970er-Jahre arbeitete Cavaleri mit mehreren landwirtschaftlichen Genossenschaften in Nord- und Süditalien zusammen.",
+     "Wir transportieren Getreide und Agrarprodukte mit geeigneten Fahrzeugen zu Lagerstätten, Mühlen und Verarbeitungsbetrieben."
+    ],
+    "mezzi": "Zugmaschinen mit Aufliegern für lose Ware."
+   },
+   {
+    "titolo": "Abfalltransporte",
+    "breve": "Transport von Abfällen zu Behandlungs- und Verwertungsanlagen.",
+    "testi": [
+     "Neben Komplettladungen übernimmt Cavaleri auch Abfalltransporte – mit Betreuung des Kunden in allen Phasen des Transports.",
+     "Nennen Sie uns Art und Menge des Materials: Gemeinsam finden wir die passende Transportlösung."
+    ],
+    "mezzi": "Zugmaschinen mit Aufliegern passend zur Abfallart."
+   },
+   {
+    "titolo": "Komplettladungen",
+    "breve": "Unser Kerngeschäft: ein Fahrzeug nur für Ihre Ladung, von der Abholung bis zur Zustellung.",
+    "testi": [
+     "Das Kerngeschäft unseres Unternehmens ist bis heute der gewerbliche Gütertransport. Täglich sind unsere Fahrzeuge auf den Straßen Italiens und Europas unterwegs, um die vielfältigen Anforderungen unserer Kunden zu erfüllen.",
+     "Bei der Komplettladung fährt das Fahrzeug nur für Ihre Ware: keine Zwischenstopps für andere Kunden, kürzere Laufzeiten und weniger Umschlag."
+    ],
+    "mezzi": "Zugmaschinen mit Planen- oder Pritschenaufliegern, je nach Ladung."
+   },
+   {
+    "titolo": "Holztransporte",
+    "breve": "Balken, Bretter und Bauholz – transportiert mit Pritschenaufliegern.",
+    "testi": [
+     "Holz gehört zu den ersten Ladungen der Firmengeschichte: 1974 transportierte Gründer Giovanni Cavaleri Brennholz und Baumaterial in ganz Sizilien.",
+     "Heute transportieren wir Balken, Bretter und Bauholz auf Pritschenaufliegern – mit gesicherter und geschützter Ladung."
+    ],
+    "mezzi": "Zugmaschinen mit Pritschenaufliegern."
+   },
+   {
+    "titolo": "Baustofftransporte",
+    "breve": "Ziegel, Dacheindeckungen und Baumaterial – vom Hersteller zur Baustelle.",
+    "testi": [
+     "Seit 1979 ist Cavaleri auf den Transport von Ziegeln spezialisiert und seit rund 40 Jahren offizieller Transporteur für Monier.",
+     "Wir transportieren Ziegel, Dachziegel, Steine und palettiertes Baumaterial und verfügen über Fahrzeuge für die Lieferung direkt auf die Baustelle."
+    ],
+    "mezzi": "Zugmaschinen mit Pritschen- und Planenaufliegern."
+   },
+   {
+    "titolo": "Sammelgut (Groupage)",
+    "breve": "Teilladungen, gebündelt mit anderen Sendungen: Sie zahlen nur den Platz, den Sie nutzen.",
+    "testi": [
+     "Wenn die Ware kein ganzes Fahrzeug füllt, bündelt Sammelgut mehrere Sendungen auf derselben Fahrt – eine wirtschaftliche Lösung auch für kleine Mengen.",
+     "Wir fahren Sammelgut in ganz Italien und betreuen Sie in allen Phasen des Transports."
+    ],
+    "mezzi": "Zugmaschinen mit Planenaufliegern."
+   },
+   {
+    "titolo": "Palettenverteilung",
+    "breve": "Verteilung von Paletten auch in kleinen Mengen, in ganz Italien.",
+    "testi": [
+     "Wir übernehmen die Verteilung von Paletten auch in kleinen Mengen: ein schneller Transportservice, der Kosten senkt und die Qualität erhöht, mit Zustellung in sehr kurzer Zeit und Abdeckung des gesamten Staatsgebiets.",
+     "Der Service stützt sich auf das Netzwerk Astre Plus und die Logistikplattformen der Interporti Bentivoglio (BO) und Maddaloni (CE)."
+    ],
+    "mezzi": "Netzwerk Astre Plus mit Plattformen in Bentivoglio (BO) und Maddaloni (CE)."
+   },
+   {
+    "titolo": "Lagerung und Logistik",
+    "breve": "Überdachte Halle von rund 2.000 m² und Betriebsgelände von 30.000 m² in Caltanissetta.",
+    "testi": [
+     "Im Industriegebiet von Caltanissetta, in der Mitte Siziliens, verfügen wir über eine überdachte Halle von rund 2.000 Quadratmetern und ein Betriebsgelände von 30.000 Quadratmetern.",
+     "Neben dem Transport übernehmen wir Logistikaufgaben: Seit Februar 2019 betreibt Cavaleri auch die Logistik des Werks im Industriegebiet von Caltanissetta."
+    ],
+    "mezzi": "Überdachte Halle, Betriebsgelände und Umschlaggeräte."
+   }
+  ],
+  "garanzie": [
+   {
+    "titolo": "All-Risk-Versicherung",
+    "testo": "Die transportierten Waren reisen versichert."
+   },
+   {
+    "titolo": "Überwachung rund um die Uhr",
+    "testo": "Alle Fahrzeuge werden rund um die Uhr überwacht."
+   },
+   {
+    "titolo": "Durchgehende Betreuung",
+    "testo": "Wir begleiten Sie in allen Phasen des Transports."
+   }
+  ],
+  "cta": {
+   "titolo": "Bereit zum Versand?",
+   "testo": "Beschreiben Sie uns Ware, Strecke und Termine – wir antworten mit einem individuellen Angebot."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "National and international transport from Sicily | Full load, groupage | Cavaleri",
+   "descrizione": "Third-party freight transport in Italy and Europe: full loads, groupage, pallet distribution, aggregates, grain, timber, building materials and waste. All-risk insured loads."
+  },
+  "hero": {
+   "eyebrow": "Transport",
+   "titolo": "National and international transport",
+   "testo": "National and international transport, groupage and logistics: from Caltanissetta to all of Italy and Europe."
+  },
+  "intro": {
+   "titolo": "Transport and logistics",
+   "testi": [
+    "Our company's core business is still third-party freight transport. Every day our vehicles travel the roads of Italy and Europe to meet the many and varied requirements of our customers.",
+    "Our loads travel with all-risk insurance cover; we also handle logistics and carry full loads and groupage."
+   ]
+  },
+  "ambiti": [
+   {
+    "titolo": "National transport",
+    "testo": "Daily connections between Sicily and the whole of Italy, by land and by sea."
+   },
+   {
+    "titolo": "International transport",
+    "testo": "Transport to Europe with vehicles of different types and sizes."
+   },
+   {
+    "titolo": "Logistics",
+    "testo": "Warehousing, groupage and pallet distribution with the Astre network."
+   }
+  ],
+  "servizi_titolo": "What we transport",
+  "servizi_testo": "Specialised in full-load transport, we also carry waste and groupage loads. We assist our customers throughout every stage of transport.",
+  "servizi": [
+   {
+    "titolo": "Aggregates transport",
+    "breve": "Sand, gravel, crushed stone and quarry material carried with tipper semi-trailers.",
+    "testi": [
+     "Aggregates call for robust vehicles and fast unloading. Cavaleri carries sand, gravel, crushed stone and quarry material from the quarry to the construction site or destination plant.",
+     "For these loads we use tractor units with tipper semi-trailers that unload the material directly."
+    ],
+    "mezzi": "Tractor units with tipper semi-trailers."
+   },
+   {
+    "titolo": "Grain transport",
+    "breve": "Transport of grain and agricultural products from the field to storage centres.",
+    "testi": [
+     "Grain transport is part of the company's history: already at the end of the 1970s Cavaleri worked with several agricultural consortia in northern and southern Italy.",
+     "We carry grain and agricultural products with suitable vehicles to storage centres, mills and processing companies."
+    ],
+    "mezzi": "Tractor units with semi-trailers suitable for bulk goods."
+   },
+   {
+    "titolo": "Waste transport",
+    "breve": "Transport of waste to treatment and recovery plants.",
+    "testi": [
+     "Alongside full-load transport, Cavaleri also carries waste, assisting the customer at every stage of transport.",
+     "Contact us with the type and quantity of material: together we will find the most suitable transport solution."
+    ],
+    "mezzi": "Tractor units with semi-trailers suited to the type of waste."
+   },
+   {
+    "titolo": "Full-load transport",
+    "breve": "Our core business: a vehicle dedicated to your load, from collection to delivery.",
+    "testi": [
+     "Our company's core business is still third-party freight transport. Every day our vehicles travel the roads of Italy and Europe to meet our customers' many and varied requirements.",
+     "With a full load the vehicle carries only your goods: no stops for other customers, shorter transit times and less handling."
+    ],
+    "mezzi": "Tractor units with curtainsider or flatbed semi-trailers, depending on the load."
+   },
+   {
+    "titolo": "Timber transport",
+    "breve": "Beams, boards and construction timber carried on flatbed semi-trailers.",
+    "testi": [
+     "Timber was among the very first loads in Cavaleri's history: in 1974 founder Giovanni Cavaleri carried firewood and building materials all over Sicily.",
+     "Today we carry beams, boards and construction timber on flatbed semi-trailers, with loads secured and protected for the journey."
+    ],
+    "mezzi": "Tractor units with flatbed semi-trailers."
+   },
+   {
+    "titolo": "Building materials transport",
+    "breve": "Bricks, roofing and building materials, from the manufacturer to the construction site.",
+    "testi": [
+     "Since 1979 Cavaleri has specialised in brick transport and for about 40 years has been the official carrier for Monier.",
+     "We carry bricks, roof tiles, blocks and palletised building materials, and have vehicles for deliveries straight to the construction site."
+    ],
+    "mezzi": "Tractor units with flatbed and curtainsider semi-trailers."
+   },
+   {
+    "titolo": "Groupage",
+    "breve": "Part loads consolidated with other shipments: you only pay for the space you use.",
+    "testi": [
+     "When your goods do not fill a whole vehicle, groupage combines several shipments on the same trip – a cost-effective solution even for small volumes.",
+     "We carry groupage loads throughout Italy, assisting you at every stage of transport."
+    ],
+    "mezzi": "Tractor units with curtainsider semi-trailers."
+   },
+   {
+    "titolo": "Pallet distribution",
+    "breve": "Distribution of pallets, even in small quantities, throughout Italy.",
+    "testi": [
+     "We handle pallet distribution even in small quantities: a fast transport service that reduces costs and raises service quality, delivering goods in very short times and covering the whole of Italy.",
+     "The service relies on the Astre Plus network and the logistics platforms at the Bentivoglio (BO) and Maddaloni (CE) freight villages."
+    ],
+    "mezzi": "Astre Plus network with platforms in Bentivoglio (BO) and Maddaloni (CE)."
+   },
+   {
+    "titolo": "Warehousing and logistics",
+    "breve": "Covered warehouse of about 2,000 m² and a 30,000 m² yard in Caltanissetta.",
+    "testi": [
+     "In the industrial area of Caltanissetta, in the centre of Sicily, we have a covered warehouse of about 2,000 square metres and a yard of no less than 30,000 square metres.",
+     "Besides transport we handle logistics: since February 2019 Cavaleri has also managed the logistics of the plant in the Caltanissetta industrial area."
+    ],
+    "mezzi": "Covered warehouse, yard and handling equipment."
+   }
+  ],
+  "garanzie": [
+   {
+    "titolo": "All-risk cover",
+    "testo": "The goods we carry travel insured."
+   },
+   {
+    "titolo": "24/7 monitoring",
+    "testo": "All vehicles are monitored around the clock."
+   },
+   {
+    "titolo": "Continuous support",
+    "testo": "We follow you through every stage of transport."
+   }
+  ],
+  "cta": {
+   "titolo": "Ready to ship?",
+   "testo": "Describe the goods, route and timing – we will reply with a tailored quote."
+  }
+ }
+}

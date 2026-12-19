@@ -1,0 +1,346 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Azienda e storia dal 1974 | Cavaleri S.r.l. Caltanissetta",
+   "descrizione": "La storia della Cavaleri Trasporti dal 1974: dal primo OM-150 di Giovanni Cavaleri all'azienda di oggi con circa 30 dipendenti, deposito di 2.000 m² e piazzale di 30.000 m²."
+  },
+  "hero": {
+   "immagine": "azienda-sede",
+   "eyebrow": "Azienda",
+   "titolo": "Una storia di famiglia, dal 1974",
+   "testo": "La storia della Cavaleri Trasporti, i servizi e i punti di forza dell'azienda."
+  },
+  "intro": {
+   "titolo": "Celerità e professionalità",
+   "testi": [
+    "Celerità e professionalità fanno oggi della Cavaleri S.r.l. un'azienda affermata nel mondo dei trasporti e sempre in evoluzione, per offrire alla committenza un servizio eccellente e di primissima qualità.",
+    "Oggi l'azienda conta circa 30 dipendenti e autisti altamente qualificati nel settore dei trasporti."
+   ]
+  },
+  "storia": {
+   "eyebrow": "La nostra storia",
+   "titolo": "Dal 1974 a oggi",
+   "voci": [
+    {
+     "anno": "1974",
+     "titolo": "Nasce l'azienda a Serradifalco",
+     "immagine": "storia-1974",
+     "didascalia": "Il primo autocarro OM-150",
+     "testo": "È il 1974 quando a Serradifalco, un piccolo centro dell'entroterra siciliano, nasce una piccola azienda di autotrasporti grazie all'abilità, alla caparbietà e al carattere intraprendente del suo fondatore: Giovanni Cavaleri. Affascinato dal mondo dei Tir, il giovane acquista il primo OM-150, con il quale trasporta in conto terzi legna da ardere e materiale edile in tutta la Sicilia."
+    },
+    {
+     "anno": "1976",
+     "titolo": "La prima traversata dello Stretto",
+     "immagine": "",
+     "didascalia": "",
+     "testo": "Nel 1976 attraversa per la prima volta lo Stretto di Messina e giunge in Calabria, dove trasporta uva da mosto e paletti in legno per l'impianto di vigneti. Qualche anno più tardi inizia a collaborare con diversi consorzi agrari del Nord Italia e del Mezzogiorno."
+    },
+    {
+     "anno": "1979",
+     "titolo": "Il primo autotreno",
+     "immagine": "storia-1989",
+     "didascalia": "Serradifalco, 1989",
+     "testo": "Nel 1979 sostituisce il piccolo autocarro con il primo autotreno, l'Iveco 170-35. Da allora il giovane imprenditore si specializza nel trasporto di laterizi, intrecciando importanti relazioni commerciali con rinomate aziende del Settentrione e del Centro Italia, alcune delle quali continuano ancora oggi."
+    },
+    {
+     "anno": "2007",
+     "titolo": "Nasce Cavaleri S.r.l.",
+     "immagine": "sede-coperture",
+     "didascalia": "",
+     "testo": "Le aziende di trasporti e di ingrosso di materiale edile si fondono nell'attuale Cavaleri S.r.l., accorpando i due settori merceologici. L'area dirigenziale è composta dai tre fratelli Francesco, Tonino e Giusy Cavaleri."
+    },
+    {
+     "anno": "2018",
+     "titolo": "L'adesione ad Astre Italia",
+     "immagine": "astre-plus",
+     "didascalia": "Piattaforma logistica Astre",
+     "testo": "Con una visione lungimirante e al passo con i tempi, a fine 2018 Cavaleri S.r.l. aderisce al consorzio Astre Italia, con la distribuzione di pallet attraverso Astre Plus e le piattaforme logistiche di Bentivoglio (BO) e Maddaloni (CE)."
+    },
+    {
+     "anno": "2019",
+     "titolo": "La nuova sede a Caltanissetta",
+     "immagine": "gallery-05",
+     "didascalia": "La sede nella zona industriale di Caltanissetta",
+     "testo": "Da febbraio 2019 Cavaleri S.r.l. assume anche la gestione logistica dello stabilimento sito nell'area industriale di Caltanissetta, trasferendovi la propria sede amministrativa e operativa."
+    },
+    {
+     "anno": "Oggi",
+     "titolo": "Un'azienda moderna, sempre in evoluzione",
+     "immagine": "flotta-scania",
+     "didascalia": "",
+     "testo": "Trasporti nazionali e internazionali, collegamenti via mare tra Sicilia e continente, deposito, groupage e ingrosso di materiale edile. Da circa 40 anni Cavaleri è trasportatore ufficiale Monier."
+    }
+   ]
+  },
+  "direzione": {
+   "eyebrow": "Direzione",
+   "titolo": "L'area dirigenziale",
+   "testo": "L'azienda è guidata da tre giovani fratelli, ciascuno responsabile di un'area.",
+   "persone": [
+    {
+     "nome": "Francesco Cavaleri",
+     "ruolo": "Amministratore e responsabile commerciale",
+     "foto": "persona-francesco"
+    },
+    {
+     "nome": "Tonino Cavaleri",
+     "ruolo": "Responsabile logistica e controllo efficienza mezzi",
+     "foto": "persona-tonino"
+    },
+    {
+     "nome": "Giusy Cavaleri",
+     "ruolo": "Responsabile area finanziaria",
+     "foto": "persona-giusy"
+    }
+   ]
+  },
+  "forza": {
+   "eyebrow": "I nostri punti di forza",
+   "titolo": "Quattro attività, un unico interlocutore",
+   "voci": [
+    {
+     "icona": "italia",
+     "titolo": "Trasporti nazionali",
+     "testo": "Carichi completi e groupage su tutto il territorio nazionale ed europeo.",
+     "link": "trasporti"
+    },
+    {
+     "icona": "magazzino",
+     "titolo": "Deposito",
+     "testo": "Capannone coperto di circa 2.000 m² e piazzale di 30.000 m².",
+     "link": "trasporti/deposito-logistica"
+    },
+    {
+     "icona": "colli",
+     "titolo": "Groupage",
+     "testo": "Carichi parziali consolidati e distribuzione pallet con la rete Astre.",
+     "link": "trasporti/groupage"
+    },
+    {
+     "icona": "mattoni",
+     "titolo": "Ingrosso materiale edile",
+     "testo": "Esposizione, consulenza e consegna in cantiere.",
+     "link": "edilizia"
+    }
+   ]
+  },
+  "sede": {
+   "eyebrow": "Dove siamo",
+   "titolo": "Al centro della Sicilia",
+   "immagine": "gallery-02",
+   "testo": "Ci troviamo nell'area industriale di Caltanissetta, al centro della Sicilia: una posizione strategica per raggiungere rapidamente ogni provincia dell'isola e i porti di imbarco verso il continente."
+  },
+  "cta": {
+   "titolo": "Lavoriamo insieme",
+   "testo": "Raccontaci il tuo progetto di trasporto: ti rispondiamo entro breve."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Unternehmen und Geschichte seit 1974 | Cavaleri S.r.l. Caltanissetta",
+   "descrizione": "Die Geschichte von Cavaleri Trasporti seit 1974: vom ersten OM-150 von Giovanni Cavaleri bis zum heutigen Unternehmen mit rund 30 Mitarbeitern, 2.000 m² Halle und 30.000 m² Gelände."
+  },
+  "hero": {
+   "eyebrow": "Unternehmen",
+   "titolo": "Eine Familiengeschichte seit 1974",
+   "testo": "Die Geschichte von Cavaleri Trasporti, die Leistungen und die Stärken des Unternehmens."
+  },
+  "intro": {
+   "titolo": "Schnelligkeit und Professionalität",
+   "testi": [
+    "Schnelligkeit und Professionalität machen die Cavaleri S.r.l. heute zu einem etablierten und sich stetig weiterentwickelnden Transportunternehmen, das seinen Auftraggebern einen hervorragenden Service von höchster Qualität bietet.",
+    "Heute zählt das Unternehmen rund 30 Mitarbeiter und hoch qualifizierte Fahrer."
+   ]
+  },
+  "storia": {
+   "eyebrow": "Unsere Geschichte",
+   "titolo": "Von 1974 bis heute",
+   "voci": [
+    {
+     "titolo": "Gründung in Serradifalco",
+     "didascalia": "Der erste Lkw, ein OM-150",
+     "testo": "1974 entsteht in Serradifalco, einem kleinen Ort im Landesinneren Siziliens, ein kleines Fuhrunternehmen – dank Geschick, Beharrlichkeit und Unternehmergeist seines Gründers Giovanni Cavaleri. Fasziniert von der Welt der Lastwagen kauft der junge Mann seinen ersten OM-150 und transportiert damit Brennholz und Baumaterial in ganz Sizilien."
+    },
+    {
+     "titolo": "Die erste Überquerung der Meerenge",
+     "testo": "1976 überquert er zum ersten Mal die Straße von Messina und gelangt nach Kalabrien, wo er Most-Trauben und Holzpfähle für Weinberge transportiert. Einige Jahre später beginnt die Zusammenarbeit mit mehreren landwirtschaftlichen Genossenschaften in Nord- und Süditalien."
+    },
+    {
+     "titolo": "Der erste Lastzug",
+     "didascalia": "Serradifalco, 1989",
+     "testo": "1979 ersetzt er den kleinen Lkw durch den ersten Lastzug, einen Iveco 170-35. Seitdem spezialisiert sich der junge Unternehmer auf den Transport von Ziegeln und knüpft wichtige Geschäftsbeziehungen zu renommierten Unternehmen in Nord- und Mittelitalien, von denen einige bis heute bestehen."
+    },
+    {
+     "titolo": "Die Cavaleri S.r.l. entsteht",
+     "testo": "Das Transportunternehmen und der Baustoffgroßhandel werden zur heutigen Cavaleri S.r.l. zusammengeführt. Die Geschäftsleitung besteht aus den drei Geschwistern Francesco, Tonino und Giusy Cavaleri."
+    },
+    {
+     "titolo": "Beitritt zu Astre Italia",
+     "didascalia": "Logistikplattform von Astre",
+     "testo": "Mit Weitblick tritt die Cavaleri S.r.l. Ende 2018 dem Konsortium Astre Italia bei – mit Palettenverteilung über Astre Plus und den Logistikplattformen in Bentivoglio (BO) und Maddaloni (CE)."
+    },
+    {
+     "titolo": "Der neue Sitz in Caltanissetta",
+     "didascalia": "Der Sitz im Industriegebiet von Caltanissetta",
+     "testo": "Seit Februar 2019 betreibt die Cavaleri S.r.l. auch die Logistik des Werks im Industriegebiet von Caltanissetta und hat dorthin ihren Verwaltungs- und Betriebssitz verlegt."
+    },
+    {
+     "anno": "Heute",
+     "titolo": "Ein modernes Unternehmen in stetiger Entwicklung",
+     "testo": "Nationale und internationale Transporte, Seeverbindungen zwischen Sizilien und dem Festland, Lager, Sammelgut und Baustoffgroßhandel. Seit rund 40 Jahren ist Cavaleri offizieller Transporteur für Monier."
+    }
+   ]
+  },
+  "direzione": {
+   "eyebrow": "Geschäftsleitung",
+   "titolo": "Die Geschäftsleitung",
+   "testo": "Das Unternehmen wird von drei jungen Geschwistern geführt, die jeweils einen Bereich verantworten.",
+   "persone": [
+    {
+     "ruolo": "Geschäftsführer und Vertriebsleiter"
+    },
+    {
+     "ruolo": "Leitung Logistik und Fuhrparkkontrolle"
+    },
+    {
+     "ruolo": "Leitung Finanzen"
+    }
+   ]
+  },
+  "forza": {
+   "eyebrow": "Unsere Stärken",
+   "titolo": "Vier Bereiche, ein Ansprechpartner",
+   "voci": [
+    {
+     "titolo": "Nationale Transporte",
+     "testo": "Komplettladungen und Sammelgut in ganz Italien und Europa."
+    },
+    {
+     "titolo": "Lager",
+     "testo": "Überdachte Halle von rund 2.000 m² und Gelände von 30.000 m²."
+    },
+    {
+     "titolo": "Sammelgut",
+     "testo": "Gebündelte Teilladungen und Palettenverteilung mit dem Astre-Netzwerk."
+    },
+    {
+     "titolo": "Baustoffgroßhandel",
+     "testo": "Ausstellung, Beratung und Lieferung auf die Baustelle."
+    }
+   ]
+  },
+  "sede": {
+   "eyebrow": "Standort",
+   "titolo": "In der Mitte Siziliens",
+   "testo": "Wir befinden uns im Industriegebiet von Caltanissetta, in der Mitte Siziliens: ein strategischer Standort, um jede Provinz der Insel und die Häfen zum Festland schnell zu erreichen."
+  },
+  "cta": {
+   "titolo": "Lassen Sie uns zusammenarbeiten",
+   "testo": "Erzählen Sie uns von Ihrem Transportvorhaben – wir melden uns zeitnah."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Company and history since 1974 | Cavaleri S.r.l. Caltanissetta",
+   "descrizione": "The history of Cavaleri Trasporti since 1974: from Giovanni Cavaleri's first OM-150 to today's company with about 30 employees, a 2,000 m² warehouse and a 30,000 m² yard."
+  },
+  "hero": {
+   "eyebrow": "Company",
+   "titolo": "A family story since 1974",
+   "testo": "The history of Cavaleri Trasporti, its services and the company's strengths."
+  },
+  "intro": {
+   "titolo": "Speed and professionalism",
+   "testi": [
+    "Speed and professionalism make Cavaleri S.r.l. today an established, ever-evolving transport company, offering its customers an excellent, top-quality service.",
+    "Today the company has about 30 employees and highly qualified drivers."
+   ]
+  },
+  "storia": {
+   "eyebrow": "Our history",
+   "titolo": "From 1974 to today",
+   "voci": [
+    {
+     "titolo": "The company is born in Serradifalco",
+     "didascalia": "The first truck, an OM-150",
+     "testo": "In 1974, in Serradifalco, a small town in inland Sicily, a small haulage company was born thanks to the skill, tenacity and enterprising spirit of its founder, Giovanni Cavaleri. Fascinated by the world of trucks, the young man bought his first OM-150 and used it to carry firewood and building materials for third parties all over Sicily."
+    },
+    {
+     "titolo": "The first crossing of the Strait",
+     "testo": "In 1976 he crossed the Strait of Messina for the first time and reached Calabria, where he carried grapes for winemaking and wooden stakes for planting vineyards. A few years later he began working with several agricultural consortia in northern and southern Italy."
+    },
+    {
+     "titolo": "The first road train",
+     "didascalia": "Serradifalco, 1989",
+     "testo": "In 1979 he replaced the small truck with his first road train, an Iveco 170-35. From then on the young entrepreneur specialised in brick transport, building important business relationships with renowned companies in northern and central Italy, some of which continue to this day."
+    },
+    {
+     "titolo": "Cavaleri S.r.l. is founded",
+     "testo": "The transport company and the building materials wholesale business merged into today's Cavaleri S.r.l., combining the two sectors. The management team consists of the three siblings Francesco, Tonino and Giusy Cavaleri."
+    },
+    {
+     "titolo": "Joining Astre Italia",
+     "didascalia": "Astre logistics platform",
+     "testo": "With a far-sighted vision, at the end of 2018 Cavaleri S.r.l. joined the Astre Italia consortium, distributing pallets through Astre Plus and the logistics platforms in Bentivoglio (BO) and Maddaloni (CE)."
+    },
+    {
+     "titolo": "The new head office in Caltanissetta",
+     "didascalia": "The head office in the Caltanissetta industrial area",
+     "testo": "Since February 2019 Cavaleri S.r.l. has also managed the logistics of the plant in the Caltanissetta industrial area, moving its administrative and operational headquarters there."
+    },
+    {
+     "anno": "Today",
+     "titolo": "A modern, ever-evolving company",
+     "testo": "National and international transport, sea connections between Sicily and the mainland, warehousing, groupage and building materials wholesale. For about 40 years Cavaleri has been the official carrier for Monier."
+    }
+   ]
+  },
+  "direzione": {
+   "eyebrow": "Management",
+   "titolo": "The management team",
+   "testo": "The company is run by three young siblings, each responsible for one area.",
+   "persone": [
+    {
+     "ruolo": "Managing director and head of sales"
+    },
+    {
+     "ruolo": "Head of logistics and fleet efficiency"
+    },
+    {
+     "ruolo": "Head of finance"
+    }
+   ]
+  },
+  "forza": {
+   "eyebrow": "Our strengths",
+   "titolo": "Four activities, one point of contact",
+   "voci": [
+    {
+     "titolo": "National transport",
+     "testo": "Full loads and groupage throughout Italy and Europe."
+    },
+    {
+     "titolo": "Warehousing",
+     "testo": "Covered warehouse of about 2,000 m² and a 30,000 m² yard."
+    },
+    {
+     "titolo": "Groupage",
+     "testo": "Consolidated part loads and pallet distribution with the Astre network."
+    },
+    {
+     "titolo": "Building materials wholesale",
+     "testo": "Showroom, advice and delivery to the construction site."
+    }
+   ]
+  },
+  "sede": {
+   "eyebrow": "Where we are",
+   "titolo": "In the centre of Sicily",
+   "testo": "We are located in the industrial area of Caltanissetta, in the centre of Sicily: a strategic position for quickly reaching every province of the island and the ports for the mainland."
+  },
+  "cta": {
+   "titolo": "Let's work together",
+   "testo": "Tell us about your transport project – we will get back to you shortly."
+  }
+ }
+}
