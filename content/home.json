@@ -2,7 +2,85 @@
  "it": {
   "seo": {
    "titolo": "Cavaleri S.r.l. – Trasporti nazionali e internazionali | Sicilia – continente via mare",
-   "descrizione": "Trasporti nazionali e internazionali, collegamenti via mare tra Sicilia e continente, groupage, distribuzione pallet, deposito e ingrosso di materiale edile. Cavaleri S.r.l., Caltanissetta, dal 1974."
+   "descrizione": "Trasporti nazionali e internazionali, collegamenti via mare tra Sicilia e continente, magazzini e logistica a Caltanissetta e Catania, groupage, distribuzione pallet e ingrosso di materiale edile. Cavaleri S.r.l., dal 1974."
+  },
+  "catania": {
+   "eyebrow": "Nuova sede – Catania",
+   "titolo": "Cresciamo per offrirvi di più.",
+   "testo": "Cavaleri Trasporti & Logistica amplia la propria presenza in Sicilia con una seconda struttura logistica a Catania.",
+   "testo2": "Alla sede di Caltanissetta, al centro dell'isola, si aggiunge una nuova base sulla costa orientale: magazzino, uffici e trasporti, coordinati da un unico interlocutore.",
+   "punti": [
+    {
+     "icona": "pin",
+     "titolo": "Due sedi in Sicilia",
+     "testo": "Caltanissetta e Catania"
+    },
+    {
+     "icona": "magazzino",
+     "titolo": "Magazzino e uffici",
+     "testo": "Una nuova struttura allestita da Cavaleri"
+    },
+    {
+     "icona": "nave",
+     "titolo": "Strada e mare",
+     "testo": "Collegamenti con tutto il continente"
+    }
+   ],
+   "partner": "Con i nostri partner",
+   "link": "Scopri magazzini e logistica",
+   "cta": "Richiedi un servizio di logistica",
+   "didascalia_esterno": "La nuova sede Cavaleri di Catania",
+   "didascalia_interno": "Uffici e area magazzino della sede di Catania",
+   "badge": "Nuova sede",
+   "esterno": "catania-esterno",
+   "interno": "catania-interno"
+  },
+  "rete_sedi": {
+   "eyebrow": "Rete logistica",
+   "titolo": "Due sedi. Una grande rete. Un unico partner.",
+   "testo": "Magazzino, strada e mare lavorano insieme: dalle sedi di Caltanissetta e Catania le merci viaggiano su strada in tutta la Sicilia e raggiungono il continente via mare.",
+   "istruzione": "Seleziona una sede o un servizio",
+   "sedi_titolo": "Le sedi",
+   "livelli_titolo": "I servizi della rete",
+   "livelli": [
+    {
+     "id": "magazzino",
+     "icona": "magazzino",
+     "titolo": "Magazzino",
+     "testo": "Due strutture in Sicilia: Caltanissetta, al centro dell'isola, e la nuova sede di Catania sulla costa orientale."
+    },
+    {
+     "id": "strada",
+     "icona": "camion",
+     "titolo": "Strada",
+     "testo": "Trasporti su strada tra le due sedi, in tutta la Sicilia e sul continente, a carico completo e in groupage."
+    },
+    {
+     "id": "mare",
+     "icona": "nave",
+     "titolo": "Mare",
+     "testo": "Collegamenti via mare tra la Sicilia e i porti di Genova, Livorno, Civitavecchia, Napoli e Ravenna."
+    }
+   ],
+   "etichette": {
+    "continente": "Italia continentale",
+    "verso_nord": "Genova · Livorno · Civitavecchia · Napoli",
+    "verso_ravenna": "Ravenna",
+    "stretto": "Stretto di Messina",
+    "sicilia": "Sicilia",
+    "sede_breve": "Sede",
+    "tirreno": "Mar Tirreno",
+    "ionio": "Mar Ionio",
+    "italia": "Italia"
+   },
+   "legenda": {
+    "sede": "Sede Cavaleri",
+    "nuova": "Nuova sede",
+    "strada": "Trasporto su strada",
+    "mare": "Collegamento via mare"
+   },
+   "nota": "Tracciati schematici a scopo illustrativo.",
+   "link": "Magazzini & Logistica"
   },
   "hero": {
    "immagine": "hero",
@@ -99,7 +177,74 @@
  "de": {
   "seo": {
    "titolo": "Cavaleri S.r.l. – Nationale und internationale Transporte | Sizilien – Festland per Schiff",
-   "descrizione": "Nationale und internationale Transporte, Seeverbindungen zwischen Sizilien und dem Festland, Sammelgut, Palettenverteilung, Lager und Baustoffgroßhandel. Cavaleri S.r.l., Caltanissetta, seit 1974."
+   "descrizione": "Nationale und internationale Transporte, Seeverbindungen zwischen Sizilien und dem Festland, Lager und Logistik in Caltanissetta und Catania, Sammelgut, Palettenverteilung und Baustoffgroßhandel. Cavaleri S.r.l., seit 1974."
+  },
+  "catania": {
+   "eyebrow": "Neuer Standort – Catania",
+   "titolo": "Wir wachsen, um Ihnen mehr zu bieten.",
+   "testo": "Cavaleri Trasporti & Logistica baut seine Präsenz in Sizilien mit einem zweiten Logistikstandort in Catania aus.",
+   "testo2": "Zum Standort Caltanissetta im Zentrum der Insel kommt ein neuer Stützpunkt an der Ostküste hinzu: Lager, Büros und Transporte – koordiniert von einem einzigen Ansprechpartner.",
+   "punti": [
+    {
+     "titolo": "Zwei Standorte in Sizilien",
+     "testo": "Caltanissetta und Catania"
+    },
+    {
+     "titolo": "Lager und Büros",
+     "testo": "Ein neuer, von Cavaleri eingerichteter Standort"
+    },
+    {
+     "titolo": "Straße und See",
+     "testo": "Verbindungen zum gesamten Festland"
+    }
+   ],
+   "partner": "Mit unseren Partnern",
+   "link": "Lager & Logistik entdecken",
+   "cta": "Logistikleistung anfragen",
+   "didascalia_esterno": "Der neue Cavaleri-Standort in Catania",
+   "didascalia_interno": "Büros und Lagerbereich am Standort Catania",
+   "badge": "Neuer Standort"
+  },
+  "rete_sedi": {
+   "eyebrow": "Logistiknetz",
+   "titolo": "Zwei Standorte. Ein großes Netz. Ein Partner.",
+   "testo": "Lager, Straße und See greifen ineinander: Von den Standorten Caltanissetta und Catania aus fahren die Waren auf der Straße durch ganz Sizilien und erreichen über das Meer das Festland.",
+   "istruzione": "Standort oder Leistung wählen",
+   "sedi_titolo": "Die Standorte",
+   "livelli_titolo": "Die Leistungen des Netzes",
+   "livelli": [
+    {
+     "titolo": "Lager",
+     "testo": "Zwei Standorte in Sizilien: Caltanissetta im Zentrum der Insel und der neue Standort Catania an der Ostküste."
+    },
+    {
+     "titolo": "Straße",
+     "testo": "Straßentransporte zwischen beiden Standorten, in ganz Sizilien und auf dem Festland – als Komplettladung und als Sammelgut."
+    },
+    {
+     "titolo": "See",
+     "testo": "Seeverbindungen zwischen Sizilien und den Häfen Genua, Livorno, Civitavecchia, Neapel und Ravenna."
+    }
+   ],
+   "etichette": {
+    "continente": "Italienisches Festland",
+    "verso_nord": "Genua · Livorno · Civitavecchia · Neapel",
+    "verso_ravenna": "Ravenna",
+    "stretto": "Straße von Messina",
+    "sicilia": "Sizilien",
+    "sede_breve": "Hauptsitz",
+    "tirreno": "Tyrrhenisches Meer",
+    "ionio": "Ionisches Meer",
+    "italia": "Italien"
+   },
+   "legenda": {
+    "sede": "Cavaleri-Standort",
+    "nuova": "Neuer Standort",
+    "strada": "Straßentransport",
+    "mare": "Seeverbindung"
+   },
+   "nota": "Schematische Darstellung der Verbindungen.",
+   "link": "Lager & Logistik"
   },
   "hero": {
    "kicker": "Nationale und internationale Transporte",
@@ -174,7 +319,74 @@
  "en": {
   "seo": {
    "titolo": "Cavaleri S.r.l. – National and international transport | Sicily – mainland by sea",
-   "descrizione": "National and international transport, sea connections between Sicily and mainland Italy, groupage, pallet distribution, warehousing and building materials wholesale. Cavaleri S.r.l., Caltanissetta, since 1974."
+   "descrizione": "National and international transport, sea connections between Sicily and mainland Italy, warehouses and logistics in Caltanissetta and Catania, groupage, pallet distribution and building materials wholesale. Cavaleri S.r.l., since 1974."
+  },
+  "catania": {
+   "eyebrow": "New site – Catania",
+   "titolo": "Growing to offer you more.",
+   "testo": "Cavaleri Trasporti & Logistica expands its presence in Sicily with a second logistics facility in Catania.",
+   "testo2": "Alongside our Caltanissetta site at the heart of the island comes a new base on the east coast: warehousing, offices and transport, coordinated by a single point of contact.",
+   "punti": [
+    {
+     "titolo": "Two sites in Sicily",
+     "testo": "Caltanissetta and Catania"
+    },
+    {
+     "titolo": "Warehouse and offices",
+     "testo": "A new facility fitted out by Cavaleri"
+    },
+    {
+     "titolo": "Road and sea",
+     "testo": "Connections to the whole Italian mainland"
+    }
+   ],
+   "partner": "With our partners",
+   "link": "Discover warehouses & logistics",
+   "cta": "Request a logistics service",
+   "didascalia_esterno": "The new Cavaleri site in Catania",
+   "didascalia_interno": "Offices and warehouse area at the Catania site",
+   "badge": "New site"
+  },
+  "rete_sedi": {
+   "eyebrow": "Logistics network",
+   "titolo": "Two sites. One great network. One partner.",
+   "testo": "Warehousing, road and sea work together: from our Caltanissetta and Catania sites, goods travel by road throughout Sicily and reach the mainland by sea.",
+   "istruzione": "Select a site or a service",
+   "sedi_titolo": "Our sites",
+   "livelli_titolo": "Network services",
+   "livelli": [
+    {
+     "titolo": "Warehouse",
+     "testo": "Two facilities in Sicily: Caltanissetta, at the heart of the island, and the new Catania site on the east coast."
+    },
+    {
+     "titolo": "Road",
+     "testo": "Road transport between both sites, throughout Sicily and on the mainland – full loads and groupage."
+    },
+    {
+     "titolo": "Sea",
+     "testo": "Sea connections between Sicily and the ports of Genoa, Livorno, Civitavecchia, Naples and Ravenna."
+    }
+   ],
+   "etichette": {
+    "continente": "Italian mainland",
+    "verso_nord": "Genoa · Livorno · Civitavecchia · Naples",
+    "verso_ravenna": "Ravenna",
+    "stretto": "Strait of Messina",
+    "sicilia": "Sicily",
+    "sede_breve": "Head office",
+    "tirreno": "Tyrrhenian Sea",
+    "ionio": "Ionian Sea",
+    "italia": "Italy"
+   },
+   "legenda": {
+    "sede": "Cavaleri site",
+    "nuova": "New site",
+    "strada": "Road transport",
+    "mare": "Sea connection"
+   },
+   "nota": "Schematic routes, for illustration only.",
+   "link": "Warehouses & Logistics"
   },
   "hero": {
    "kicker": "National and international transport",

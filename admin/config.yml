@@ -38,7 +38,7 @@ _hero: &hero {label: "Intestazione", name: hero, widget: object, i18n: true, fie
 _cta: &cta {label: "Invito al contatto (fondo pagina)", name: cta, widget: object, collapsed: true, i18n: true, fields: [
   {label: "Titolo", name: titolo, widget: string, i18n: true}, {label: "Testo", name: testo, widget: text, i18n: true}]}
 _testi: &testi {label: "Paragrafi", name: testi, widget: list, i18n: true, field: {label: "Paragrafo", name: p, widget: text}}
-_icona: &icona {label: "Icona", name: icona, widget: select, i18n: duplicate, options: [nave, italia, europa, calendario, persone, magazzino, piazzale, scudo, stretta, cumulo, spiga, riciclo, camion, tronchi, mattoni, colli, pallet, ritiro, carico, porto, approdo, consegna, radar, cuffie, occhio, orologio, euro]}
+_icona: &icona {label: "Icona", name: icona, widget: select, i18n: duplicate, options: [nave, italia, europa, pin, calendario, persone, magazzino, piazzale, scudo, stretta, cumulo, spiga, riciclo, camion, tronchi, mattoni, colli, pallet, ritiro, carico, porto, approdo, consegna, radar, cuffie, occhio, orologio, euro]}
 _voci: &voci {label: "Voci", name: voci, widget: list, i18n: true, fields: [*icona, {label: "Titolo", name: titolo, widget: string, i18n: true}, {label: "Testo", name: testo, widget: text, i18n: true}]}
 
 collections:
@@ -82,7 +82,7 @@ collections:
               {label: "Etichetta", name: etichetta, widget: string, i18n: true}, *icona]}
           - {label: "Menu", name: nav, widget: object, collapsed: true, i18n: true, fields: [
               {label: Home, name: home, widget: string, i18n: true}, {label: Azienda, name: azienda, widget: string, i18n: true},
-              {label: Trasporti, name: trasporti, widget: string, i18n: true}, {label: Flotta, name: flotta, widget: string, i18n: true},
+              {label: Trasporti, name: trasporti, widget: string, i18n: true}, {label: "Magazzini & Logistica", name: magazzini, widget: string, i18n: true}, {label: Flotta, name: flotta, widget: string, i18n: true},
               {label: "Collegamenti marittimi", name: marittimo, widget: string, i18n: true}, {label: "Ingrosso edilizia", name: edilizia, widget: string, i18n: true},
               {label: Partner, name: partner, widget: string, i18n: true}, {label: Gallery, name: gallery, widget: string, i18n: true},
               {label: Contatti, name: contatti, widget: string, i18n: true}]}
@@ -92,7 +92,13 @@ collections:
               {label: "Note legali", name: note, widget: string, i18n: true}, {label: "Diritti", name: diritti, widget: string, i18n: true},
               {label: "Crediti", name: crediti, widget: string, i18n: true}, {label: "Colonna azienda", name: col_azienda, widget: string, i18n: true},
               {label: "Colonna servizi", name: col_servizi, widget: string, i18n: true}, {label: "Colonna contatti", name: col_contatti, widget: string, i18n: true},
-              {label: "Colonna social", name: col_social, widget: string, i18n: true}]}
+              {label: "Colonna social", name: col_social, widget: string, i18n: true}, {label: "Riga sedi", name: sedi, widget: string, required: false, i18n: true}]}
+          - {label: "Sedi (Caltanissetta, Catania)", name: sedi, widget: list, i18n: true, hint: "Solo dati confermati: nessuna superficie, capacità o indirizzo non verificato.", fields: [
+              {label: ID, name: id, widget: string, i18n: duplicate}, {label: Città, name: citta, widget: string, i18n: duplicate}, {label: Provincia, name: provincia, widget: string, i18n: duplicate},
+              {label: "Latitudine (per la mappa)", name: lat, widget: number, value_type: float, i18n: duplicate}, {label: "Longitudine (per la mappa)", name: lng, widget: number, value_type: float, i18n: duplicate},
+              {label: Immagine, name: immagine, widget: image, i18n: duplicate}, {label: "Nuova sede", name: nuova, widget: boolean, required: false, i18n: duplicate},
+              {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Ruolo, name: ruolo, widget: string, i18n: true}, {label: Zona, name: zona, widget: string, i18n: true},
+              {label: Testo, name: testo, widget: text, i18n: true}, {label: "Punti", name: punti, widget: list, i18n: true, field: {label: Punto, name: p, widget: string}}]}
           - {label: "Descrizione SEO generale", name: seo, widget: object, collapsed: true, i18n: true, fields: [{label: "Descrizione", name: descrizione, widget: text, i18n: true}]}
 
   - name: pagine
@@ -110,6 +116,19 @@ collections:
               {label: "Testo", name: testo, widget: text, i18n: true}, {label: "Secondo pulsante", name: cta_secondaria, widget: string, i18n: true}, *img]}
           - {label: "Tre punti di forza", name: vantaggi, widget: list, i18n: true, fields: [*icona, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true},
               {label: "Collegamento", name: link, widget: select, options: [trasporti, marittimo, flotta, edilizia, partner, contatti], i18n: duplicate}]}
+          - {label: "Nuova sede Catania", name: catania, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true},
+              {label: Testo, name: testo, widget: text, i18n: true}, {label: "Secondo testo", name: testo2, widget: text, i18n: true},
+              {label: "Punti", name: punti, widget: list, i18n: true, fields: [*icona, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: string, i18n: true}]},
+              {label: "Etichetta partner", name: partner, widget: string, i18n: true}, {label: "Pulsante pagina", name: link, widget: string, i18n: true}, {label: "Pulsante richiesta", name: cta, widget: string, i18n: true},
+              {label: "Foto esterna", name: esterno, widget: image, i18n: duplicate}, {label: "Didascalia foto esterna", name: didascalia_esterno, widget: string, i18n: true},
+              {label: "Foto interna", name: interno, widget: image, i18n: duplicate}, {label: "Didascalia foto interna", name: didascalia_interno, widget: string, i18n: true},
+              {label: "Etichetta sulla foto", name: badge, widget: string, i18n: true}]}
+          - {label: "Rete delle sedi (mappa)", name: rete_sedi, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true},
+              {label: Testo, name: testo, widget: text, i18n: true}, {label: Istruzione, name: istruzione, widget: string, i18n: true},
+              {label: "Titolo sedi", name: sedi_titolo, widget: string, i18n: true}, {label: "Titolo servizi", name: livelli_titolo, widget: string, i18n: true},
+              {label: "Servizi della rete", name: livelli, widget: list, i18n: true, fields: [{label: ID, name: id, widget: select, options: [magazzino, strada, mare], i18n: duplicate}, *icona,
+                {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true}]},
+              {label: "Nota", name: nota, widget: string, i18n: true}, {label: "Link", name: link, widget: string, i18n: true}]}
           - {label: "Azienda", name: intro, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, *testi, {label: Link, name: link, widget: string, i18n: true}, *img]}
           - {label: "Titolo numeri chiave", name: kpi_titolo, widget: string, i18n: true}
           - {label: "Collegamenti via mare", name: mare, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true}, {label: Link, name: link, widget: string, i18n: true}]}
@@ -136,6 +155,25 @@ collections:
               {label: "Persone", name: persone, widget: list, i18n: true, fields: [{label: Nome, name: nome, widget: string, i18n: duplicate}, {label: Ruolo, name: ruolo, widget: string, i18n: true}, {label: Foto, name: foto, widget: image, i18n: duplicate}]}]}
           - {label: "Punti di forza", name: forza, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, *voci]}
           - {label: "Sede", name: sede, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true}, *img]}
+          - *cta
+      - name: magazzini
+        label: "Magazzini & Logistica"
+        file: content/magazzini.json
+        format: json
+        i18n: true
+        fields:
+          - *seo
+          - *hero
+          - {label: "Introduzione", name: intro, widget: object, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, *testi]}
+          - {label: "Sedi (testi)", name: sedi, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true},
+              {label: "Nota contatti Catania", name: catania_contatto, widget: text, i18n: true}, {label: "Pulsante richiesta", name: preventivo, widget: string, i18n: true}, {label: "Pulsante percorso", name: percorso, widget: string, i18n: true}]}
+          - {label: "Servizi logistici", name: servizi, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true},
+              {label: "Servizi mostrati (ID)", name: ids, widget: list, i18n: duplicate, field: {label: ID, name: id, widget: select, options: [deposito-logistica, groupage, distribuzione-pallet, carico-completo, materiale-edile, legname, inerti, cereali, rifiuti]}}]}
+          - {label: "Come lavoriamo", name: processo, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true},
+              {label: Passi, name: passi, widget: list, i18n: true, fields: [*icona, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true}]}]}
+          - {label: "Partner", name: partner, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true}, {label: Link, name: link, widget: string, i18n: true}]}
+          - {label: "Galleria", name: galleria, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true},
+              {label: Immagini, name: immagini, widget: list, i18n: true, fields: [{label: Immagine, name: img, widget: image, i18n: duplicate}, {label: Didascalia, name: didascalia, widget: string, i18n: true}]}]}
           - *cta
       - name: marittimo
         label: "Collegamenti marittimi"
@@ -256,17 +294,17 @@ collections:
           - *seo
           - *hero
           - {label: "Nomi delle categorie", name: categorie, widget: object, collapsed: true, i18n: true, fields: [
-              {label: Tutti, name: tutti, widget: string, i18n: true}, {label: Azienda, name: azienda, widget: string, i18n: true}, {label: Flotta, name: flotta, widget: string, i18n: true},
+              {label: Tutti, name: tutti, widget: string, i18n: true}, {label: "Nuova sede Catania", name: catania, widget: string, i18n: true}, {label: Azienda, name: azienda, widget: string, i18n: true}, {label: Flotta, name: flotta, widget: string, i18n: true},
               {label: Trasporti, name: trasporti, widget: string, i18n: true}, {label: "Trasporto marittimo", name: marittimo, widget: string, i18n: true}, {label: "Carico e scarico", name: carico, widget: string, i18n: true},
               {label: Legname, name: legname, widget: string, i18n: true}, {label: "Materiali edili", name: edilizia, widget: string, i18n: true}, {label: Deposito, name: deposito, widget: string, i18n: true},
               {label: Storia, name: storia, widget: string, i18n: true}, {label: Altre, name: altre, widget: string, i18n: true}]}
           - {label: "Foto", name: immagini, widget: list, i18n: true, hint: "Solo fotografie reali dell'azienda.", fields: [
               {label: Immagine, name: img, widget: image, i18n: duplicate},
-              {label: Categorie, name: cat, widget: select, multiple: true, options: [azienda, flotta, trasporti, marittimo, carico, legname, edilizia, deposito, storia, altre], i18n: duplicate},
+              {label: Categorie, name: cat, widget: select, multiple: true, options: [catania, azienda, flotta, trasporti, marittimo, carico, legname, edilizia, deposito, storia, altre], i18n: duplicate},
               {label: Didascalia, name: didascalia, widget: string, i18n: true}]}
           - {label: "Video", name: video, widget: list, i18n: true, fields: [
               {label: "File video (nome in static/media, senza estensione)", name: src, widget: string, i18n: duplicate}, {label: "Immagine di anteprima", name: poster, widget: image, i18n: duplicate},
-              {label: Categorie, name: cat, widget: select, multiple: true, options: [azienda, flotta, trasporti, marittimo, carico, legname, edilizia, deposito, storia, altre], i18n: duplicate},
+              {label: Categorie, name: cat, widget: select, multiple: true, options: [catania, azienda, flotta, trasporti, marittimo, carico, legname, edilizia, deposito, storia, altre], i18n: duplicate},
               {label: Didascalia, name: didascalia, widget: string, i18n: true}]}
           - {label: "Nota", name: nota, widget: string, i18n: true}
       - name: contatti
@@ -279,6 +317,8 @@ collections:
           - *hero
           - {label: "Titolo sede", name: sede_titolo, widget: string, i18n: true}
           - {label: "Titolo referenti", name: reparti_titolo, widget: string, i18n: true}
+          - {label: "Titolo sedi", name: sedi_titolo, widget: string, i18n: true}
+          - {label: "Testo sedi", name: sedi_testo, widget: text, i18n: true}
           - {label: "Mappa", name: mappa, widget: object, collapsed: true, i18n: true, fields: [{label: Titolo, name: titolo, widget: string, i18n: true}, {label: "Testo consenso", name: consenso, widget: text, i18n: true},
               {label: Pulsante, name: bottone, widget: string, i18n: true}, {label: Google, name: google, widget: string, i18n: true}, {label: Apple, name: apple, widget: string, i18n: true}, {label: Waze, name: waze, widget: string, i18n: true}]}
           - {label: "Titolo social", name: social_titolo, widget: string, i18n: true}

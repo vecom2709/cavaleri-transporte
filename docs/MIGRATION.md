@@ -50,3 +50,10 @@ Quelle: vollständiger Abzug der Originalseite am 19.12.2026 (7 Seiten, 143 Date
 - Text über eine „Villa in stile contemporaneo“ + Telefon 0934 575872 in der Fußzeile: stammt aus einer fremden Vorlage.
 - Alte Datenschutzerklärung: fremde Vorlage ohne Firmendaten, verweist auf „vetroshop“ und Google Analytics – ersetzt.
 - Iubenda-Cookie-Skripte, jQuery, Owl Carousel, lightGallery: die neue Seite braucht keine Fremdskripte.
+
+## Erweiterung Dezember 2026 – neuer Standort Catania
+- Neue Seite `/magazzini-logistica/` (DE `/de/magazzini-logistica/`, EN `/en/magazzini-logistica/`) – kein Gegenstück auf der alten cavaleri.it, daher keine Weiterleitung nötig.
+- Startseite: neue Bereiche „Nuova sede – Catania“ (direkt unter dem Kopfbild) und „Due sedi. Una grande rete. Un unico partner.“ (Netzkarte).
+- Galerie: neue Kategorie „Nuova sede Catania“ mit den zwei Originalfotos.
+- Partner: ASTRE (europäisches Netzwerk) und Serapide Trans ergänzt.
+- Anfrage: neuer Typ „Magazzino e logistica“, Standortwahl Caltanissetta/Catania/indifferente.

@@ -36,6 +36,20 @@ Stand: 19.12.2026 · alles Folgende ist **nicht erfunden, sondern bewusst offen 
 - „Azolo“ ist wie auf der Originalseite nur genannt, ohne eigene Beschreibung.
 - Katalog-PDF ist die Ausgabe 2017 (mit Preisen) – Hinweis „Edizione 2017“ steht dabei. Neuere Fassung?
 
+## Neuer Standort Catania (Dezember 2026) – bitte bestätigen
+
+| Thema | Stand auf der Seite | Was fehlt |
+|---|---|---|
+| **Adresse Catania** | Nur „Catania (CT) – Sicilia orientale“, Kontakt über die Zentrale in Caltanissetta | Straße, Hausnummer, PLZ. Erst dann Routenlink, Google-Karte und vollständige Adresse in den strukturierten Daten. Hinweis aus der Fachpresse (nicht übernommen): Serapide Trans hat einen Standort in der Zona Industriale **Bicocca** eröffnet – ob das dieselbe Halle ist, bitte von Cavaleri bestätigen lassen. |
+| Öffnungszeiten, Ansprechpartner, Telefon Catania | Nicht angegeben, Anfragen laufen über Caltanissetta | Eigene Telefonnummer/Ansprechperson für Catania? |
+| Fläche, Kapazitäten, Ausstattung | **Keine Zahlen** veröffentlicht | Hallenfläche, Freifläche, Rampen, Regale, Kühlung usw. nur mit Bestätigung. |
+| Leistungen in Catania | Nur sichtbar Belegtes: überdachtes Lager, Büros mit eigenem Eingang, Gabelstapler, Partner ASTRE/Serapide Trans auf der Beschilderung | Welche Leistungen genau in Catania angeboten werden (Lagerung, Umschlag, Sammelgut …). |
+| Formulierung „acquisita e allestita“ | Aus Uwes Auftrag („neu erworben und eingerichtet“) | Kauf oder Miete? Bei Miete → „allestita“ statt „acquisita e allestita“. |
+| Serapide Trans | Als „Partner logistico“ mit Marke auf dem Standortschild beschrieben, **ohne Link** (offizielle Website nicht gefunden) | Art der Zusammenarbeit, offizielle Website und **Original-Logodatei (SVG/PNG)** – das jetzige Logo ist aus dem Foto des Schildes entzerrt und daher leicht unscharf. |
+| ASTRE-Logo | Aktuelles offizielles Logo von astre.fr (seit 2022), auch für Astre Italia und Astre Plus | Falls Astre Plus ein eigenes Logo nutzt: Datei schicken. |
+
+Die beiden Originalfotos (1000119856.jpg, 1000119857.jpg) liegen unverändert in `media/originali/catania/`. Aufbereitet wurden nur Licht, Farbe, Schärfe und die stürzenden Linien (zu 60 % aufgerichtet, Proportionen der Schilder erhalten); die **Kennzeichen** der geparkten Autos sind unkenntlich gemacht (DSGVO). Skript: `media/originali/catania/aufbereiten.py`.
+
 ## Technik vor dem Livegang
 
 1. Netlify mit dem GitHub-Repository verbinden (Zweig `v2` zur Vorschau, später `main`).

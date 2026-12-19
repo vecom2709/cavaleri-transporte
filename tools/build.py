@@ -104,7 +104,7 @@ class Ctx:
     def __init__(self, lang):
         self.lang = lang; self.g = content("generale", lang); self.ui = self.g["ui"]
     def u(self, slug=""):
-        slug = {"home": "", "azienda": "azienda/", "trasporti": "trasporti/", "flotta": "flotta/", "marittimo": "collegamenti-marittimi/",
+        slug = {"home": "", "azienda": "azienda/", "trasporti": "trasporti/", "magazzini": "magazzini-logistica/", "flotta": "flotta/", "marittimo": "collegamenti-marittimi/",
                 "edilizia": "ingrosso-edilizia/", "partner": "partner/", "gallery": "gallery/", "contatti": "contatti/",
                 "preventivo": "preventivo/", "privacy": "privacy-policy/", "note": "note-legali/"}.get(slug, slug)
         return f"{PRE[self.lang]}/{slug}"
@@ -208,10 +208,10 @@ def kpis(cx):
         out.append(f'<div class="kpi">{ic(k.get("icona", "calendario"))}{val}<span class="kpi-l">{e(k["etichetta"])}</span></div>')
     return f'<div class="kpis" data-reveal>{"".join(out)}</div>'
 
-def cta_band(cx, titolo, testo):
+def cta_band(cx, titolo, testo, href=None):
     t0 = cx.g["dati"]["telefoni"][0]
     return (f'<section class="sec-tight"><div class="wrap"><div class="cta-band" data-reveal><h2>{e(titolo)}</h2><p>{e(testo)}</p>'
-            f'<div class="btns"><a class="btn btn-quote" href="{cx.u("preventivo")}">{e(cx.g["cta_preventivo"])}{ic("freccia")}</a>'
+            f'<div class="btns"><a class="btn btn-quote" href="{href or cx.u("preventivo")}">{e(cx.g["cta_preventivo"])}{ic("freccia")}</a>'
             f'<a class="tel" href="{tel_href(t0)}">{ic("tel")}{e(t0)}</a></div></div></div></section>')
 
 def svc_cards(cx, servizi, eyebrow_first=False):
@@ -332,13 +332,117 @@ def mosaic(cx, imgs):
         f'<figure data-reveal><a {cx.lb_attrs(x["img"], x["didascalia"])}>{cx.pic(x["img"], x["didascalia"], "(max-width:760px) 100vw, 50vw")}</a>'
         f'<figcaption>{e(x["didascalia"])}</figcaption></figure>' for x in imgs) + "</div>"
 
+# ---------------------------------------------------------------- Standorte (Catania, Dezember 2026)
+def sede_url(cx, sid, tipo="logistica"):
+    return f'{cx.u("preventivo")}?tipo={tipo}&amp;sede={sid}'
+
+def partner_logos(cx, ids, cls="pl-row"):
+    pt = {p["id"]: p for p in content("partner", cx.lang)["partner"]}
+    return (f'<ul class="{cls}">' + "".join(f'<li><a href="{cx.u("partner")}#p-{e(i)}" aria-label="{e(pt[i]["nome"])}">{cx.pic(pt[i]["logo"], pt[i]["nome"], "180px", tag=False)}</a></li>'
+                                           for i in ids if i in pt and meta(pt[i]["logo"])) + "</ul>")
+
+def catania_duo(cx, c, eager=False):
+    """Außenfoto groß, Innenfoto versetzt darüber – beide öffnen die Vollbildansicht."""
+    return (f'<div class="duo" data-lb-group>'
+            f'<a class="duo-main pic" {cx.lb_attrs(c["esterno"], c["didascalia_esterno"])}>{cx.pic(c["esterno"], c["didascalia_esterno"], "(max-width:900px) 100vw, 60vw", eager=eager)}'
+            f'<span class="duo-badge">{ic("pin")}{e(c["badge"])} · Catania</span></a>'
+            f'<a class="duo-sub pic" data-parallax {cx.lb_attrs(c["interno"], c["didascalia_interno"])}>{cx.pic(c["interno"], c["didascalia_interno"], "(max-width:900px) 60vw, 30vw")}</a>'
+            f'<span class="duo-rail" aria-hidden="true"></span></div>')
+
+def catania_block(cx):
+    h = content("home", cx.lang); c = h["catania"]
+    pts = "".join(f'<li><span class="ic-box">{ic(p["icona"])}</span><span><b>{e(p["titolo"])}</b><small>{e(p["testo"])}</small></span></li>' for p in c["punti"])
+    return (f'<section class="sec ct-sec" id="catania" aria-labelledby="ct-h"><div class="wrap ct-grid"><div data-reveal>{catania_duo(cx, c)}</div>'
+            f'<div class="ct-copy" data-reveal="2"><p class="eyebrow">{e(c["eyebrow"])}</p><h2 id="ct-h">{e(c["titolo"])}</h2>'
+            f'<p class="lead" style="margin-top:18px">{e(c["testo"])}</p><p style="color:var(--muted)">{e(c["testo2"])}</p>'
+            f'<ul class="ct-points">{pts}</ul>'
+            f'<div class="ct-partner"><span>{e(c["partner"])}</span>{partner_logos(cx, ["astre", "serapide-trans"], "pl-row pl-sm")}</div>'
+            f'<div class="btns"><a class="btn" href="{cx.u("magazzini")}">{e(c["link"])}{ic("freccia")}</a>'
+            f'<a class="btn btn-line" href="{sede_url(cx, "catania")}">{ic("magazzino")}{e(c["cta"])}</a></div></div></div></section>')
+
+def rete_mappa(cx, r, uid):
+    """Sizilien mit beiden Standorten, Straßen und Seewegen; kleine Italienkarte zur Einordnung."""
+    mar = content("marittimo", cx.lang); sedi = cx.g["sedi"]; et = r["etichette"]
+    x0, y0 = proj(12.1, 39.22); x1, y1 = proj(17.3, 36.5)
+    land = "".join(f'<path class="mp-land" d="{d}"/>' for d in MP["laender"]) + "".join(f'<path class="mp-it" d="{d}"/>' for d in MP["italia"])
+    sic = f'<path class="mp-sic" d="{MP["sicilia"]}"/>'
+    mk = f"rs-arr-{uid}"
+    routes = "".join(f'<path class="rs-sea" d="{smooth([(p["lng"], p["lat"])] + [tuple(v) for v in p["via"]])}" marker-end="url(#{mk})"/>' for p in mar["porti"])
+    strade = [
+        [(14.052, 37.465), (14.2, 37.53), (14.33, 37.575), (14.55, 37.555), (14.8, 37.48), (15.0, 37.47), (15.083, 37.508)],
+        [(14.052, 37.465), (13.97, 37.58), (13.86, 37.74), (13.74, 37.9), (13.69, 37.985)],
+        [(15.083, 37.508), (15.15, 37.63), (15.22, 37.78), (15.32, 37.93), (15.45, 38.08), (15.555, 38.19)],
+        [(15.64, 38.225), (15.72, 38.45), (15.88, 38.68), (16.05, 38.92), (16.2, 39.4)]]
+    road = "".join(f'<path class="rs-road" d="{smooth(s_)}"/>' for s_ in strade)
+    fx, fy = proj(15.555, 38.19); gx, gy = proj(15.64, 38.225)
+    road += f'<path class="rs-ferry" d="M{fx:.1f} {fy:.1f}L{gx:.1f} {gy:.1f}"/>'
+    sites = ""
+    for sd in sedi:
+        x, y = proj(sd["lng"], sd["lat"]); nuova = sd.get("nuova")
+        lx, anc = (x - 12, "end") if not nuova else (x + 12, "start")
+        sites += (f'<g class="rs-site{" is-new" if nuova else ""}" data-rs-btn="sede:{sd["id"]}" tabindex="0" role="button" aria-pressed="false" aria-label="{e(sd["titolo"])}">'
+                  f'<circle class="halo" cx="{x:.1f}" cy="{y:.1f}" r="15"/>' + (f'<circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="7"/>' if nuova else "")
+                  + f'<path class="dia" d="M{x:.1f} {y - 7.5:.1f}l7.5 7.5-7.5 7.5-7.5-7.5z"/>'
+                  f'<text class="rs-name" x="{lx:.1f}" y="{y + 15:.1f}" text-anchor="{anc}">{e(sd["citta"])}</text>'
+                  f'<text class="rs-sub" x="{lx:.1f}" y="{y + 25:.1f}" text-anchor="{anc}">{e(r["legenda"]["nuova"] if nuova else et.get("sede_breve", ""))}</text></g>')
+    T = lambda lon, lat, txt, cls="rs-lbl", anc="middle", extra="": (lambda q: f'<text class="{cls}" x="{q[0]:.1f}" y="{q[1]:.1f}" text-anchor="{anc}"{extra}>{e(txt)}</text>')(proj(lon, lat))
+    c1, _, c2 = et["continente"].partition(" ")
+    cx_, cy_ = proj(16.68, 39.1)
+    labels = (T(13.02, 37.62, et["sicilia"], "rs-big") + T(12.75, 38.62, et["tirreno"], "rs-seaname")
+              + f'<text class="rs-lbl rs-cont" x="{cx_:.1f}" y="{cy_:.1f}" text-anchor="middle">{e(c1)}<tspan x="{cx_:.1f}" dy="1.15em">{e(c2)}</tspan></text>'
+              + T(15.72, 36.72, et["ionio"], "rs-seaname") + T(15.86, 38.06, et["stretto"], "rs-lbl rs-small", "start")
+              + T(12.2, 39.1, "↑ " + et["verso_nord"], "rs-lbl rs-dir", "start") + T(17.2, 37.78, et["verso_ravenna"] + " ↗", "rs-lbl rs-dir", "end"))
+    defs = (f'<defs><marker id="{mk}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+            f'<path d="M0 0L10 5L0 10z" class="rs-arrowhead"/></marker></defs>')
+    svg = (f'<svg class="rs-svg" viewBox="{x0:.0f} {y0:.0f} {x1 - x0:.0f} {y1 - y0:.0f}" role="img" aria-labelledby="rs-t-{uid}">'
+           f'<title id="rs-t-{uid}">{e(r["titolo"])}</title>{defs}<rect x="{x0 - 20:.0f}" y="{y0 - 20:.0f}" width="{x1 - x0 + 40:.0f}" height="{y1 - y0 + 40:.0f}" class="rs-water"/>'
+           f'<g>{land}{sic}</g>{labels}<g class="rs-l rs-mare">{routes}</g><g class="rs-l rs-strada">{road}</g><g class="rs-l rs-magazzino">{sites}</g></svg>')
+    # kleine Italienkarte mit dem gezeigten Ausschnitt
+    W, H = MP["w"], MP["h"]
+    mini = (f'<svg class="rs-mini" viewBox="0 0 {W:.0f} {H:.0f}" aria-hidden="true" focusable="false">'
+            + "".join(f'<path class="mm-it" d="{d}"/>' for d in MP["italia"]) + f'<path class="mm-it" d="{MP["sicilia"]}"/>'
+            + "".join(f'<path class="mm-route" d="{smooth([(p["lng"], p["lat"])] + [tuple(v) for v in p["via"]])}"/>' for p in mar["porti"])
+            + "".join((lambda q: f'<circle class="mm-port" cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="9"/>')(proj(p["lng"], p["lat"])) for p in mar["porti"])
+            + f'<rect class="mm-frame" x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" rx="6"/>'
+            + f'<text class="mm-lbl" x="{W * .62:.0f}" y="{H * .30:.0f}">{e(et["italia"])}</text></svg>')
+    return svg, mini
+
+def rete_sedi(cx, uid="h", link=True):
+    r = content("home", cx.lang)["rete_sedi"]; sedi = cx.g["sedi"]
+    svg, mini = rete_mappa(cx, r, uid)
+    legend = (f'<div class="map-legend"><span><i class="lg-hq"></i>{e(r["legenda"]["sede"])}</span><span><i class="lg-new"></i>{e(r["legenda"]["nuova"])}</span>'
+              f'<span><i class="lg-road"></i>{e(r["legenda"]["strada"])}</span><span><i class="lg-route"></i>{e(r["legenda"]["mare"])}</span></div>'
+              f'<p class="map-note">{e(r["nota"])}</p>')
+    sb = "".join(f'<li><button class="rs-btn" type="button" data-rs-btn="sede:{s_["id"]}" aria-pressed="false"><span class="rs-thumb">{cx.pic(s_["immagine"], "", "72px", tag=False)}</span>'
+                 f'<span><b>{e(s_["titolo"])}</b><small>{e(s_["ruolo"])}</small></span>' + (f'<span class="chip chip-new">{e(r["legenda"]["nuova"])}</span>' if s_.get("nuova") else "") + f'{ic("chev-r")}</button></li>'
+                 for s_ in sedi)
+    lb = "".join(f'<li><button class="rs-pill" type="button" data-rs-btn="livello:{l["id"]}" aria-pressed="false">{ic(l["icona"])}<span>{e(l["titolo"])}</span></button></li>' for l in r["livelli"])
+    ziele = {"magazzino": cx.u("magazzini"), "strada": cx.u("trasporti"), "mare": cx.u("marittimo")}
+    nomi = {"magazzino": cx.g["nav"]["magazzini"], "strada": cx.g["nav"]["trasporti"], "mare": cx.g["nav"]["marittimo"]}
+    panels = f'<div class="rs-panel" data-rs-panel="_"><h3>{e(r["istruzione"])}</h3><p>{e(r["testo"])}</p></div>'
+    for s_ in sedi:
+        pts = "".join(f"<li>{ic('check')}{e(x)}</li>" for x in s_["punti"][:3])
+        panels += (f'<div class="rs-panel" data-rs-panel="sede:{s_["id"]}" hidden><p class="rs-zona">{ic("pin")}{e(s_["zona"])}</p><h3>{e(s_["titolo"])}</h3><p>{e(s_["testo"])}</p>'
+                   f'<ul class="rs-checks">{pts}</ul><a class="link" href="{cx.u("magazzini")}#sede-{s_["id"]}">{e(r["link"])}{ic("freccia")}</a></div>')
+    for l in r["livelli"]:
+        panels += (f'<div class="rs-panel" data-rs-panel="livello:{l["id"]}" hidden><h3>{ic(l["icona"])}{e(l["titolo"])}</h3><p>{e(l["testo"])}</p>'
+                   f'<a class="link" href="{ziele[l["id"]]}">{e(nomi[l["id"]])}{ic("freccia")}</a></div>')
+    return (f'<div class="rs" data-rs><div class="map rs-map" data-reveal><div class="rs-canvas">{svg}<div class="rs-inset">{mini}</div></div>{legend}</div>'
+            f'<div class="rs-side" data-reveal="2"><h3 class="rs-h">{e(r["sedi_titolo"])}</h3><ul class="rs-list">{sb}</ul>'
+            f'<h3 class="rs-h">{e(r["livelli_titolo"])}</h3><ul class="rs-pills">{lb}</ul><div class="rs-panels" aria-live="polite">{panels}</div></div></div>')
+
+def rete_section(cx, cls="sec sec-alt", uid="h"):
+    r = content("home", cx.lang)["rete_sedi"]
+    hs = head_section(r["eyebrow"], r["titolo"], r["testo"]).replace("<h2", '<h2 id="rs-h-' + uid + '"', 1)
+    return f'<section class="{cls}" id="rete-{uid}" aria-labelledby="rs-h-{uid}"><div class="wrap">{hs}{rete_sedi(cx, uid)}</div></section>'
+
 # ---------------------------------------------------------------- Seitenrahmen
 def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=None):
     lang = cx.lang; g = cx.g
     path = f"{PRE[lang]}/{slug}"
     alt_slug = slug if alt_slug is None else alt_slug
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PRE[l]}/{alt_slug}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{alt_slug}">'
-    nav_keys = ["home", "azienda", "trasporti", "flotta", "marittimo", "edilizia", "partner", "gallery", "contatti"]
+    nav_keys = ["home", "azienda", "trasporti", "magazzini", "flotta", "marittimo", "edilizia", "partner", "gallery", "contatti"]
     cur = lambda k: ' aria-current="page"' if k == key or (k == "trasporti" and key == "servizio") else ""
     nav = "".join(f'<li><a href="{cx.u(k)}"{cur(k)}>{e(g["nav"][k])}</a></li>' for k in nav_keys)
     drawer = "".join(f'<a href="{cx.u(k)}"{cur(k)}>{e(g["nav"][k])}{ic("chev-r")}</a>' for k in nav_keys)
@@ -350,7 +454,7 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
     d_ = g["dati"]; tels = d_["telefoni"]
     trasp = content("trasporti", lang)["servizi"]
     ft_serv = "".join(f'<li><a href="{cx.u("trasporti/" + s["id"] + "/")}">{e(s["titolo"])}</a></li>' for s in trasp[:6])
-    ft_az = "".join(f'<li><a href="{cx.u(k)}">{e(g["nav"][k])}</a></li>' for k in ["azienda", "flotta", "marittimo", "edilizia", "partner", "gallery"])
+    ft_az = "".join(f'<li><a href="{cx.u(k)}">{e(g["nav"][k])}</a></li>' for k in ["azienda", "magazzini", "flotta", "marittimo", "edilizia", "partner", "gallery"])
     soc = "".join(f'<a href="{e(g["social"][k])}" rel="noopener" target="_blank" aria-label="{k.capitalize()}">{ic(k)}</a>' for k in ("facebook", "instagram", "youtube") if g["social"].get(k))
     year = datetime.date.today().year
     i18n = {**{k: v for k, v in cx.ui.items()}, **{"err_" + k: v for k, v in content("preventivo", lang)["errori"].items()},
@@ -416,6 +520,7 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
 <div><h2>{e(g["footer"]["col_contatti"])}</h2><address>{e(d_["ragione_sociale"])}<br>{e(d_["via"])} – {e(d_["zona"])}<br>{e(d_["cap"])} {e(d_["citta"])} ({e(d_["provincia"])}) – {e(d_["paese"])}<br>
 {e(cx.ui["tel"])} <a href="{tel_href(tels[0])}">{e(tels[0])}</a> / <a href="{tel_href(tels[1])}">{e(tels[1].replace("+39 0934 ", ""))}</a><br>
 <a href="mailto:{e(d_["email"])}">{e(d_["email"])}</a><br>{e(cx.ui["piva"])} {e(d_["piva"])}</address>
+<p class="ft-sedi"><a href="{cx.u("magazzini")}">{ic("pin")}{e(g["footer"].get("sedi", ""))}</a></p>
 <div class="ft-social">{soc}</div></div>
 </div><div class="wrap ft-bot"><span>© {year} {e(d_["ragione_sociale"])} · {e(cx.ui["piva"])} {e(d_["piva"])} · {e(g["footer"]["diritti"])}</span>
 <nav aria-label="Legal"><a href="{cx.u("privacy")}">{e(g["footer"]["privacy"])}</a><a href="{cx.u("note")}">{e(g["footer"]["note"])}</a><a href="https://www.vecom-design.it" rel="noopener" target="_blank">{e(g["footer"]["crediti"])}</a></nav></div></footer>
@@ -475,7 +580,7 @@ def p_home(cx):
            f'<div class="slider-nav" data-slider-nav></div></div><div class="slider" data-slider data-lb-group><div class="slider-track">{slides}</div>'
            f'<div class="head-row" style="margin:18px 0 0"><a class="link" href="{cx.u("gallery")}">{e(gl["link"])}{ic("freccia")}</a>'
            f'<div class="slider-nav"><button class="icon-btn" type="button" data-prev aria-label="{e(cx.ui["precedente"])}">{ic("chev-l")}</button><button class="icon-btn" type="button" data-next aria-label="{e(cx.ui["successivo"])}">{ic("chev-r")}</button></div></div></div></div></section>')
-    body = hero_html + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
+    body = hero_html + catania_block(cx) + rete_section(cx) + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
     return layout(cx, "home", "", h["seo"]["titolo"], h["seo"]["descrizione"], body, og_img="flotta-scania")
 
 def p_marittimo(cx):
@@ -601,11 +706,57 @@ def p_edilizia(cx):
             + cta_band(cx, ed["cta"]["titolo"], ed["cta"]["testo"]))
     return layout(cx, "edilizia", "ingrosso-edilizia/", ed["seo"]["titolo"], ed["seo"]["descrizione"], body, og_img="ingrosso-panorama", jsonld=[bc_ld(cx, tr)])
 
+def p_magazzini(cx):
+    m = content("magazzini", cx.lang); g = cx.g; d_ = g["dati"]; h = content("home", cx.lang)
+    tr = [(g["nav"]["magazzini"], cx.u("magazzini"))]; tels = d_["telefoni"]
+    intro = (f'<section class="sec ct-sec"><div class="wrap ct-grid"><div data-reveal>{catania_duo(cx, h["catania"])}</div>'
+             f'<div class="ct-copy" data-reveal="2"><p class="eyebrow">{e(m["intro"]["eyebrow"])}</p><h2>{e(m["intro"]["titolo"])}</h2>'
+             f'<div style="margin-top:20px">{prose(m["intro"]["testi"])}</div>'
+             f'<div class="ct-partner"><span>{e(h["catania"]["partner"])}</span>{partner_logos(cx, ["astre", "serapide-trans"], "pl-row pl-sm")}</div></div></div></section>')
+    sd = m["sedi"]; cards = ""
+    for i, s_ in enumerate(g["sedi"]):
+        nuova = s_.get("nuova")
+        if nuova:
+            addr = f'<dd>{e(s_["citta"])} ({e(s_["provincia"])}) – {e(s_["zona"])}<br><small>{e(sd["catania_contatto"])}</small></dd>'
+        else:
+            addr = f'<dd>{e(d_["ragione_sociale"])}<br>{e(d_["via"])} – {e(d_["zona"])}<br>{e(d_["cap"])} {e(d_["citta"])} ({e(d_["provincia"])})</dd>'
+        dl = (f'<dl class="sede-dl"><dt>{ic("pin")}<span class="sr">{e(sd["indirizzo"])}</span></dt>{addr}'
+              f'<dt>{ic("tel")}<span class="sr">{e(sd["contatto"])}</span></dt><dd><a href="{tel_href(tels[0])}">{e(tels[0])}</a> · <a href="mailto:{e(d_["email"])}">{e(d_["email"])}</a></dd>'
+              + ("" if nuova else f'<dt>{ic("orologio")}<span class="sr">{e(sd["orari"])}</span></dt><dd>{e(d_["orari"])}</dd>') + "</dl>")
+        rotta = ("" if nuova else f'<a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination={s_["lat"]},{s_["lng"]}" rel="noopener" target="_blank">{ic("pin")}{e(sd["percorso"])}</a>')
+        cap = h["catania"]["didascalia_esterno"] if nuova else s_["titolo"]
+        pl = "".join(f'<li>{ic("check")}{e(x)}</li>' for x in s_["punti"])
+        cards += (f'<article class="card sede{" sede-new" if nuova else ""}" id="sede-{s_["id"]}" data-reveal="{i + 1}" data-lb-group>'
+                  f'<a class="pic r32" {cx.lb_attrs(s_["immagine"], cap)}>{cx.pic(s_["immagine"], cap, "(max-width:900px) 100vw, 50vw")}'
+                  + (f'<span class="duo-badge">{ic("pin")}{e(sd["nuova"])}</span>' if nuova else "") + '</a>'
+                  f'<div class="sede-body"><p class="rs-zona">{ic("pin")}{e(s_["zona"])}</p><h3>{e(s_["titolo"])}</h3><p class="sede-ruolo">{e(s_["ruolo"])}</p>'
+                  f'<p>{e(s_["testo"])}</p><ul class="rs-checks">{pl}</ul>{dl}'
+                  f'<div class="btns"><a class="btn" href="{sede_url(cx, s_["id"])}">{e(sd["preventivo"])}{ic("freccia")}</a>{rotta}</div></div></article>')
+    sedi = f'<section class="sec sec-alt" id="sedi"><div class="wrap">{head_section(sd["eyebrow"], sd["titolo"])}<div class="grid g2 sedi-grid">{cards}</div></div></section>'
+    srv = {s_["id"]: s_ for s_ in content("trasporti", cx.lang)["servizi"]}
+    sv = m["servizi"]; servizi = [srv[i] for i in sv["ids"] if i in srv]
+    serv = f'<section class="sec sec-alt"><div class="wrap">{head_section(sv["eyebrow"], sv["titolo"], sv["testo"])}<div class="svc4">{svc_cards(cx, servizi)}</div></div></section>'
+    proc = f'<section class="sec"><div class="wrap">{head_section(m["processo"]["eyebrow"], m["processo"]["titolo"], center=True)}<div class="flow4">{flow(m["processo"]["passi"])}</div></div></section>'
+    pa = m["partner"]
+    part = (f'<section class="sec-tight"><div class="wrap"><div class="pl-band" data-reveal><div><p class="eyebrow">{e(pa["eyebrow"])}</p><h2>{e(pa["titolo"])}</h2><p>{e(pa["testo"])}</p>'
+            f'<a class="link" href="{cx.u("partner")}">{e(pa["link"])}{ic("freccia")}</a></div>{partner_logos(cx, pa["loghi"])}</div></div></section>')
+    gl = m["galleria"]
+    gal = f'<section class="sec"><div class="wrap">{head_section(gl["eyebrow"], gl["titolo"])}{mosaic(cx, gl["immagini"])}</div></section>'
+    body = (page_head(cx, m["hero"], tr) + intro + sedi + rete_section(cx, "sec", "m") + serv + proc + part + gal
+            + cta_band(cx, m["cta"]["titolo"], m["cta"]["testo"], href=cx.u("preventivo") + "?tipo=logistica"))
+    ct = [s_ for s_ in g["sedi"] if s_.get("nuova")]
+    ld = [bc_ld(cx, tr)] + [{"@context": "https://schema.org", "@type": "LocalBusiness", "name": f'{d_["ragione_sociale"]} – {s_["titolo"]}',
+                             "description": s_["testo"], "url": SITE + cx.u("magazzini") + f'#sede-{s_["id"]}', "image": cx.og(s_["immagine"]) or None,
+                             "telephone": tels[0], "email": d_["email"], "parentOrganization": {"@id": SITE + "/#azienda"},
+                             "address": {"@type": "PostalAddress", "addressLocality": s_["citta"], "addressRegion": s_["provincia"], "addressCountry": "IT"},
+                             "areaServed": [{"@type": "Place", "name": "Sicilia"}, {"@type": "Country", "name": "Italia"}]} for s_ in ct]
+    return layout(cx, "magazzini", "magazzini-logistica/", m["seo"]["titolo"], m["seo"]["descrizione"], body, og_img="catania-esterno", jsonld=ld)
+
 def p_partner(cx):
     pt = content("partner", cx.lang); g = cx.g; tr = [(g["nav"]["partner"], cx.u("partner"))]; mar = content("marittimo", cx.lang)
     rete = pt["rete"]
     plat = "".join(f'<div><b>{e(p["nome"])}</b><span>{e(p["luogo"])}</span></div>' for p in rete["piattaforme"])
-    cards = "".join(f'<article class="card ptn" data-reveal="{i % 3 + 1}"><div class="ptn-logo">{cx.pic(p["logo"], p["nome"], "150px", tag=False)}</div><div><span class="chip">{e(p["tipo"])}</span>'
+    cards = "".join(f'<article class="card ptn" id="p-{e(p["id"])}" data-reveal="{i % 3 + 1}"><div class="ptn-logo">{cx.pic(p["logo"], p["nome"], "150px", tag=False)}</div><div><span class="chip">{e(p["tipo"])}</span>'
                     f'<h3>{e(p["nome"])}</h3><p>{e(p["testo"])}</p>' + (f'<a class="link" href="{e(p["url"])}" rel="noopener" target="_blank">{e(pt["marchi"]["visita"])}{ic("esterno")}</a>' if p.get("url") else "") + "</div></article>"
                     for i, p in enumerate(pt["partner"]))
     marchi = "".join(f'<article class="card ptn" data-reveal="{i % 2 + 1}"><div class="ptn-logo">{cx.pic(m["logo"], m["nome"], "150px", tag=False)}</div><div>'
@@ -625,7 +776,7 @@ def p_gallery(cx):
     gl = content("gallery", cx.lang); g = cx.g; tr = [(g["nav"]["gallery"], cx.u("gallery"))]
     items = [x for x in gl["immagini"] if meta(x["img"])]
     used = {c for x in items for c in x["cat"]} | {c for v in gl["video"] for c in v["cat"]}
-    keys = ["azienda", "flotta", "trasporti", "marittimo", "carico", "legname", "edilizia", "deposito", "storia", "altre"]
+    keys = ["catania", "azienda", "flotta", "trasporti", "marittimo", "carico", "legname", "edilizia", "deposito", "storia", "altre"]
     count = lambda k: sum(1 for x in items if k in x["cat"]) + sum(1 for v in gl["video"] if k in v["cat"])
     bar = f'<button type="button" data-value="*" aria-pressed="true">{e(gl["categorie"]["tutti"])}<span>{len(items) + len(gl["video"])}</span></button>' + "".join(
         f'<button type="button" data-value="{k}" aria-pressed="false">{e(gl["categorie"][k])}<span>{count(k)}</span></button>' for k in keys if k in used)
@@ -645,6 +796,12 @@ def p_gallery(cx):
             f'<div class="gal" id="gal-grid" data-dense data-lb-group>{grid}</div><p class="gal-empty" data-empty hidden>{e(cx.ui["nessun_risultato"])}</p>{more}'
             f'<p style="margin-top:28px;font-size:.88rem;color:var(--muted)">{e(gl["nota"])}</p></div></section>')
     return layout(cx, "gallery", "gallery/", gl["seo"]["titolo"], gl["seo"]["descrizione"], body, og_img="gallery-01", jsonld=[bc_ld(cx, tr)])
+
+def sedi_strip(cx, c):
+    items = "".join(f'<a class="card sede-mini" href="{cx.u("magazzini")}#sede-{s_["id"]}" data-reveal="{i + 1}"><span class="pic">{cx.pic(s_["immagine"], "", "(max-width:680px) 40vw, 220px", tag=False)}</span>'
+                    f'<span class="sm-body"><span class="rs-zona">{ic("pin")}{e(s_["zona"])}</span><b>{e(s_["titolo"])}</b><small>{e(s_["ruolo"])}</small>'
+                    f'<span class="link">{e(cx.g["nav"]["magazzini"])}{ic("freccia")}</span></span></a>' for i, s_ in enumerate(cx.g["sedi"]))
+    return f'<section class="sec-tight"><div class="wrap">{head_section("", c["sedi_titolo"], c["sedi_testo"])}<div class="grid g2">{items}</div></div></section>'
 
 def p_contatti(cx):
     c = content("contatti", cx.lang); g = cx.g; d_ = g["dati"]; tr = [(g["nav"]["contatti"], cx.u("contatti"))]
@@ -677,6 +834,7 @@ def p_contatti(cx):
     soc = "".join(f'<a href="{e(g["social"][k])}" rel="noopener" target="_blank">{ic(k)}{k.capitalize()}</a>' for k in ("facebook", "instagram", "youtube") if g["social"].get(k))
     body = (page_head(cx, c["hero"], tr) +
             f'<section class="sec"><div class="wrap">{hq}</div></section>'
+            + sedi_strip(cx, c) +
             f'<section class="sec sec-alt"><div class="wrap">{head_section("", c["reparti_titolo"])}<div class="grid g4">{people}</div></div></section>'
             f'<section class="sec"><div class="wrap split"><div data-reveal><h2>{e(c["form"]["titolo"])}</h2><p class="lead" style="margin:16px 0 24px">{e(c["form"]["testo"])}</p>'
             f'<a class="btn btn-quote" href="{cx.u("preventivo")}">{e(c["form"]["bottone"])}{ic("freccia")}</a></div>'
@@ -702,7 +860,11 @@ def p_preventivo(cx):
     prodotti = [(p["id"], p["titolo"], None, False) for p in ed["prodotti"]]
     steps_nav = "".join(f'<li{" class=is-on" if i == 0 else ""}><b>{i + 1}</b><span>{e(s)}</span></li>' for i, s in enumerate(pv["passi"]))
     s1 = (f'<fieldset data-step class="is-on"><legend>{e(pv["passi"][0])}</legend><p class="hint">{e(pv["obbligatori"])}</p><div class="fgrid">'
-          + choice("tipo_richiesta", f["tipo_richiesta"], [("trasporto", f["tipo_trasporto"], "camion", True), ("edilizia", f["tipo_edilizia"], "mattoni", False)], req=True, lg=True)
+          + choice("tipo_richiesta", f["tipo_richiesta"], [("trasporto", f["tipo_trasporto"], "camion", True), ("logistica", f["tipo_logistica"], "magazzino", False),
+                                                         ("edilizia", f["tipo_edilizia"], "mattoni", False)], req=True, lg=True)
+          + f'<div class="full" data-if="tipo=trasporto|logistica">' + choice("sede", f["sede"], [(s_["id"], s_["citta"], "pin", False) for s_ in g["sedi"]] + [("indifferente", f["sede_indifferente"], None, True)]) + "</div>"
+          + f'<div class="fld full" data-if="tipo=logistica"><label for="f-servizio_log">{e(f["servizio_log"])}</label><select id="f-servizio_log" name="servizio_log"><option value="">{e(f["log_altro"])}</option>'
+          + "".join(f'<option value="{k}">{e(f["log_" + k])}</option>' for k in ("deposito", "movimentazione", "distribuzione", "combinato")) + "</select></div>"
           + f'<div class="fld full" data-if="tipo=trasporto"><label for="f-servizio">{e(f["servizio"])}</label><select id="f-servizio" name="servizio"><option value="">{e(f["servizio_altro"])}</option>{servizi}</select></div>'
           + f'<div class="full" data-if="tipo=trasporto"><div class="fgrid">'
           + fld("partenza", f["partenza"], req=True, ph=f["partenza_ph"]) + fld("destinazione", f["destinazione"], req=True, ph=f["destinazione_ph"])
@@ -721,6 +883,9 @@ def p_preventivo(cx):
           + fld("merce", f["merce"], req=True, ph=f["merce_ph"], full=True)
           + fld("peso", f["peso"], "number", extra=' min="0" step="1" inputmode="numeric"') + fld("pallet", f["pallet"], "number", extra=' min="0" step="1" inputmode="numeric"')
           + fld("misure", f["misure"], ph=f["misure_ph"], full=True) + "</div></div>"
+          + f'<div class="full" data-if="tipo=logistica"><div class="fgrid">' + fld("merce_log", f["merce_log"], req=True, ph=f["merce_ph"], full=True)
+          + fld("quantita_log", f["quantita_log"], ph=f["quantita_log_ph"], full=True) + fld("periodo", f["periodo"], ph=f["periodo_ph"])
+          + fld("data_inizio", f["data_inizio"], "date") + "</div></div>"
           + f'<div class="full" data-if="tipo=edilizia"><div class="fgrid">' + fld("quantita", f["quantita"], ph=f["quantita_ph"], full=True)
           + choice("consegna", f["consegna"], [("si", f["consegna_si"], "camion", True), ("no", f["consegna_no"], "magazzino", False)])
           + f'<div class="full" data-if="consegna=si"><div class="fgrid">{fld("luogo_consegna", f["luogo_consegna"], req=True, full=True)}</div></div></div></div>'
@@ -829,7 +994,7 @@ def main():
     urls = []
     for lang in LANGS:
         cx = Ctx(lang); p = PRE[lang]
-        pages = [("", p_home(cx)), ("azienda/", p_azienda(cx)), ("trasporti/", p_trasporti(cx)), ("flotta/", p_flotta(cx)),
+        pages = [("", p_home(cx)), ("azienda/", p_azienda(cx)), ("trasporti/", p_trasporti(cx)), ("magazzini-logistica/", p_magazzini(cx)), ("flotta/", p_flotta(cx)),
                  ("collegamenti-marittimi/", p_marittimo(cx)), ("ingrosso-edilizia/", p_edilizia(cx)), ("partner/", p_partner(cx)),
                  ("gallery/", p_gallery(cx)), ("contatti/", p_contatti(cx)), ("preventivo/", p_preventivo(cx)),
                  ("privacy-policy/", p_legale(cx, "privacy")), ("note-legali/", p_legale(cx, "note"))]
@@ -852,8 +1017,8 @@ def main():
                                             "background_color": "#ffffff", "theme_color": "#0b428c",
                                             "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}))
     # verstecktes Formular, damit Netlify Forms das Formular beim Veröffentlichen erkennt
-    felder = ["tipo_richiesta", "cliente", "ragione_sociale", "referente", "telefono", "email", "citta", "servizio", "partenza", "destinazione",
-              "data_ritiro", "carico", "merce", "peso", "misure", "pallet", "prodotti", "quantita", "consegna", "luogo_consegna", "note",
+    felder = ["tipo_richiesta", "sede", "cliente", "ragione_sociale", "referente", "telefono", "email", "citta", "servizio", "servizio_log", "partenza", "destinazione",
+              "data_ritiro", "carico", "merce", "merce_log", "peso", "misure", "pallet", "quantita_log", "periodo", "data_inizio", "prodotti", "quantita", "consegna", "luogo_consegna", "note",
               "lingua", "riferimento", "riepilogo"]
     write("/__forms.html", '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Forms</title></head><body>'
           '<form name="preventivo" data-netlify="true" netlify-honeypot="sito_web" hidden><input name="sito_web">'

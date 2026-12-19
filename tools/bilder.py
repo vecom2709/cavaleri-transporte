@@ -4,6 +4,7 @@
 #   python tools/bilder.py             alles erzeugen (vorhandene Dateien bleiben)
 #   python tools/bilder.py --pruefen   Ausschnitte als Kontaktbogen (media/_pruefung.jpg)
 #   python tools/bilder.py --vorschau  kleine JPEG-Fassungen als ZIP (für Prüfungen anderswo)
+#   python tools/bilder.py --nur a b   nur die genannten Bilder erzeugen (Logo/Icons bleiben)
 import json, os, sys, zipfile
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageOps, ImageFilter, ImageDraw
@@ -32,6 +33,12 @@ B = {
  "storia-1974": (C + "p02_0.png", (0, 0, 1, .455), "catalogo"),
  "logo-astre": (O + "home3.jpg", None, "logo"),
  "piazzale-poster": ("originali/video/piazzale-poster.jpg", None, "foto"),
+ # Neue Sede Catania (Dezember 2026): Originalfotos, aufbereitet mit media/originali/catania/aufbereiten.py
+ "catania-esterno": ("originali/catania/catania-esterno.jpg", None, "foto"),
+ "catania-interno": ("originali/catania/catania-interno.jpg", None, "foto"),
+ # Partnerlogos: ASTRE aus dem offiziellen SVG von astre.fr, Serapide Trans aus der Beschilderung in Catania
+ "logo-astre-ufficiale": ("originali/partner/astre-logo.png", None, "logo"),
+ "logo-serapide": ("originali/partner/serapide-logo.png", None, "logo"),
 }
 for i in range(1, 13): B[f"trasporti-{i}"] = (O + f"trasporti{i}.jpg", None, "foto")
 for i in range(1, 8): B[f"ingrosso-{i}"] = (O + f"ingrosso-edilizia{i}.jpg", None, "foto")
@@ -130,9 +137,13 @@ if __name__ == "__main__":
             for f in os.listdir(os.path.join(R, "static", "fonts")): zf.write(os.path.join(R, "static", "fonts", f), "fonts/" + f)
         print("Vorschau-ZIP:", z, os.path.getsize(z) // 1024, "KB"); sys.exit()
     manifest = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
-    manifest["_logo"] = logo_und_icons()
+    namen = list(B)
+    if "--nur" in sys.argv:
+        namen = [n for n in sys.argv[sys.argv.index("--nur") + 1:] if n in B]
+    else:
+        manifest["_logo"] = logo_und_icons()
     with ProcessPoolExecutor(max_workers=max(2, (os.cpu_count() or 4) - 2)) as ex:
-        ergebnisse = list(ex.map(eins, list(B)))
+        ergebnisse = list(ex.map(eins, namen))
     fehlt = [n for n, v in ergebnisse if v is None]
     manifest.update({n: v for n, v in ergebnisse if v})
     json.dump(manifest, open(mp, "w", encoding="utf-8"), indent=1)

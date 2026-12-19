@@ -6,7 +6,7 @@ Ziel-Domain www.cavaleri.it. Diese Fassung liegt im Git-Zweig `v2`; die Vorgäng
 ## Befehle
 - `python tools/build.py` – Seite nach `dist/` bauen (Inhalte aus `content/*.json`)
 - `python tools/vorschau.py` – lokale Vorschau http://localhost:8080 inkl. Formularprüfung (versendet nichts)
-- `python tools/bilder.py` – Bilder aus `media/` nach `static/img/` (AVIF/WebP/JPEG); `--pruefen` = Ausschnitte prüfen
+- `python tools/bilder.py` – Bilder aus `media/` nach `static/img/` (AVIF/WebP/JPEG); `--pruefen` = Ausschnitte prüfen; `--nur name …` = nur diese Bilder
 - `python tools/pruefung.py http://localhost:8080 <ordner>` – Screenshots 1440/390, Konsole, Links, Querscrollen
 - `python tools/mappa.py <natural-earth.geojson>` – Kartendaten neu erzeugen (nur bei Bedarf)
 
@@ -24,6 +24,11 @@ Ziel-Domain www.cavaleri.it. Diese Fassung liegt im Git-Zweig `v2`; die Vorgäng
 - Nur das Originallogo (`media/originali/cavaleri-it/logo.png`).
 - DSGVO: keine Cookies, keine Fremdskripte, Google Maps erst nach Klick.
 - Design: hell, Cavaleri-Blau #0b428c, Navy-Schrift, rote Schaltfläche nur für „Preventivo“, Schrift Archivo (lokal).
+
+## Standorte
+- Zwei Standorte: Caltanissetta (Sitz) und Catania (neu, Dezember 2026). Daten in `content/generale.json` → `sedi`; Startseite `home.catania` + `home.rete_sedi` (Netzkarte), eigene Seite `content/magazzini.json` → `/magazzini-logistica/`.
+- Catania: **keine Adresse, Fläche oder Kapazität** veröffentlichen, solange Cavaleri sie nicht bestätigt (siehe OFFENE-PUNKTE).
+- Anfrageassistent: Typ `logistica` mit Standortwahl (`sede`), Prüfung in `preventivo.mjs` und `vorschau.py` gleich halten.
 
 ## Stand 19.12.2026
 Alle Seiten in drei Sprachen gebaut und geprüft (Screenshots, Formular Ende-zu-Ende, Verwaltung lädt). Offen: siehe `docs/OFFENE-PUNKTE.md`, Netlify-Einrichtung siehe `docs/INSTALLATION.md`.

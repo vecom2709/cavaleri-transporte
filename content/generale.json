@@ -37,6 +37,7 @@
    "home": "Home",
    "azienda": "Azienda",
    "trasporti": "Trasporti",
+   "magazzini": "Magazzini & Logistica",
    "flotta": "Flotta",
    "marittimo": "Collegamenti marittimi",
    "edilizia": "Ingrosso Edilizia",
@@ -96,7 +97,8 @@
    "privacy": "Privacy policy",
    "note": "Note legali",
    "diritti": "Tutti i diritti riservati.",
-   "crediti": "Realizzazione: Vecom Design"
+   "crediti": "Realizzazione: Vecom Design",
+   "sedi": "Sedi: Caltanissetta · Catania (nuova sede)"
   },
   "kpi": [
    {
@@ -183,8 +185,48 @@
    }
   ],
   "seo": {
-   "descrizione": "Cavaleri S.r.l. – trasporti nazionali e internazionali, collegamenti via mare tra Sicilia e continente, deposito, groupage e ingrosso di materiale edile a Caltanissetta."
+   "descrizione": "Cavaleri S.r.l. – trasporti nazionali e internazionali, collegamenti via mare tra Sicilia e continente, magazzini e logistica a Caltanissetta e Catania, groupage e ingrosso di materiale edile."
   },
+  "sedi": [
+   {
+    "id": "caltanissetta",
+    "citta": "Caltanissetta",
+    "provincia": "CL",
+    "lat": 37.46503,
+    "lng": 14.05186,
+    "immagine": "azienda-sede",
+    "nuova": false,
+    "titolo": "Sede di Caltanissetta",
+    "ruolo": "Sede amministrativa e operativa",
+    "zona": "Zona Industriale · Sicilia centrale",
+    "testo": "Il cuore dell'azienda: uffici, deposito e ingrosso di materiale edile nell'area industriale di Caltanissetta, al centro della Sicilia.",
+    "punti": [
+     "Capannone coperto di circa 2.000 m²",
+     "Piazzale di 30.000 m²",
+     "Uffici amministrativi e operativi",
+     "Esposizione e ingrosso di materiale edile"
+    ]
+   },
+   {
+    "id": "catania",
+    "citta": "Catania",
+    "provincia": "CT",
+    "lat": 37.5079,
+    "lng": 15.083,
+    "immagine": "catania-esterno",
+    "nuova": true,
+    "titolo": "Nuova sede di Catania",
+    "ruolo": "Seconda struttura logistica",
+    "zona": "Sicilia orientale",
+    "testo": "La nuova struttura logistica di Cavaleri a Catania, acquisita e allestita per ampliare la nostra presenza in Sicilia.",
+    "punti": [
+     "Area magazzino coperta",
+     "Uffici con ingresso dedicato",
+     "Movimentazione merci con carrello elevatore",
+     "In rete con i partner ASTRE e Serapide Trans"
+    ]
+   }
+  ],
   "errore404": {
    "titolo": "Pagina non trovata",
    "testo": "La pagina che cerchi non esiste o è stata spostata. Nel nuovo sito trovi tutti i contenuti a partire dalla home.",
@@ -208,6 +250,7 @@
    "home": "Home",
    "azienda": "Unternehmen",
    "trasporti": "Transporte",
+   "magazzini": "Lager & Logistik",
    "flotta": "Flotte",
    "marittimo": "Seeverbindungen",
    "edilizia": "Baustoffhandel",
@@ -264,7 +307,8 @@
    "privacy": "Datenschutz",
    "note": "Impressum",
    "diritti": "Alle Rechte vorbehalten.",
-   "crediti": "Umsetzung: Vecom Design"
+   "crediti": "Umsetzung: Vecom Design",
+   "sedi": "Standorte: Caltanissetta · Catania (neu)"
   },
   "kpi": [
    {
@@ -308,8 +352,34 @@
    }
   ],
   "seo": {
-   "descrizione": "Cavaleri S.r.l. – nationale und internationale Transporte, Seeverbindungen zwischen Sizilien und dem Festland, Lager, Sammelgut und Baustoffgroßhandel in Caltanissetta."
+   "descrizione": "Cavaleri S.r.l. – nationale und internationale Transporte, Seeverbindungen zwischen Sizilien und dem Festland, Lager und Logistik in Caltanissetta und Catania, Sammelgut und Baustoffgroßhandel."
   },
+  "sedi": [
+   {
+    "titolo": "Standort Caltanissetta",
+    "ruolo": "Verwaltungs- und Betriebssitz",
+    "zona": "Industriegebiet · Zentralsizilien",
+    "testo": "Das Herz des Unternehmens: Büros, Lager und Baustoffgroßhandel im Industriegebiet von Caltanissetta, im Zentrum Siziliens.",
+    "punti": [
+     "Überdachte Halle mit rund 2.000 m²",
+     "Betriebsgelände mit 30.000 m²",
+     "Verwaltungs- und Betriebsbüros",
+     "Ausstellung und Baustoffgroßhandel"
+    ]
+   },
+   {
+    "titolo": "Neuer Standort Catania",
+    "ruolo": "Zweiter Logistikstandort",
+    "zona": "Ostsizilien",
+    "testo": "Der neue Logistikstandort von Cavaleri in Catania – erworben und eingerichtet, um unsere Präsenz in Sizilien auszubauen.",
+    "punti": [
+     "Überdachter Lagerbereich",
+     "Büros mit eigenem Eingang",
+     "Warenumschlag mit Gabelstapler",
+     "Im Netzwerk mit den Partnern ASTRE und Serapide Trans"
+    ]
+   }
+  ],
   "errore404": {
    "titolo": "Seite nicht gefunden",
    "testo": "Die gesuchte Seite existiert nicht oder wurde verschoben. Auf der neuen Website finden Sie alle Inhalte ab der Startseite.",
@@ -333,6 +403,7 @@
    "home": "Home",
    "azienda": "Company",
    "trasporti": "Transport",
+   "magazzini": "Warehouses & Logistics",
    "flotta": "Fleet",
    "marittimo": "Sea connections",
    "edilizia": "Building materials",
@@ -389,7 +460,8 @@
    "privacy": "Privacy policy",
    "note": "Legal notice",
    "diritti": "All rights reserved.",
-   "crediti": "Website by Vecom Design"
+   "crediti": "Website by Vecom Design",
+   "sedi": "Sites: Caltanissetta · Catania (new)"
   },
   "kpi": [
    {
@@ -433,8 +505,34 @@
    }
   ],
   "seo": {
-   "descrizione": "Cavaleri S.r.l. – national and international transport, sea connections between Sicily and mainland Italy, warehousing, groupage and building materials wholesale in Caltanissetta."
+   "descrizione": "Cavaleri S.r.l. – national and international transport, sea connections between Sicily and mainland Italy, warehouses and logistics in Caltanissetta and Catania, groupage and building materials wholesale."
   },
+  "sedi": [
+   {
+    "titolo": "Caltanissetta site",
+    "ruolo": "Administrative and operational headquarters",
+    "zona": "Industrial area · central Sicily",
+    "testo": "The heart of the company: offices, depot and building materials wholesale in the industrial area of Caltanissetta, in the centre of Sicily.",
+    "punti": [
+     "Covered warehouse of about 2,000 m²",
+     "Yard of 30,000 m²",
+     "Administrative and operational offices",
+     "Showroom and building materials wholesale"
+    ]
+   },
+   {
+    "titolo": "New Catania site",
+    "ruolo": "Second logistics facility",
+    "zona": "Eastern Sicily",
+    "testo": "Cavaleri's new logistics facility in Catania, acquired and fitted out to expand our presence in Sicily.",
+    "punti": [
+     "Covered warehouse area",
+     "Offices with their own entrance",
+     "Goods handling with forklift",
+     "Networked with our partners ASTRE and Serapide Trans"
+    ]
+   }
+  ],
   "errore404": {
    "titolo": "Page not found",
    "testo": "The page you are looking for does not exist or has moved. You will find all content of the new website starting from the home page.",

@@ -2,7 +2,7 @@
  "it": {
   "seo": {
    "titolo": "Gallery – foto della flotta, dei trasporti e del deposito | Cavaleri",
-   "descrizione": "Un'ampia fotogallery della Cavaleri S.r.l. e di alcuni dei servizi svolti dal nostro personale qualificato: flotta, trasporti, imbarchi, deposito e materiale edile."
+   "descrizione": "Un'ampia fotogallery della Cavaleri S.r.l. e di alcuni dei servizi svolti dal nostro personale qualificato: flotta, trasporti, imbarchi, deposito, materiale edile e la nuova sede di Catania."
   },
   "hero": {
    "immagine": "gallery-01",
@@ -12,6 +12,7 @@
   },
   "categorie": {
    "tutti": "Tutti",
+   "catania": "Nuova sede Catania",
    "azienda": "Azienda",
    "flotta": "Flotta",
    "trasporti": "Trasporti",
@@ -24,6 +25,23 @@
    "altre": "Altre"
   },
   "immagini": [
+   {
+    "img": "catania-esterno",
+    "cat": [
+     "catania",
+     "azienda"
+    ],
+    "didascalia": "La nuova sede di Catania"
+   },
+   {
+    "img": "catania-interno",
+    "cat": [
+     "catania",
+     "azienda",
+     "deposito"
+    ],
+    "didascalia": "Uffici e area magazzino della sede di Catania"
+   },
    {
     "img": "flotta-scania",
     "cat": [
@@ -382,7 +400,7 @@
  "de": {
   "seo": {
    "titolo": "Galerie – Fotos der Flotte, der Transporte und des Lagers | Cavaleri",
-   "descrizione": "Eine umfangreiche Fotogalerie der Cavaleri S.r.l. und einiger Leistungen unseres qualifizierten Personals: Flotte, Transporte, Einschiffung, Lager und Baustoffe."
+   "descrizione": "Eine umfangreiche Fotogalerie der Cavaleri S.r.l. und einiger Leistungen unseres qualifizierten Personals: Flotte, Transporte, Einschiffung, Lager, Baustoffe und der neue Standort Catania."
   },
   "hero": {
    "eyebrow": "Galerie",
@@ -391,6 +409,7 @@
   },
   "categorie": {
    "tutti": "Alle",
+   "catania": "Neuer Standort Catania",
    "azienda": "Unternehmen",
    "flotta": "Flotte",
    "trasporti": "Transporte",
@@ -403,6 +422,12 @@
    "altre": "Weitere"
   },
   "immagini": [
+   {
+    "didascalia": "Der neue Standort in Catania"
+   },
+   {
+    "didascalia": "Büros und Lagerbereich am Standort Catania"
+   },
    {
     "didascalia": "Scania-Zugmaschinen der Cavaleri-Flotte"
    },
@@ -552,7 +577,7 @@
  "en": {
   "seo": {
    "titolo": "Gallery – photos of the fleet, transport and depot | Cavaleri",
-   "descrizione": "An extensive photo gallery of Cavaleri S.r.l. and some of the services carried out by our qualified staff: fleet, transport, boarding, depot and building materials."
+   "descrizione": "An extensive photo gallery of Cavaleri S.r.l. and some of the services carried out by our qualified staff: fleet, transport, boarding, depot, building materials and the new Catania site."
   },
   "hero": {
    "eyebrow": "Gallery",
@@ -561,6 +586,7 @@
   },
   "categorie": {
    "tutti": "All",
+   "catania": "New Catania site",
    "azienda": "Company",
    "flotta": "Fleet",
    "trasporti": "Transport",
@@ -573,6 +599,12 @@
    "altre": "Other"
   },
   "immagini": [
+   {
+    "didascalia": "The new site in Catania"
+   },
+   {
+    "didascalia": "Offices and warehouse area at the Catania site"
+   },
    {
     "didascalia": "Scania tractor units of the Cavaleri fleet"
    },

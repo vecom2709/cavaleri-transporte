@@ -1,7 +1,7 @@
 {
  "it": {
   "seo": {
-   "titolo": "Partner e rete logistica: Astre Italia, Astre Plus, Monier | Cavaleri",
+   "titolo": "Partner e rete logistica: ASTRE, Astre Italia, Astre Plus, Serapide Trans, Monier | Cavaleri",
    "descrizione": "La rete di Cavaleri S.r.l.: consorzio Astre Italia, distribuzione pallet Astre Plus con le piattaforme di Bentivoglio (BO) e Maddaloni (CE), trasportatore ufficiale Monier e marchi di materiale edile."
   },
   "hero": {
@@ -58,9 +58,17 @@
   "partner_titolo": "Partner",
   "partner": [
    {
+    "id": "astre",
+    "nome": "ASTRE",
+    "logo": "logo-astre-ufficiale",
+    "url": "https://www.astre.fr/",
+    "tipo": "Rete europea",
+    "testo": "Raggruppamento europeo di piccole e medie imprese del trasporto e della logistica. Il marchio ASTRE è presente anche sulla nuova sede di Catania."
+   },
+   {
     "id": "astre-italia",
     "nome": "Astre Italia",
-    "logo": "logo-astre",
+    "logo": "logo-astre-ufficiale",
     "url": "",
     "tipo": "Rete di trasporto",
     "testo": "Consorzio di imprese di trasporto e logistica, parte della rete europea Astre. Cavaleri ne fa parte da fine 2018."
@@ -68,10 +76,18 @@
    {
     "id": "astre-plus",
     "nome": "Astre Plus",
-    "logo": "logo-astre",
+    "logo": "logo-astre-ufficiale",
     "url": "",
     "tipo": "Distribuzione pallet",
     "testo": "Il network per la distribuzione di pallet della rete Astre, con piattaforme presso gli interporti di Bentivoglio (BO) e Maddaloni (CE)."
+   },
+   {
+    "id": "serapide-trans",
+    "nome": "Serapide Trans",
+    "logo": "logo-serapide",
+    "url": "",
+    "tipo": "Partner logistico",
+    "testo": "Partner logistico di Cavaleri, presente con il proprio marchio insieme a Cavaleri e ASTRE sulla nuova sede di Catania."
    },
    {
     "id": "monier",
@@ -167,7 +183,7 @@
  },
  "de": {
   "seo": {
-   "titolo": "Partner und Logistiknetz: Astre Italia, Astre Plus, Monier | Cavaleri",
+   "titolo": "Partner und Logistiknetz: ASTRE, Astre Italia, Astre Plus, Serapide Trans, Monier | Cavaleri",
    "descrizione": "Das Netzwerk der Cavaleri S.r.l.: Konsortium Astre Italia, Palettenverteilung Astre Plus mit den Plattformen Bentivoglio (BO) und Maddaloni (CE), offizieller Transporteur für Monier und Baustoffmarken."
   },
   "hero": {
@@ -216,12 +232,20 @@
   "partner_titolo": "Partner",
   "partner": [
    {
+    "tipo": "Europäisches Netzwerk",
+    "testo": "Europäischer Verbund kleiner und mittlerer Transport- und Logistikunternehmen. Die Marke ASTRE ist auch am neuen Standort Catania vertreten."
+   },
+   {
     "tipo": "Transportnetz",
     "testo": "Konsortium von Transport- und Logistikunternehmen, Teil des europäischen Astre-Netzwerks. Cavaleri ist seit Ende 2018 Mitglied."
    },
    {
     "tipo": "Palettenverteilung",
     "testo": "Das Palettennetzwerk von Astre mit Plattformen in den Interporti Bentivoglio (BO) und Maddaloni (CE)."
+   },
+   {
+    "tipo": "Logistikpartner",
+    "testo": "Logistikpartner von Cavaleri – mit seiner Marke gemeinsam mit Cavaleri und ASTRE am neuen Standort Catania vertreten."
    },
    {
     "tipo": "Auftraggeber",
@@ -273,7 +297,7 @@
  },
  "en": {
   "seo": {
-   "titolo": "Partners and logistics network: Astre Italia, Astre Plus, Monier | Cavaleri",
+   "titolo": "Partners and logistics network: ASTRE, Astre Italia, Astre Plus, Serapide Trans, Monier | Cavaleri",
    "descrizione": "The Cavaleri S.r.l. network: Astre Italia consortium, Astre Plus pallet distribution with platforms in Bentivoglio (BO) and Maddaloni (CE), official carrier for Monier and building materials brands."
   },
   "hero": {
@@ -322,12 +346,20 @@
   "partner_titolo": "Partners",
   "partner": [
    {
+    "tipo": "European network",
+    "testo": "A European grouping of small and medium-sized transport and logistics companies. The ASTRE brand also appears at the new Catania site."
+   },
+   {
     "tipo": "Transport network",
     "testo": "Consortium of transport and logistics companies, part of the European Astre network. Cavaleri has been a member since the end of 2018."
    },
    {
     "tipo": "Pallet distribution",
     "testo": "Astre's pallet network, with platforms at the Bentivoglio (BO) and Maddaloni (CE) freight villages."
+   },
+   {
+    "tipo": "Logistics partner",
+    "testo": "Logistics partner of Cavaleri, featured with its brand alongside Cavaleri and ASTRE at the new Catania site."
    },
    {
     "tipo": "Customer",

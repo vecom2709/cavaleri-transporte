@@ -25,11 +25,15 @@ const T = {
   en: { ogg: "We have received your request", ciao: "Dear", testo: "thank you for contacting us. We have received your quote request and will reply as soon as possible.", rif: "Reference number", ok: "Request sent", ok2: "Thank you! We will get back to you as soon as possible.", back: "Back to the website" },
 };
 const ETICHETTE = {
-  tipo_richiesta: "Tipo di richiesta", cliente: "Cliente", ragione_sociale: "Ragione sociale", referente: "Referente", telefono: "Telefono",
-  email: "E-mail", citta: "Città", servizio: "Servizio", partenza: "Ritiro", destinazione: "Destinazione", data_ritiro: "Data ritiro",
-  carico: "Tipo di carico", merce: "Merce", peso: "Peso (kg)", misure: "Misure", pallet: "Pallet", prodotti: "Prodotti", quantita: "Quantità",
-  consegna: "Consegna in cantiere", luogo_consegna: "Luogo di consegna", note: "Note", lingua: "Lingua",
+  tipo_richiesta: "Tipo di richiesta", sede: "Sede di riferimento", cliente: "Cliente", ragione_sociale: "Ragione sociale", referente: "Referente",
+  telefono: "Telefono", email: "E-mail", citta: "Città", servizio: "Servizio", servizio_log: "Servizio logistico", partenza: "Ritiro",
+  destinazione: "Destinazione", data_ritiro: "Data ritiro", carico: "Tipo di carico", merce: "Merce", merce_log: "Merce (logistica)",
+  peso: "Peso (kg)", misure: "Misure", pallet: "Pallet", quantita_log: "Quantità (logistica)", periodo: "Periodo / durata",
+  data_inizio: "Data di inizio", prodotti: "Prodotti", quantita: "Quantità", consegna: "Consegna in cantiere", luogo_consegna: "Luogo di consegna",
+  note: "Note", lingua: "Lingua",
 };
+const TIPI = ["trasporto", "logistica", "edilizia"], SEDI = ["caltanissetta", "catania", "indifferente"];
+const SERVIZI_LOG = ["", "deposito", "movimentazione", "distribuzione", "combinato"];
 const TESTO = new Set(Object.keys(ETICHETTE));
 
 function tipoFile(buf) {
@@ -59,13 +63,15 @@ async function limite(ip) {
 function pruefe(f, files) {
   const g = (k) => (typeof f[k] === "string" ? f[k].trim() : "");
   const err = {};
-  const tipo = g("tipo_richiesta") === "edilizia" ? "edilizia" : "trasporto";
+  const tipo = TIPI.includes(g("tipo_richiesta")) ? g("tipo_richiesta") : "trasporto";
   for (const k of ["referente", "telefono", "email"]) if (!g(k)) err[k] = "obbligatorio";
   if (g("email") && !/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(g("email"))) err.email = "email";
   if (g("telefono") && g("telefono").replace(/\D/g, "").length < 6) err.telefono = "telefono";
   if (g("cliente") === "azienda" && !g("ragione_sociale")) err.ragione_sociale = "obbligatorio";
   if (tipo === "trasporto") for (const k of ["partenza", "destinazione", "merce"]) { if (!g(k)) err[k] = "obbligatorio"; }
+  else if (tipo === "logistica") { if (!g("merce_log")) err.merce_log = "obbligatorio"; if (!SERVIZI_LOG.includes(g("servizio_log"))) err.servizio_log = "obbligatorio"; }
   else if (!(f.prodotti || []).length) err.prodotti = "obbligatorio";
+  if (tipo !== "edilizia" && g("sede") && !SEDI.includes(g("sede"))) err.sede = "obbligatorio";
   if (tipo === "edilizia" && g("consegna") === "si" && !g("luogo_consegna")) err.luogo_consegna = "obbligatorio";
   if (g("privacy") !== "1") err.privacy = "privacy";
   for (const [k, v] of Object.entries(f)) if (typeof v === "string" && v.length > (k === "note" ? 3000 : 300)) err[k] = "troppo_lungo";

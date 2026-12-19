@@ -2,7 +2,7 @@
  "it": {
   "seo": {
    "titolo": "Contatti – Cavaleri S.r.l., Via Empedocle 6, Caltanissetta",
-   "descrizione": "Contatta Cavaleri S.r.l. a Caltanissetta: telefono 0934 931551, e-mail info@cavaleri.it. Amministrazione, logistica, commercio e deposito."
+   "descrizione": "Contatta Cavaleri S.r.l.: sede di Caltanissetta, Via Empedocle 6, e nuova sede di Catania. Telefono 0934 931551, e-mail info@cavaleri.it."
   },
   "hero": {
    "immagine": "contatti-flotta",
@@ -12,6 +12,8 @@
   },
   "sede_titolo": "Sede e uffici",
   "reparti_titolo": "I nostri referenti",
+  "sedi_titolo": "Le nostre sedi in Sicilia",
+  "sedi_testo": "Due strutture, un unico interlocutore: tutte le richieste passano dagli uffici di Caltanissetta.",
   "mappa": {
    "titolo": "Come raggiungerci",
    "consenso": "Per mostrare la mappa interattiva carichiamo Google Maps: in quel caso Google riceve il tuo indirizzo IP. Puoi anche usare i link al percorso senza caricare la mappa.",
@@ -30,7 +32,7 @@
  "de": {
   "seo": {
    "titolo": "Kontakt – Cavaleri S.r.l., Via Empedocle 6, Caltanissetta",
-   "descrizione": "Kontaktieren Sie die Cavaleri S.r.l. in Caltanissetta: Telefon +39 0934 931551, E-Mail info@cavaleri.it. Verwaltung, Logistik, Vertrieb und Lager."
+   "descrizione": "Kontaktieren Sie die Cavaleri S.r.l.: Standort Caltanissetta, Via Empedocle 6, und neuer Standort Catania. Telefon +39 0934 931551, E-Mail info@cavaleri.it."
   },
   "hero": {
    "eyebrow": "Kontakt",
@@ -39,6 +41,8 @@
   },
   "sede_titolo": "Sitz und Büros",
   "reparti_titolo": "Ihre Ansprechpartner",
+  "sedi_titolo": "Unsere Standorte in Sizilien",
+  "sedi_testo": "Zwei Standorte, ein Ansprechpartner: Alle Anfragen laufen über die Büros in Caltanissetta.",
   "mappa": {
    "titolo": "Anfahrt",
    "consenso": "Für die interaktive Karte laden wir Google Maps: Dabei erhält Google Ihre IP-Adresse. Die Routenlinks funktionieren auch ohne die Karte zu laden.",
@@ -57,7 +61,7 @@
  "en": {
   "seo": {
    "titolo": "Contact – Cavaleri S.r.l., Via Empedocle 6, Caltanissetta",
-   "descrizione": "Contact Cavaleri S.r.l. in Caltanissetta: phone +39 0934 931551, e-mail info@cavaleri.it. Administration, logistics, sales and depot."
+   "descrizione": "Contact Cavaleri S.r.l.: Caltanissetta site, Via Empedocle 6, and the new Catania site. Phone +39 0934 931551, e-mail info@cavaleri.it."
   },
   "hero": {
    "eyebrow": "Contact",
@@ -66,6 +70,8 @@
   },
   "sede_titolo": "Head office",
   "reparti_titolo": "Your contacts",
+  "sedi_titolo": "Our sites in Sicily",
+  "sedi_testo": "Two sites, one point of contact: all requests are handled by our offices in Caltanissetta.",
   "mappa": {
    "titolo": "How to reach us",
    "consenso": "To show the interactive map we load Google Maps: Google then receives your IP address. The direction links also work without loading the map.",

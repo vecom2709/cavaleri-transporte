@@ -59,6 +59,38 @@
     cnt.forEach((el) => io.observe(el));
   }
 
+  /* Standortnetz: zwei Lager, Straße und See */
+  $$("[data-rs]").forEach((box) => {
+    const map = $(".rs-svg", box), ctrls = $$("[data-rs-btn]", box), panels = $$("[data-rs-panel]", box);
+    const select = (id) => {
+      ctrls.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.rsBtn === id)));
+      if (map) { if (id) map.dataset.focus = id; else delete map.dataset.focus; }
+      panels.forEach((p) => (p.hidden = p.dataset.rsPanel !== (id || "_")));
+    };
+    ctrls.forEach((c) => {
+      const go = () => select(c.getAttribute("aria-pressed") === "true" ? "" : c.dataset.rsBtn);
+      c.addEventListener("click", go);
+      if (c.tagName !== "BUTTON") c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  });
+
+  /* Leichte Tiefenwirkung beim Scrollen (versetztes Foto) */
+  const par = $$("[data-parallax]");
+  if (par.length && !reduce) {
+    let tick = false;
+    const upd = () => {
+      tick = false;
+      par.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect(), vh = innerHeight;
+        if (r.bottom < 0 || r.top > vh) return;
+        const k = (r.top + r.height / 2 - vh / 2) / vh;          // -1 … 1
+        el.style.setProperty("--py", (k * -28).toFixed(1) + "px");
+      });
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
   /* Karte der Seeverbindungen */
   $$("[data-map]").forEach((box) => {
     const btns = $$("[data-port-btn]", box), ports = $$(".mp-port", box), routes = $$(".mp-route", box);
@@ -214,14 +246,15 @@
     let cur = 0, files = [], token = "";
     fetch("/api/preventivo", { headers: { accept: "application/json" } }).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.token) token = j.token; }).catch(() => {});
     const q = new URLSearchParams(location.search);
-    if (q.get("tipo") === "edilizia") { const r = form.querySelector("input[name=tipo_richiesta][value=edilizia]"); if (r) r.checked = true; }
+    if (["edilizia", "logistica"].includes(q.get("tipo"))) { const r = form.querySelector(`input[name=tipo_richiesta][value=${q.get("tipo")}]`); if (r) r.checked = true; }
+    if (q.get("sede")) { const r = form.querySelector(`input[name=sede][value="${CSS.escape(q.get("sede"))}"]`); if (r) r.checked = true; }
     if (q.get("servizio")) { const s = form.querySelector(`select[name=servizio] option[value="${CSS.escape(q.get("servizio"))}"]`); if (s) s.selected = true; }
     if (q.get("prodotto")) { const c = form.querySelector(`input[name=prodotti][value="${CSS.escape(q.get("prodotto"))}"]`); if (c) c.checked = true; }
     const val = (n) => { const els = form.elements[n]; if (!els) return ""; if (els instanceof RadioNodeList) return els.value; return els.type === "checkbox" ? (els.checked ? "1" : "") : els.value.trim(); };
     const sync = () => {
       const tipo = val("tipo_richiesta") || "trasporto", az = val("cliente") === "azienda", cons = val("consegna") === "si";
       $$("[data-if]", form).forEach((el) => {
-        const [k, v] = el.dataset.if.split("="); const on = k === "tipo" ? tipo === v : k === "cliente" ? az === (v === "azienda") : k === "consegna" ? cons === (v === "si") : true;
+        const [k, v] = el.dataset.if.split("="); const on = k === "tipo" ? v.split("|").includes(tipo) : k === "cliente" ? az === (v === "azienda") : k === "consegna" ? cons === (v === "si") : true;
         el.hidden = !on; $$("input,select,textarea", el).forEach((i) => (i.disabled = !on));
       });
     };

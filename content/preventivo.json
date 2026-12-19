@@ -2,12 +2,12 @@
  "it": {
   "seo": {
    "titolo": "Richiedi un preventivo di trasporto | Cavaleri S.r.l.",
-   "descrizione": "Richiedi online il preventivo per il tuo trasporto o per materiale edile: carico completo, groupage, collegamenti via mare tra Sicilia e continente."
+   "descrizione": "Richiedi online il preventivo per trasporti, magazzino e logistica o materiale edile: carico completo, groupage, collegamenti via mare tra Sicilia e continente."
   },
   "hero": {
    "eyebrow": "Preventivo",
    "titolo": "Richiedi un preventivo",
-   "testo": "Rispondi a poche domande: ricevi un preventivo su misura per il tuo trasporto o il tuo materiale edile."
+   "testo": "Rispondi a poche domande: ricevi un preventivo su misura per il tuo trasporto, la logistica o il tuo materiale edile."
   },
   "passi": [
    "Richiesta",
@@ -19,7 +19,22 @@
   "campi": {
    "tipo_richiesta": "Di cosa hai bisogno?",
    "tipo_trasporto": "Un trasporto",
+   "tipo_logistica": "Magazzino e logistica",
    "tipo_edilizia": "Materiale edile",
+   "sede": "Sede di riferimento",
+   "sede_indifferente": "Indifferente",
+   "servizio_log": "Servizio richiesto",
+   "log_deposito": "Deposito e stoccaggio merci",
+   "log_movimentazione": "Movimentazione, carico e scarico",
+   "log_distribuzione": "Groupage e distribuzione pallet",
+   "log_combinato": "Deposito e trasporto combinati",
+   "log_altro": "Altro / non so",
+   "merce_log": "Tipologia di merce",
+   "quantita_log": "Quantità indicative",
+   "quantita_log_ph": "es. 20 pallet 120×80, 2 semirimorchi, colli sfusi…",
+   "periodo": "Periodo o durata prevista",
+   "periodo_ph": "es. da marzo, per circa 3 mesi",
+   "data_inizio": "Data di inizio desiderata",
    "cliente": "Sei un privato o un'azienda?",
    "privato": "Privato",
    "azienda": "Azienda",
@@ -99,12 +114,12 @@
  "de": {
   "seo": {
    "titolo": "Transportangebot anfordern | Cavaleri S.r.l.",
-   "descrizione": "Fordern Sie online Ihr Angebot für einen Transport oder für Baustoffe an: Komplettladung, Sammelgut, Seeverbindungen zwischen Sizilien und dem Festland."
+   "descrizione": "Fordern Sie online Ihr Angebot für Transporte, Lager und Logistik oder Baustoffe an: Komplettladung, Sammelgut, Seeverbindungen zwischen Sizilien und dem Festland."
   },
   "hero": {
    "eyebrow": "Angebot",
    "titolo": "Angebot anfordern",
-   "testo": "Beantworten Sie wenige Fragen und erhalten Sie ein individuelles Angebot für Ihren Transport oder Ihre Baustoffe."
+   "testo": "Beantworten Sie wenige Fragen und erhalten Sie ein individuelles Angebot für Ihren Transport, Ihre Logistik oder Ihre Baustoffe."
   },
   "passi": [
    "Anfrage",
@@ -116,7 +131,22 @@
   "campi": {
    "tipo_richiesta": "Was benötigen Sie?",
    "tipo_trasporto": "Einen Transport",
+   "tipo_logistica": "Lager und Logistik",
    "tipo_edilizia": "Baustoffe",
+   "sede": "Bevorzugter Standort",
+   "sede_indifferente": "Egal",
+   "servizio_log": "Gewünschte Leistung",
+   "log_deposito": "Lagerung von Waren",
+   "log_movimentazione": "Umschlag, Be- und Entladen",
+   "log_distribuzione": "Sammelgut und Palettenverteilung",
+   "log_combinato": "Lagerung und Transport kombiniert",
+   "log_altro": "Anderes / weiß nicht",
+   "merce_log": "Warenart",
+   "quantita_log": "Ungefähre Mengen",
+   "quantita_log_ph": "z. B. 20 Paletten 120×80, 2 Auflieger, lose Packstücke…",
+   "periodo": "Zeitraum oder voraussichtliche Dauer",
+   "periodo_ph": "z. B. ab März, für etwa 3 Monate",
+   "data_inizio": "Gewünschter Beginn",
    "cliente": "Sind Sie Privatkunde oder Unternehmen?",
    "privato": "Privatkunde",
    "azienda": "Unternehmen",
@@ -196,12 +226,12 @@
  "en": {
   "seo": {
    "titolo": "Request a transport quote | Cavaleri S.r.l.",
-   "descrizione": "Request a quote online for your transport or building materials: full load, groupage, sea connections between Sicily and mainland Italy."
+   "descrizione": "Request a quote online for transport, warehousing and logistics or building materials: full load, groupage, sea connections between Sicily and mainland Italy."
   },
   "hero": {
    "eyebrow": "Quote",
    "titolo": "Request a quote",
-   "testo": "Answer a few questions and receive a tailored quote for your transport or building materials."
+   "testo": "Answer a few questions and receive a tailored quote for your transport, logistics or building materials."
   },
   "passi": [
    "Request",
@@ -213,7 +243,22 @@
   "campi": {
    "tipo_richiesta": "What do you need?",
    "tipo_trasporto": "Transport",
+   "tipo_logistica": "Warehousing and logistics",
    "tipo_edilizia": "Building materials",
+   "sede": "Preferred site",
+   "sede_indifferente": "No preference",
+   "servizio_log": "Service required",
+   "log_deposito": "Storage of goods",
+   "log_movimentazione": "Handling, loading and unloading",
+   "log_distribuzione": "Groupage and pallet distribution",
+   "log_combinato": "Combined storage and transport",
+   "log_altro": "Other / not sure",
+   "merce_log": "Type of goods",
+   "quantita_log": "Approximate quantities",
+   "quantita_log_ph": "e.g. 20 pallets 120×80, 2 trailers, loose packages…",
+   "periodo": "Period or expected duration",
+   "periodo_ph": "e.g. from March, for about 3 months",
+   "data_inizio": "Preferred start date",
    "cliente": "Are you a private customer or a company?",
    "privato": "Private customer",
    "azienda": "Company",

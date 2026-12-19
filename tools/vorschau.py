@@ -25,7 +25,7 @@ def pruefe(f, files):
         ts, _, sig = tk.partition(".")
         if not ts.isdigit() or not hmac.compare_digest(sig, hmac.new(GEHEIM, ts.encode(), hashlib.sha256).hexdigest()[:32]): return {"_": "token"}
         if time.time() - int(ts) < 3: return {"_": "troppo_veloce"}
-    tipo = g("tipo_richiesta") or "trasporto"
+    tipo = g("tipo_richiesta") if g("tipo_richiesta") in ("trasporto", "logistica", "edilizia") else "trasporto"
     for k in ("referente", "telefono", "email"):
         if not g(k): fehler[k] = "obbligatorio"
     if g("email") and not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$", g("email")): fehler["email"] = "email"
@@ -34,7 +34,11 @@ def pruefe(f, files):
     if tipo == "trasporto":
         for k in ("partenza", "destinazione", "merce"):
             if not g(k): fehler[k] = "obbligatorio"
+    elif tipo == "logistica":
+        if not g("merce_log"): fehler["merce_log"] = "obbligatorio"
+        if g("servizio_log") not in ("", "deposito", "movimentazione", "distribuzione", "combinato"): fehler["servizio_log"] = "obbligatorio"
     elif not f.get("prodotti"): fehler["prodotti"] = "obbligatorio"
+    if tipo != "edilizia" and g("sede") and g("sede") not in ("caltanissetta", "catania", "indifferente"): fehler["sede"] = "obbligatorio"
     if g("consegna") == "si" and tipo == "edilizia" and not g("luogo_consegna"): fehler["luogo_consegna"] = "obbligatorio"
     if g("privacy") != "1": fehler["privacy"] = "privacy"
     if len(files) > 3: fehler["allegati"] = "file_num"

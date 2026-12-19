@@ -953,5 +953,46 @@
    464
   ],
   "herkunft": "foto"
+ },
+ "catania-esterno": {
+  "w": 1600,
+  "h": 1200,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "catania-interno": {
+  "w": 1600,
+  "h": 1200,
+  "breiten": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "herkunft": "foto"
+ },
+ "logo-astre-ufficiale": {
+  "w": 1000,
+  "h": 640,
+  "breiten": [
+   480,
+   800,
+   1000
+  ],
+  "herkunft": "logo"
+ },
+ "logo-serapide": {
+  "w": 600,
+  "h": 213,
+  "breiten": [
+   480,
+   600
+  ],
+  "herkunft": "logo"
  }
 }

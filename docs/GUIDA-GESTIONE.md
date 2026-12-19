@@ -15,6 +15,10 @@
 - Ogni elenco ha il pulsante *Aggiungi*. L'ordine si cambia trascinando le voci.
 - Numeri, targhe, portate, prezzi o partner: solo se confermati.
 
+**Sedi (Caltanissetta e Catania)**
+- *Impostazioni generali → Sedi*: titolo, ruolo, testo e punti di ogni sede. La pagina *Magazzini & Logistica* e la mappa delle sedi si aggiornano da sole.
+- Indirizzo, superfici o capacità della sede di Catania: inserirli solo quando sono confermati.
+
 **Richieste di preventivo**
 - Arrivano per e-mail. L'archivio con gli allegati è su app.netlify.com → progetto → *Forms*.
 

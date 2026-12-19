@@ -5,7 +5,7 @@ import json, os, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(R, "tools", "seed"))
 import it, de, en
-SEITEN = ["generale", "home", "marittimo", "trasporti", "flotta", "azienda", "edilizia", "partner", "gallery", "contatti", "preventivo", "legale"]
+SEITEN = ["generale", "home", "marittimo", "trasporti", "magazzini", "flotta", "azienda", "edilizia", "partner", "gallery", "contatti", "preventivo", "legale"]
 
 def pruefe(a, b, pfad):
     """Listen in DE/EN müssen dieselbe Länge haben wie in IT (Zuordnung über die Position)."""

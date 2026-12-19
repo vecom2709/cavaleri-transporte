@@ -1,0 +1,296 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Magazzini e logistica in Sicilia: Caltanissetta e Catania | Cavaleri",
+   "descrizione": "Due sedi logistiche in Sicilia: deposito e logistica a Caltanissetta e la nuova sede di Catania. Trasporti su strada e collegamenti via mare con il continente."
+  },
+  "hero": {
+   "immagine": "catania-esterno",
+   "eyebrow": "Magazzini & Logistica",
+   "titolo": "Due sedi in Sicilia, un'unica rete logistica",
+   "testo": "Dal centro dell'isola alla costa orientale: deposito, movimentazione delle merci e trasporti da Caltanissetta e dalla nuova sede di Catania."
+  },
+  "intro": {
+   "eyebrow": "Nuova sede – Catania",
+   "titolo": "Cresciamo per offrirvi di più.",
+   "testi": [
+    "Cavaleri Trasporti & Logistica amplia la propria presenza in Sicilia con una seconda struttura logistica a Catania.",
+    "La sede di Caltanissetta resta il centro amministrativo e operativo dell'azienda. La nuova struttura di Catania, acquisita e allestita da Cavaleri, si aggiunge come seconda base logistica sulla costa orientale dell'isola."
+   ]
+  },
+  "sedi": {
+   "eyebrow": "Le nostre sedi",
+   "titolo": "Due strutture, un unico interlocutore",
+   "indirizzo": "Indirizzo",
+   "contatto": "Contatti",
+   "orari": "Orari uffici",
+   "catania_contatto": "Per informazioni e richieste relative alla sede di Catania contatta i nostri uffici.",
+   "preventivo": "Richiedi un'offerta per questa sede",
+   "percorso": "Calcola il percorso",
+   "nuova": "Nuova"
+  },
+  "servizi": {
+   "eyebrow": "Servizi logistici",
+   "titolo": "Cosa possiamo fare per le tue merci",
+   "testo": "Le attività della nostra logistica, dal deposito alla consegna.",
+   "ids": [
+    "deposito-logistica",
+    "groupage",
+    "distribuzione-pallet",
+    "carico-completo"
+   ]
+  },
+  "processo": {
+   "eyebrow": "Come lavoriamo",
+   "titolo": "Dalla richiesta alla consegna",
+   "passi": [
+    {
+     "icona": "cuffie",
+     "titolo": "Richiesta",
+     "testo": "Ci descrivi merce, quantità, tempi e la sede più comoda."
+    },
+    {
+     "icona": "magazzino",
+     "titolo": "Deposito",
+     "testo": "La merce viene ricevuta e gestita nella sede concordata."
+    },
+    {
+     "icona": "camion",
+     "titolo": "Trasporto",
+     "testo": "Su strada in Sicilia e sul continente, anche via mare."
+    },
+    {
+     "icona": "consegna",
+     "titolo": "Consegna",
+     "testo": "Consegna al destinatario, con un unico referente per tutte le fasi."
+    }
+   ]
+  },
+  "partner": {
+   "eyebrow": "Partner",
+   "titolo": "Insieme in rete",
+   "testo": "I marchi ASTRE e Serapide Trans compaiono accanto a Cavaleri anche sull'insegna della nuova sede di Catania.",
+   "loghi": [
+    "astre",
+    "serapide-trans"
+   ],
+   "link": "Tutti i partner"
+  },
+  "galleria": {
+   "eyebrow": "Le sedi in immagini",
+   "titolo": "Caltanissetta e Catania",
+   "immagini": [
+    {
+     "img": "catania-esterno",
+     "didascalia": "La nuova sede di Catania"
+    },
+    {
+     "img": "catania-interno",
+     "didascalia": "Uffici e area magazzino della sede di Catania"
+    },
+    {
+     "img": "azienda-sede",
+     "didascalia": "La sede di Caltanissetta"
+    },
+    {
+     "img": "gallery-09",
+     "didascalia": "Il deposito e il capannone di Caltanissetta"
+    },
+    {
+     "img": "gallery-15",
+     "didascalia": "Movimentazione di pallet con il carrello elevatore"
+    },
+    {
+     "img": "gallery-14",
+     "didascalia": "Semirimorchi e materiale sul piazzale"
+    }
+   ]
+  },
+  "cta": {
+   "titolo": "Ti serve spazio in magazzino o una soluzione logistica?",
+   "testo": "Indicaci merce, quantità, tempi e la sede che preferisci: ti rispondiamo con una proposta su misura."
+  }
+ },
+ "de": {
+  "seo": {
+   "titolo": "Lager und Logistik in Sizilien: Caltanissetta und Catania | Cavaleri",
+   "descrizione": "Zwei Logistikstandorte in Sizilien: Lager und Logistik in Caltanissetta und der neue Standort Catania. Straßentransporte und Seeverbindungen zum Festland."
+  },
+  "hero": {
+   "eyebrow": "Lager & Logistik",
+   "titolo": "Zwei Standorte in Sizilien, ein Logistiknetz",
+   "testo": "Vom Zentrum der Insel bis an die Ostküste: Lagerung, Warenumschlag und Transporte von Caltanissetta und vom neuen Standort Catania aus."
+  },
+  "intro": {
+   "eyebrow": "Neuer Standort – Catania",
+   "titolo": "Wir wachsen, um Ihnen mehr zu bieten.",
+   "testi": [
+    "Cavaleri Trasporti & Logistica baut seine Präsenz in Sizilien mit einem zweiten Logistikstandort in Catania aus.",
+    "Caltanissetta bleibt der Verwaltungs- und Betriebssitz des Unternehmens. Der neue Standort in Catania, von Cavaleri erworben und eingerichtet, kommt als zweiter Logistikstützpunkt an der Ostküste der Insel hinzu."
+   ]
+  },
+  "sedi": {
+   "eyebrow": "Unsere Standorte",
+   "titolo": "Zwei Standorte, ein Ansprechpartner",
+   "indirizzo": "Adresse",
+   "contatto": "Kontakt",
+   "orari": "Bürozeiten",
+   "catania_contatto": "Für Informationen und Anfragen zum Standort Catania wenden Sie sich bitte an unsere Büros.",
+   "preventivo": "Angebot für diesen Standort anfordern",
+   "percorso": "Route berechnen",
+   "nuova": "Neu"
+  },
+  "servizi": {
+   "eyebrow": "Logistikleistungen",
+   "titolo": "Was wir für Ihre Waren tun können",
+   "testo": "Die Leistungen unserer Logistik – von der Lagerung bis zur Zustellung."
+  },
+  "processo": {
+   "eyebrow": "So arbeiten wir",
+   "titolo": "Von der Anfrage bis zur Zustellung",
+   "passi": [
+    {
+     "titolo": "Anfrage",
+     "testo": "Sie beschreiben uns Ware, Menge, Zeitraum und den gewünschten Standort."
+    },
+    {
+     "titolo": "Lagerung",
+     "testo": "Die Ware wird am vereinbarten Standort angenommen und verwaltet."
+    },
+    {
+     "titolo": "Transport",
+     "testo": "Auf der Straße in Sizilien und auf dem Festland, auch über das Meer."
+    },
+    {
+     "titolo": "Zustellung",
+     "testo": "Zustellung an den Empfänger, mit einem Ansprechpartner für alle Schritte."
+    }
+   ]
+  },
+  "partner": {
+   "eyebrow": "Partner",
+   "titolo": "Gemeinsam im Netzwerk",
+   "testo": "Die Marken ASTRE und Serapide Trans stehen neben Cavaleri auch auf der Beschilderung des neuen Standorts Catania.",
+   "link": "Alle Partner"
+  },
+  "galleria": {
+   "eyebrow": "Die Standorte in Bildern",
+   "titolo": "Caltanissetta und Catania",
+   "immagini": [
+    {
+     "didascalia": "Der neue Standort in Catania"
+    },
+    {
+     "didascalia": "Büros und Lagerbereich am Standort Catania"
+    },
+    {
+     "didascalia": "Der Sitz in Caltanissetta"
+    },
+    {
+     "didascalia": "Lager und Halle in Caltanissetta"
+    },
+    {
+     "didascalia": "Palettenumschlag mit dem Gabelstapler"
+    },
+    {
+     "didascalia": "Auflieger und Material auf dem Gelände"
+    }
+   ]
+  },
+  "cta": {
+   "titolo": "Sie brauchen Lagerfläche oder eine Logistiklösung?",
+   "testo": "Nennen Sie uns Ware, Menge, Zeitraum und Ihren bevorzugten Standort – wir antworten mit einem individuellen Vorschlag."
+  }
+ },
+ "en": {
+  "seo": {
+   "titolo": "Warehouses and logistics in Sicily: Caltanissetta and Catania | Cavaleri",
+   "descrizione": "Two logistics sites in Sicily: warehousing and logistics in Caltanissetta and the new Catania site. Road transport and sea connections with the Italian mainland."
+  },
+  "hero": {
+   "eyebrow": "Warehouses & Logistics",
+   "titolo": "Two sites in Sicily, one logistics network",
+   "testo": "From the heart of the island to the east coast: storage, goods handling and transport from Caltanissetta and from our new Catania site."
+  },
+  "intro": {
+   "eyebrow": "New site – Catania",
+   "titolo": "Growing to offer you more.",
+   "testi": [
+    "Cavaleri Trasporti & Logistica expands its presence in Sicily with a second logistics facility in Catania.",
+    "Caltanissetta remains the company's administrative and operational headquarters. The new Catania facility, acquired and fitted out by Cavaleri, joins it as a second logistics base on the island's east coast."
+   ]
+  },
+  "sedi": {
+   "eyebrow": "Our sites",
+   "titolo": "Two facilities, one point of contact",
+   "indirizzo": "Address",
+   "contatto": "Contact",
+   "orari": "Office hours",
+   "catania_contatto": "For information and requests regarding the Catania site, please contact our offices.",
+   "preventivo": "Request a quote for this site",
+   "percorso": "Get directions",
+   "nuova": "New"
+  },
+  "servizi": {
+   "eyebrow": "Logistics services",
+   "titolo": "What we can do for your goods",
+   "testo": "The services of our logistics, from storage to delivery."
+  },
+  "processo": {
+   "eyebrow": "How we work",
+   "titolo": "From request to delivery",
+   "passi": [
+    {
+     "titolo": "Request",
+     "testo": "Tell us about the goods, quantities, timing and your preferred site."
+    },
+    {
+     "titolo": "Storage",
+     "testo": "Goods are received and managed at the agreed site."
+    },
+    {
+     "titolo": "Transport",
+     "testo": "By road across Sicily and the mainland, and by sea."
+    },
+    {
+     "titolo": "Delivery",
+     "testo": "Delivery to the consignee, with one point of contact for every step."
+    }
+   ]
+  },
+  "partner": {
+   "eyebrow": "Partners",
+   "titolo": "Working together as a network",
+   "testo": "The ASTRE and Serapide Trans brands also appear alongside Cavaleri on the sign of the new Catania site.",
+   "link": "All partners"
+  },
+  "galleria": {
+   "eyebrow": "Our sites in pictures",
+   "titolo": "Caltanissetta and Catania",
+   "immagini": [
+    {
+     "didascalia": "The new site in Catania"
+    },
+    {
+     "didascalia": "Offices and warehouse area at the Catania site"
+    },
+    {
+     "didascalia": "The Caltanissetta headquarters"
+    },
+    {
+     "didascalia": "Depot and warehouse in Caltanissetta"
+    },
+    {
+     "didascalia": "Handling pallets with the forklift"
+    },
+    {
+     "didascalia": "Trailers and materials in the yard"
+    }
+   ]
+  },
+  "cta": {
+   "titolo": "Need warehouse space or a logistics solution?",
+   "testo": "Tell us the goods, quantities, timing and your preferred site: we will reply with a tailored proposal."
+  }
+ }
+}

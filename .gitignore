@@ -13,3 +13,6 @@ Thumbs.db
 _pruefung/
 media/originali/catalogo/
 media/kie/*.png
+
+# Originalfotos Catania (lesbare Kennzeichen) nur lokal; im Repository nur die aufbereiteten Fassungen
+media/originali/catania/10001198*.jpg
