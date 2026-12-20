@@ -4,10 +4,12 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import os from "node:os";
 import { NetlifyDB } from "@netlify/database-dev";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
-const DATI = path.join(ROOT, "_dati_locali"), PORT = +(process.argv[2] || 8090);
+// Lokale Daten außerhalb von OneDrive/Projektordner (Synchronisierung würde die Datenbankdateien beschädigen)
+const DATI = process.env.CAV_DATI_LOCALI || path.join(os.homedir(), ".cavaleri-gestione-locale"), PORT = +(process.argv[2] || 8090);
 fs.mkdirSync(DATI, { recursive: true });
 const segreto = (f) => { const p = path.join(DATI, f); if (!fs.existsSync(p)) fs.writeFileSync(p, crypto.randomBytes(32).toString("base64url")); return fs.readFileSync(p, "utf8").trim(); };
 
@@ -54,4 +56,6 @@ http.createServer(async (req, res) => {
     res.writeHead(r.status, h); res.end(Buffer.from(await r.arrayBuffer()));
   } catch (e) { console.error(e); res.writeHead(500).end("Fehler"); }
 }).listen(PORT, () => console.log(`Vorschau: http://localhost:${PORT}  ·  Business Center: http://localhost:${PORT}/gestione/`));
-process.on("SIGINT", async () => { await db.stop(); process.exit(0); });
+const ferma = async () => { try { await db.stop(); } catch {} process.exit(0); };
+for (const sig of ["SIGINT", "SIGTERM", "SIGBREAK"]) process.on(sig, ferma);
+console.log("Lokale Daten:", DATI, "· Beenden mit Strg+C");

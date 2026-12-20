@@ -6,9 +6,10 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+const DATI = process.env.CAV_DATI_LOCALI || path.join(os.homedir(), ".cavaleri-gestione-locale");
 const [base, email, nome = "Vecom Design"] = process.argv.slice(2);
 if (!base || !email) { console.error("Aufruf: node tools/gestione-invito.mjs <adresse> <email> [name]"); process.exit(1); }
-const token = process.env.CAV_SETUP || (fs.existsSync("_dati_locali/setup") ? fs.readFileSync("_dati_locali/setup", "utf8").trim() : "");
+const token = process.env.CAV_SETUP || (fs.existsSync(path.join(DATI, "setup")) ? fs.readFileSync(path.join(DATI, "setup"), "utf8").trim() : "");
 const r = await fetch(new URL("/api/v1/setup", base), { method: "POST", headers: { "content-type": "application/json", "x-cav": "1", origin: new URL(base).origin }, body: JSON.stringify({ token, email, nome }) });
 const d = await r.json();
 if (!r.ok) { console.error("Nicht möglich:", d.errore || r.status); process.exit(1); }

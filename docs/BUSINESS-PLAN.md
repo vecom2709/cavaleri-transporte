@@ -98,7 +98,7 @@ Weitere laufende Kosten: keine. SMTP über das vorhandene Postfach von Cavaleri,
 
 **Prüfung:** `node tests/api.test.mjs` – 42 automatische Prüfungen gegen eine frische Datenbank (Anmeldung, 2FA, Sperre, Rollen 403, Anfrage → Kunde → Angebot → Freigabe → PDF → E-Mail → Online-Annahme, Summen, Export, Protokoll, Sicherung/Wiederherstellung). Oberfläche mit Playwright durchgeklickt (Desktop 1440 px, Handy 390 px, IT/DE), keine Konsolenfehler.
 
-**Lokal ansehen:** `npm install`, `python3 tools/build.py`, `node tools/dev.mjs` → http://localhost:8090/gestione/ ; Erstzugang: `node tools/gestione-invito.mjs http://localhost:8090 <email> "<Name>"` (Link liegt danach als Datei auf dem Desktop). Lokal wird nichts verschickt; E-Mails landen als Datei in `_dati_locali/posta/`.
+**Lokal ansehen:** `npm install`, `python3 tools/build.py`, `node tools/dev.mjs` → http://localhost:8090/gestione/ ; Erstzugang: `node tools/gestione-invito.mjs http://localhost:8090 <email> "<Name>"` (Link liegt danach als Datei auf dem Desktop). Lokal wird nichts verschickt; E-Mails landen als Datei in `~/.cavaleri-gestione-locale/posta/` (außerhalb von OneDrive, weil die Synchronisierung die lokale Datenbank beschädigt).
 
 **Vor dem Livegang nötig (Freigaben):** Netlify Database im Projekt aktivieren (`netlify database init`/Dashboard) · Umgebungsvariablen `CAV_CHIAVE` (32 Byte, Verschlüsselung SMTP/2FA) und `CAV_SETUP` (einmaliger Einrichtungswert) setzen · Regionsangabe und Auftragsverarbeitungsvertrag (DPA) für die Datenschutzerklärung · SMTP-Daten durch Cavaleri · Entscheidung zum Netlify-Plan (siehe §6).
 
