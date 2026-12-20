@@ -450,10 +450,8 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
     alt_slug = slug if alt_slug is None else alt_slug
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PRE[l]}/{alt_slug}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{alt_slug}">'
     nav_keys = ["home", "azienda", "trasporti", "magazzini", "flotta", "marittimo", "edilizia", "partner", "gallery", "contatti"]
-    top_keys = ["azienda", "trasporti", "magazzini", "flotta", "marittimo", "contatti"]   # Hauptnavigation nach Vorlage; Edilizia, Partner, Gallery im Menü (mobil) und im Fuß
     cur = lambda k: ' aria-current="page"' if k == key or (k == "trasporti" and key == "servizio") else ""
-    corto = lambda k: (g.get("nav_breve") or {}).get(k) or g["nav"][k]
-    nav = "".join(f'<li><a href="{cx.u(k)}"{cur(k)}>{e(corto(k))}</a></li>' for k in top_keys)
+    nav = "".join(f'<li><a href="{cx.u(k)}"{cur(k)}>{e(g["nav"][k])}</a></li>' for k in nav_keys)
     drawer = "".join(f'<a href="{cx.u(k)}"{cur(k)}>{e(g["nav"][k])}{ic("chev-r")}</a>' for k in nav_keys)
     langs = "".join(f'<li><a href="{PRE[l]}/{alt_slug}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{e(content("generale", l)["lingue"][l])}<span>{l.upper()}</span></a></li>' for l in LANGS)
     dlangs = "".join(f'<a href="{PRE[l]}/{alt_slug}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{l.upper()}</a>' for l in LANGS)
@@ -490,17 +488,15 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
     font = ASSETS["font_latin"]
     pre_hero = ""
     if key == "home":
-        hv = content("home", lang); img_h = (hv.get("vetrina") or {}).get("immagine") or hv["hero"]["immagine"]
-        m = meta(img_h)
-        if m and img_h not in CMS: pre_hero = f'<link rel="preload" as="image" type="image/avif" imagesrcset="{srcset(img_h, ".avif", m)}" imagesizes="100vw" fetchpriority="high">'
-        if hv.get("vetrina"): pre_hero += f'<link rel="preload" href="{ASSETS["font_display"]}" as="font" type="font/woff2" crossorigin>'
+        m = meta("hero")
+        if m: pre_hero = f'<link rel="preload" as="image" type="image/avif" imagesrcset="{srcset("hero", ".avif", m)}" imagesizes="100vw" fetchpriority="high">'
     return f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <meta name="robots" content="{"index,follow,max-image-preview:large" if INDEX else "noindex,nofollow"}">
 <link rel="canonical" href="{SITE}{path}">{alts}
-<meta name="theme-color" content="#07142a"><meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0b428c"><meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cavaleri S.r.l."><meta property="og:locale" content="{LOCALE[lang]}">
 {"".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if l != lang)}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
@@ -513,11 +509,11 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
 </head><body class="p-{key}">
 <a class="skip" href="#main">{e(cx.ui["salta"])}</a>
 {SPRITE}
-<header class="hd" data-header><span class="hd-glow" aria-hidden="true"></span><div class="wrap hd-in">
-<a class="hd-logo" href="{cx.u()}" aria-label="{e(cx.ui["home_logo"])}">{logo()}<span class="hd-claim" aria-hidden="true">TRASPORTI - LOGISTICA</span></a>
+<header class="hd" data-header><div class="wrap hd-in">
+<a class="hd-logo" href="{cx.u()}" aria-label="{e(cx.ui["home_logo"])}">{logo()}</a>
 <nav class="hd-nav" aria-label="Menu"><ul>{nav}</ul></nav>
-<div class="hd-act"><a class="btn btn-quote hd-cta" href="{cx.u("preventivo")}">{ic("camion")}<span>{e(g["cta_preventivo"])}</span>{ic("freccia", "ic ic-go")}</a>
-<details class="lang" data-lang><summary>{ic("globo")}<span>{lang.upper()}</span><span class="sr"> – {e(g["lingue"]["etichetta"])}: {e(g["lingue"][lang])}</span>{ic("chev", "ic ic-chev")}</summary><ul>{langs}</ul></details>
+<div class="hd-act"><details class="lang" data-lang><summary>{ic("globo")}<span>{lang.upper()}</span><span class="sr"> – {e(g["lingue"]["etichetta"])}: {e(g["lingue"][lang])}</span>{ic("chev", "ic ic-chev")}</summary><ul>{langs}</ul></details>
+<a class="btn btn-quote hd-cta" href="{cx.u("preventivo")}">{e(g["cta_preventivo"])}</a>
 <button class="hd-burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="{e(cx.ui["menu"])}"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
 </div>
 <div class="drawer" id="drawer" hidden><nav aria-label="Menu">{drawer}</nav><div class="drawer-lang">{dlangs}</div>
@@ -546,99 +542,6 @@ def bc_ld(cx, trail):
     items = [(cx.g["nav"]["home"], cx.u())] + trail
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
-
-# ---------------------------------------------------------------- Startseite 2027 (Vorlage Vecom: Abendhafen, leuchtende Seewege)
-# Karte im Aufmacher wie in der Vorlage: Italien leicht in die Breite gezogen, Sardinien weggelassen, Seewege als gepunktete Bögen.
-# Häfen und Strecken aus der Vorlage (Uwe, 20.12.2026) – vor der Veröffentlichung auf cavaleri.it von Cavaleri bestätigen lassen.
-HX_S = (0.47, 0.36)
-HX_PORTI = [  # id, Name je Sprache, Länge, Breite, Beschriftung (dx, dy in Kartenpunkten, Seite)
-    ("genova", {"it": "Genova", "de": "Genua", "en": "Genoa"}, 8.93, 44.41, (-12, -24, "c")),
-    ("civitavecchia", {"it": "Civitavecchia"}, 11.79, 42.09, (-12, -18, "r")),
-    ("napoli", {"it": "Napoli", "de": "Neapel", "en": "Naples"}, 14.25, 40.84, (-6, -24, "c")),
-    ("salerno", {"it": "Salerno"}, 14.77, 40.68, (14, 0, "l")),
-    ("villa", {"it": "Villa S. Giovanni"}, 15.64, 38.22, (14, -10, "l")),
-    ("messina", {"it": "Messina"}, 15.55, 38.19, (-14, -14, "r")),
-    ("termini", {"it": "Termini Imerese"}, 13.70, 37.98, (-20, 18, "r")),
-    ("palermo", {"it": "Palermo"}, 13.36, 38.12, (-16, -6, "r")),
-    ("catania", {"it": "Catania"}, 15.09, 37.50, (10, 14, "l")),
-]
-HX_ROTTE = [("genova", "palermo", 70), ("civitavecchia", "palermo", 34), ("civitavecchia", "termini", 14), ("napoli", "palermo", 30), ("napoli", "termini", 12),
-            ("napoli", "messina", -14), ("salerno", "messina", -26), ("salerno", "catania", -46), ("villa", "catania", -22), ("villa", "messina", 6)]
-
-def _hx(x, y): return x * HX_S[0], y * HX_S[1]
-def _hx_path(d):
-    """Pfad der Grundkarte in Kartenpunkte umrechnen (nur M/L/C/Z mit absoluten Koordinaten)."""
-    out = []
-    for tok in re.split(r"([MLCZmlcz])", d):
-        if not tok.strip(): continue
-        if tok in "MLCZmlcz": out.append(tok); continue
-        v = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", tok)]
-        out.append(" ".join(f"{v[i] * HX_S[0]:.1f} {v[i + 1] * HX_S[1]:.1f}" for i in range(0, len(v) - 1, 2)))
-    return "".join(out)
-def _hx_festland(d):
-    keep = []
-    for part in ("M" + x for x in d.split("M") if x.strip()):
-        v = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", part)]
-        cx_, cy_ = sum(v[0::2]) / len(v[0::2]), sum(v[1::2]) / len(v[1::2])
-        if (120 < cx_ < 300 and 600 < cy_ < 860) or len(v) < 40: continue   # Sardinien, kleine Inseln
-        keep.append(part)
-    return "".join(keep)
-HX_IT, HX_SIC = _hx_path(_hx_festland(MP["italia"][0])), _hx_path(MP["sicilia"])
-_hv = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", HX_IT + HX_SIC)]
-HX_VB = (min(_hv[0::2]) - 70, min(_hv[1::2]) - 18, max(_hv[0::2]) - min(_hv[0::2]) + 150, max(_hv[1::2]) - min(_hv[1::2]) + 48)
-
-def mappa_hero(cx, v):
-    """Leuchtende Übersichtskarte im Aufmacher. Beschriftungen als HTML über dem SVG, damit sie scharf und gut lesbar bleiben."""
-    pt = {i: _hx(*proj(lo, la)) for i, _, lo, la, _ in HX_PORTI}
-    def curva(a, b, k):
-        (x0, y0), (x1, y1) = pt[a], pt[b]; L = math.hypot(x1 - x0, y1 - y0)
-        return f"M{x0:.1f} {y0:.1f}Q{(x0 + x1) / 2 - (y1 - y0) / L * k:.1f} {(y0 + y1) / 2 + (x1 - x0) / L * k:.1f} {x1:.1f} {y1:.1f}"
-    rotte = "".join(f'<path class="hx-rt" d="{curva(a, b, k)}"/>' for a, b, k in HX_ROTTE)
-    luci = "".join(f'<path class="hx-pl" pathLength="100" d="{curva(a, b, k)}" style="--i:{i}"/>' for i, (a, b, k) in enumerate(HX_ROTTE))
-    punti = "".join(f'<circle class="hx-halo" cx="{x:.1f}" cy="{y:.1f}" r="11" style="--i:{i}"/><circle class="hx-dot" cx="{x:.1f}" cy="{y:.1f}" r="4.4"/>' for i, (x, y) in enumerate(pt.values()))
-    pct = lambda x, y: ((x - HX_VB[0]) / HX_VB[2] * 100, (y - HX_VB[1]) / HX_VB[3] * 100)
-    etich = ""
-    for i, nomi, lo, la, (dx, dy, lato) in HX_PORTI:
-        px, py = pct(*pt[i])
-        etich += f'<span class="hx-pill {lato}" style="left:{px:.2f}%;top:{py:.2f}%;--dx:{dx}px;--dy:{dy}px">{e(nomi.get(cx.lang, nomi["it"]))}</span>'
-    sx_, sy_ = pct(*_hx(*proj(14.0, 37.3)))
-    nx, ny = _hx(*proj(10.4, 41.6))
-    vb = " ".join(f"{n:.0f}" for n in HX_VB)
-    return (f'<figure class="hx-map" aria-labelledby="hx-map-t"><figcaption class="sr" id="hx-map-t">{e(v["mappa_titolo"])}</figcaption>'
-            f'<div class="hx-map-in" style="aspect-ratio:{HX_VB[2]:.0f}/{HX_VB[3]:.0f}"><svg viewBox="{vb}" aria-hidden="true" focusable="false"><defs>'
-            '<linearGradient id="hx-gi" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#0d2c7a" stop-opacity=".3"/><stop offset="1" stop-color="#1a4cc4" stop-opacity=".42"/></linearGradient>'
-            '<linearGradient id="hx-gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a7cff"/><stop offset="1" stop-color="#1a47d0"/></linearGradient>'
-            '<filter id="hx-f1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feFlood flood-color="#2f7bff" flood-opacity=".95"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-            '<filter id="hx-f2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feFlood flood-color="#3b86ff"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
-            f'<path class="hx-it" d="{HX_IT}"/><path class="hx-sic" d="{HX_SIC}"/><g>{rotte}</g><g>{luci}</g><g>{punti}</g>'
-            f'<path class="hx-nave" transform="translate({nx:.0f} {ny:.0f})" d="M-17 2h34l-5 7h-24zM-11 2v-6h20v6M-6-4v-5h10v5"/></svg>'
-            f'{etich}<span class="hx-pill hx-cont">{e(v["continente"])}</span>'
-            f'<span class="hx-big" style="left:{sx_:.2f}%;top:{sy_:.2f}%">{e(content("home", cx.lang)["rete_sedi"]["etichette"]["sicilia"])}</span></div></figure>')
-
-def hero_2027(cx, h):
-    g = cx.g; hero = h["hero"]; v = h["vetrina"]
-    img = v.get("immagine") or hero["immagine"]
-    vis = (f'<span class="vis-tag" title="{e(cx.ui["visual_nota"])}">{e(cx.ui["visual"])}</span>' if (meta(img) or {}).get("herkunft") == "visual" else "")
-    t = hero["titolo"].rsplit(" ", 1)
-    h1 = f'{e(t[0])} <span class="hx-ult">{e(t[1])}</span>' if len(t) == 2 else e(hero["titolo"])
-    lnk = lambda l: cx.u(l.partition("#")[0]) + (("#" + l.partition("#")[2]) if "#" in l else "")
-    punti = "".join(f'<li><a href="{lnk(pt["link"])}"><span class="hx-ico">{ic(pt["icona"])}</span><span><b>{e(pt["titolo"])}</b><small>{e(pt["testo"])}</small></span></a></li>' for pt in v["punti"])
-    return (f'<section class="hx" aria-labelledby="h1"><div class="hx-media">{cx.pic(img, "", "100vw", eager=True, tag=False)}</div>{vis}'
-            f'<div class="wrap hx-grid"><div class="hx-copy"><p class="hx-kicker">{e(hero["kicker"])}</p><h1 id="h1">{h1}</h1>'
-            f'<p class="hx-lead">{e(hero["testo"])}</p><div class="btns"><a class="btn btn-quote" href="{cx.u("preventivo")}">{e(g["cta_preventivo"])}{ic("freccia")}</a>'
-            f'<a class="btn btn-glass" href="{cx.u("marittimo")}">{ic("nave")}{e(v.get("cta_mare") or hero["cta_secondaria"])}</a></div></div>{mappa_hero(cx, v)}</div>'
-            f'<div class="hx-strip"><ul class="wrap">{punti}</ul></div></section>')
-
-def sedi_hub(cx, v):
-    cards = ""
-    for s_ in v["sedi"]:
-        big = " big" if s_.get("grande") else ""
-        badge = f'<span class="hub-badge">{ic("magazzino")}{e(s_["badge"])}</span>' if s_.get("badge") else ""
-        cards += (f'<a class="hub-card{big}" href="{cx.u("magazzini")}#sede-{e(s_["id"])}" data-reveal="2">{cx.pic(s_["immagine"], s_["titolo"], "(max-width:900px) 100vw, 48vw")}'
-                  f'{badge}<span class="hub-txt">{ic("pin", "ic hub-pin")}<span><b>{e(s_["titolo"])}</b><small>{e(s_["sotto"])}</small></span></span>'
-                  f'{"<span class=hub-go aria-hidden=true>" + ic("chev-r") + "</span>" if big else ""}</a>')
-    return (f'<section class="hub" aria-labelledby="hub-h"><div class="wrap hub-grid"><div class="hub-copy" data-reveal><p class="hub-eye">{e(v["sedi_eyebrow"])}</p>'
-            f'<h2 id="hub-h">{e(v["sedi_titolo"])}</h2><p>{e(v["sedi_testo"])}</p></div>{cards}</div></section>')
 
 # ---------------------------------------------------------------- Seiten
 def p_home(cx):
@@ -687,10 +590,7 @@ def p_home(cx):
            f'<div class="slider-nav" data-slider-nav></div></div><div class="slider" data-slider data-lb-group><div class="slider-track">{slides}</div>'
            f'<div class="head-row" style="margin:18px 0 0"><a class="link" href="{cx.u("gallery")}">{e(gl["link"])}{ic("freccia")}</a>'
            f'<div class="slider-nav"><button class="icon-btn" type="button" data-prev aria-label="{e(cx.ui["precedente"])}">{ic("chev-l")}</button><button class="icon-btn" type="button" data-next aria-label="{e(cx.ui["successivo"])}">{ic("chev-r")}</button></div></div></div></div></section>')
-    if h.get("vetrina"):   # Gestaltung 2027 nach Vorlage – die bisherigen Blöcke Catania/Netzkarte stehen weiter auf „Magazzini & Logistica“
-        body = hero_2027(cx, h) + sedi_hub(cx, h["vetrina"]) + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
-    else:
-        body = hero_html + catania_block(cx) + rete_section(cx) + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
+    body = hero_html + catania_block(cx) + rete_section(cx) + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
     return layout(cx, "home", "", h["seo"]["titolo"], h["seo"]["descrizione"], body, og_img="flotta-scania")
 
 def p_marittimo(cx):
@@ -1259,10 +1159,9 @@ def main():
         src = os.path.join(S, "fonts", f"archivo-{sub}.woff2")
         fonts[sub] = (publish(src, f"fonts/archivo-{sub}.woff2"), open(src.replace(".woff2", ".range")).read().strip())
     ASSETS["font_latin"] = fonts["latin"][0]
-    ASSETS["font_display"] = publish(os.path.join(S, "fonts", "montserrat-800-italic-latin.woff2"), "fonts/montserrat-800-italic-latin.woff2")   # nur Titel der Startseite (OFL)
     css = open(os.path.join(SRC, "css", "site.css"), encoding="utf-8").read()
     css = (css.replace("__FONT_LATIN__", fonts["latin"][0]).replace("__FONT_LATINEXT__", fonts["latin-ext"][0])
-              .replace("__RANGE_LATIN__", fonts["latin"][1]).replace("__RANGE_LATINEXT__", fonts["latin-ext"][1]).replace("__FONT_DISPLAY__", ASSETS["font_display"]))
+              .replace("__RANGE_LATIN__", fonts["latin"][1]).replace("__RANGE_LATINEXT__", fonts["latin-ext"][1]))
     css += ".ph-missing{display:block;width:100%;height:100%;min-height:120px;background:repeating-linear-gradient(45deg,#eef2f6 0 12px,#e6ebf1 12px 24px)}"
     tmp = os.path.join(D, "_tmp"); os.makedirs(tmp, exist_ok=True)
     open(os.path.join(tmp, "site.css"), "w", encoding="utf-8").write(minify_css(css))

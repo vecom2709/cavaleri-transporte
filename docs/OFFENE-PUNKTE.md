@@ -90,12 +90,3 @@ Projekt **cavaleri-trasporti-v2** (https://cavaleri-trasporti-v2.netlify.app) �
 
 ## Noch offen
 - Erster Zugang online: Einladungslink liegt auf Uwes Desktop (`Cavaleri-Einladung-cavaleri-trasporti-v2.netlify.app.txt`), einmalig nutzbar.
-
-## Startseite nach der Vorlage von Vecom Design (20.12.2026)
-
-- Gestaltung 1:1 nach Uwes Vorlagenbild (`media/originali/vorlage/vorlage-whatsapp.jpg`): Abendhafen, Titel in Montserrat kursiv, leuchtende Italienkarte, Leiste mit vier Leistungen, Sedi-Karten.
-- **Häfen der Karte bestätigen lassen (vor cavaleri.it):** Palermo, Termini Imerese, Salerno, Messina, Villa S. Giovanni stammen aus der Vorlage; bestätigt sind bisher nur Genova, Livorno, Civitavecchia, Napoli, Ravenna (Seite „Collegamenti marittimi“). Liste in `tools/build.py` → `HX_PORTI` / `HX_ROTTE`.
-- **Startbild schärfer machen:** `hero-porto` ist aus dem WhatsApp-Bild herausgerechnet (1600 × 615 px) und wirkt auf großen Bildschirmen weich. Original ohne Schrift oder eine neue Fassung (Kie.ai) einsetzen; Hinweis „Visualizzazione grafica“ bleibt, weil die Lastwagen KI-erzeugt sind.
-- Bewusste Abweichungen von der Vorlage: „Nuova sede“ bei Catania, „Sede principale“ bei Caltanissetta; Tippfehler der Vorlage korrigiert; Sprachauswahl rechts in der Menüleiste.
-- Schrift Montserrat 800 kursiv (SIL Open Font License, `static/fonts/MONTSERRAT-OFL.txt`) nur für den Titel der Startseite.
-

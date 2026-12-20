@@ -51,8 +51,3 @@ Alle Seiten in drei Sprachen gebaut und geprüft (Screenshots, Formular Ende-zu-
 - Ein Push baut NICHT automatisch. Nach Code-Änderungen: `business` → `v2` und `anteprima` pushen, dann `..\_einrichtung\netlify-einrichten.ps1 -Schritt build` (≈ 15 Credits je Produktions-Deploy, Vorschau kostenlos).
 - Vorschau-Deploys sind nur lesend (api.mjs/preventivo.mjs prüfen `ctx.deploy.context`; build.py schreibt `_redirects` für `/gestione/`, `/offerta/`).
 - Neue Umgebungsvariablen brauchen einen neuen Deploy, bevor Funktionen sie sehen. Free-Plan: keine Scope-Auswahl, keine „secret“-Markierung.
-
-## Startseite (seit 20.12.2026 nach Uwes Vorlage)
-- Aufmacher `hero_2027`, Karte `mappa_hero` (Häfen/Strecken in `HX_PORTI`/`HX_ROTTE`, Italien leicht in die Breite gezogen wie in der Vorlage), Sedi `sedi_hub`; Inhalte in `content/home.json` → `vetrina`.
-- Neue Inhaltsfelder werden über den Datenbankstand gelegt (`unisci` in `netlify/server/rotte/contenuti.mjs` und in `tools/esporta-contenuti.mjs`) – Änderungen der Mitarbeitenden bleiben erhalten.
-

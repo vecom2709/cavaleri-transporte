@@ -18,17 +18,6 @@ async function inizializza() {
     await q("INSERT INTO contenuti_versioni (chiave, versione, dati, nota) VALUES ($1,1,$2,'Stato iniziale del sito') ON CONFLICT DO NOTHING", [k, JSON.stringify(CONTENUTI_BASE[k])]);
   }
 }
-/** Stand aus der Datenbank über den Code-Stand (content/*.json) legen: Felder, die neu im Code dazugekommen sind
- *  (z. B. bei einer Neugestaltung), erscheinen so auf der Website und im Editor, ohne Änderungen der Mitarbeitenden zu überschreiben.
- *  Objekte werden zusammengeführt, Listen und einzelne Werte aus der Datenbank gelten unverändert. */
-export function unisci(base, sopra) {
-  if (sopra === undefined || sopra === null) return base ?? sopra;
-  if (typeof sopra !== "object" || Array.isArray(sopra) || !base || typeof base !== "object" || Array.isArray(base)) return sopra;
-  const o = { ...base };
-  for (const [k, v] of Object.entries(sopra)) o[k] = unisci(base[k], v);
-  return o;
-}
-const conBase = (k, d) => (d ? unisci(CONTENUTI_BASE[k], d) : d);
 function controllaDati(d) {
   if (!d || typeof d !== "object" || Array.isArray(d) || typeof d.it !== "object" || Array.isArray(d.it)) throw new Errore(422, "struttura");
   for (const k of Object.keys(d)) if (!["it", "de", "en"].includes(k)) throw new Errore(422, "struttura");
@@ -62,7 +51,7 @@ export default [
   ["GET", "/contenuti/:chiave", async ({ p }) => {
     await inizializza();
     const c = await uno("SELECT * FROM contenuti WHERE chiave = $1", [testo(p.chiave, 40)]); if (!c) throw new Errore(404, "non_trovato");
-    return { chiave: c.chiave, dati: conBase(c.chiave, c.bozza || c.pubblicato), pubblicato: conBase(c.chiave, c.pubblicato), ha_bozza: !!c.bozza, versione: c.versione };
+    return { chiave: c.chiave, dati: c.bozza || c.pubblicato, pubblicato: c.pubblicato, ha_bozza: !!c.bozza, versione: c.versione };
   }, "contenuti.modifica"],
   ["PUT", "/contenuti/:chiave", async ({ req, ctx, s, b, p }) => {
     const k = testo(p.chiave, 40); if (!CHIAVI.includes(k)) throw new Errore(404, "non_trovato");
@@ -114,7 +103,7 @@ export default [
     await inizializza();
     const bozza = url.searchParams.get("stato") === "bozza";
     const righe = await q("SELECT chiave, pubblicato, bozza FROM contenuti");
-    return { contenuti: Object.fromEntries(righe.map((r) => [r.chiave, conBase(r.chiave, (bozza && r.bozza) || r.pubblicato)]).filter(([, v]) => v)), media: await manifestoMedia() };
+    return { contenuti: Object.fromEntries(righe.map((r) => [r.chiave, (bozza && r.bozza) || r.pubblicato]).filter(([, v]) => v)), media: await manifestoMedia() };
   }, "pubblico"],
   ["POST", "/interno/deploy-notifica", async ({ req }) => {
     // Netlify «Deploy notifications» (HTTP POST, JWS-Signatur mit CAV_WEBHOOK_SECRET)

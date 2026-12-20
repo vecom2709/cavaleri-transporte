@@ -994,16 +994,5 @@
    600
   ],
   "herkunft": "logo"
- },
- "hero-porto": {
-  "w": 1600,
-  "h": 615,
-  "breiten": [
-   480,
-   800,
-   1200,
-   1600
-  ],
-  "herkunft": "visual"
  }
 }
