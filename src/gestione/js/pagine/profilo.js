@@ -1,7 +1,7 @@
 // Eigenes Profil: Passwort, Ersatzcodes, Abmelden auf allen Geräten
 import { useState } from "../vendor/preact-htm.js";
 import { api } from "../api.js";
-import { html as h, Scheda, Testata, Bottone, Campo, avviso, errore, copia, chiedi } from "../ui.js";
+import { html as h, Scheda, Testata, Bottone, Campo, avviso, errore, copia, chiedi, ControlloPassword, regolePassword } from "../ui.js";
 import { t, getLingua } from "../i18n.js";
 
 export default function Profilo({ utente }) {
@@ -17,9 +17,10 @@ export default function Profilo({ utente }) {
       <form onSubmit=${(e) => { e.preventDefault(); cambia(); }}>
         <input type="email" value=${utente.email} autocomplete="username" hidden readonly />
         <${Campo} etichetta=${t("password_attuale")} nome="pa" tipo="password" autocomplete="current-password" valore=${pw.attuale} onInput=${(v) => setPw((o) => ({ ...o, attuale: v }))} richiesto />
-        <${Campo} etichetta=${t("nuova_password")} nome="pn" tipo="password" autocomplete="new-password" valore=${pw.nuova} onInput=${(v) => setPw((o) => ({ ...o, nuova: v }))} aiuto=${t("pw_regole")} richiesto />
+        <${Campo} etichetta=${t("nuova_password")} nome="pn" tipo="password" autocomplete="new-password" valore=${pw.nuova} onInput=${(v) => setPw((o) => ({ ...o, nuova: v }))} richiesto />
         <${Campo} etichetta=${t("pw_ripeti")} nome="pr" tipo="password" autocomplete="new-password" valore=${pw.ripeti} onInput=${(v) => setPw((o) => ({ ...o, ripeti: v }))} richiesto />
-        <div class="riga-azioni"><${Bottone} tipo="primario" type="submit">${t("salva")}<//></div>
+        ${pw.nuova ? h`<${ControlloPassword} pw=${pw.nuova} pw2=${pw.ripeti} email=${utente.email} />` : ""}
+        <div class="riga-azioni"><${Bottone} tipo="primario" type="submit" disabled=${!pw.attuale || !regolePassword(pw.nuova, pw.ripeti, utente.email).valida}>${t("salva")}<//></div>
       </form>
     <//>
     <${Scheda} titolo=${t("riserva_titolo")}>

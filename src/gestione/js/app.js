@@ -2,7 +2,7 @@
 import { render, useState, useEffect } from "./vendor/preact-htm.js";
 import { api } from "./api.js";
 import { t, getLingua, setLingua } from "./i18n.js";
-import { html, Avvisi, Campo, Bottone, Icona, avviso, errore, messaggioErrore, copia } from "./ui.js";
+import { html, Avvisi, Campo, Bottone, Icona, avviso, errore, messaggioErrore, copia, Passi, ControlloPassword, regolePassword } from "./ui.js";
 import Panoramica from "./pagine/panoramica.js";
 import { ElencoRichieste, DettaglioRichiesta } from "./pagine/richieste.js";
 import { ElencoClienti, DettaglioCliente } from "./pagine/clienti.js";
@@ -28,10 +28,11 @@ function usePercorso() {
 }
 
 // ---------- Anmelde-Bildschirme
-function Cornice({ titolo, testo, children }) {
+function Cornice({ titolo, testo, passo, teil, children }) {
   return html`<main class="accesso">
     <div class="accesso-scheda">
       <div class="marchio"><img src="/gestione/logo.png" alt="Cavaleri S.r.l." width="170" height="62" /><span>${t("app")}</span></div>
+      ${passo ? html`<${Passi} attuale=${passo} teil=${teil || 0} />` : ""}
       <h1>${titolo}</h1>${testo ? html`<p class="sotto">${testo}</p>` : ""}
       ${children}
     </div>
@@ -67,16 +68,19 @@ function Totp({ onFatto, onIndietro }) {
       <button type="button" class="link" onClick=${onIndietro}>${t("indietro")}</button>
     </form><//>`;
 }
-function CodiciRiserva({ codici, onFatto }) {
+function CodiciRiserva({ codici, onFatto, onCopia }) {
   return html`<div class="riserva"><p>${t("riserva_testo")}</p><ol class="codici">${codici.map((c) => html`<li><code>${c}</code></li>`)}</ol>
-    <div class="riga-azioni"><${Bottone} icona="copia" onClick=${() => copia(codici.join("\n"))}>${t("copia")}<//><${Bottone} tipo="primario" onClick=${onFatto}>${t("riserva_salvati")}<//></div></div>`;
+    <div class="riga-azioni"><${Bottone} icona="copia" onClick=${() => { copia(codici.join("\n")); onCopia?.(); }}>${t("copia")}<//><${Bottone} tipo="primario" onClick=${onFatto}>${t("riserva_salvati")}<//></div></div>`;
 }
 function ConfiguraTotp({ onFatto }) {
-  const [d, setD] = useState(null), [c, setC] = useState(""), [codici, setCodici] = useState(null), [msg, setMsg] = useState("");
+  const [d, setD] = useState(null), [c, setC] = useState(""), [codici, setCodici] = useState(null), [msg, setMsg] = useState(""), [pronto, setPronto] = useState(false), [copiati, setCopiati] = useState(false);
   useEffect(() => { api("/auth/totp/configura").then(setD).catch((e) => setMsg(messaggioErrore(e))); }, []);
   const invia = async (e) => { e.preventDefault(); setMsg(""); try { setCodici((await api("/auth/totp/conferma", { metodo: "POST", dati: { codice: c.trim() } })).codici); } catch (er) { setMsg(er.codice === "codice" ? "✕ " + t("non_valido") : messaggioErrore(er)); } };
-  if (codici) return html`<${Cornice} titolo=${t("riserva_titolo")}><${CodiciRiserva} codici=${codici} onFatto=${onFatto} /><//>`;
-  return html`<${Cornice} titolo=${t("totp_config_titolo")} testo=${t("totp_config_testo")}>
+  if (pronto) return html`<${Cornice} titolo=${t("accesso_pronto_titolo")} passo=${4}>
+    <div class="pronto"><div class="segno" aria-hidden="true">✓</div><p class="sotto">${t("accesso_pronto_testo")}</p>
+      <${Bottone} tipo="primario largo" onClick=${onFatto}>${t("vai_al_centro")}<//></div><//>`;
+  if (codici) return html`<${Cornice} titolo=${t("riserva_titolo")} passo=${3} teil=${copiati ? 0.5 : 0}><${CodiciRiserva} codici=${codici} onFatto=${() => setPronto(true)} onCopia=${() => setCopiati(true)} /><//>`;
+  return html`<${Cornice} titolo=${t("totp_config_titolo")} testo=${t("totp_config_testo")} passo=${2} teil=${(d ? 0.2 : 0) + Math.min(6, c.replace(/\D/g, "").length) / 6 * 0.7}>
     ${d ? html`<div class="qr" dangerouslySetInnerHTML=${{ __html: d.svg }}></div>
       <details class="manuale"><summary>${t("totp_manuale")}</summary><code class="segreto">${d.segreto.replace(/(.{4})/g, "$1 ").trim()}</code></details>` : html`<div class="vuoto">${msg || t("caricamento")}</div>`}
     <form onSubmit=${invia} class="modulo">
@@ -91,19 +95,21 @@ function Invito({ token, onFatto }) {
   const invia = async (e) => {
     e.preventDefault(); setMsg("");
     if (pw !== pw2) return setMsg(t("pw_diverse"));
+    if (!regolePassword(pw, pw2, valido.email || "").valida) return setMsg(t("pw_regole"));
     try { const r = await api("/auth/invito/accetta", { metodo: "POST", dati: { token, password: pw } }); history.replaceState(null, "", "/gestione/#/"); dispatchEvent(new HashChangeEvent("hashchange")); onFatto(r.passo); }
     catch (er) { setMsg(er.codice === "password_debole" ? t("pw_regole") : messaggioErrore(er)); }
   };
   if (valido === null) return html`<${Cornice} titolo=${t("invito_titolo")}><div class="vuoto">${t("caricamento")}</div><//>`;
   if (!valido) return html`<${Cornice} titolo=${t("invito_titolo")}><p class="msg-errore">${t("invito_non_valido")}</p><//>`;
-  return html`<${Cornice} titolo=${t("invito_titolo")} testo=${t("invito_testo")}>
+  return html`<${Cornice} titolo=${t("invito_titolo")} testo=${t("invito_testo")} passo=${1} teil=${(() => { const r = regolePassword(pw, pw2, valido.email || "").regole; return r.filter((x) => x.ok).length / r.length * 0.9; })()}>
     <form onSubmit=${invia} class="modulo">
       ${valido.email ? html`<p class="email-invito">${valido.email}</p>` : ""}
       <input type="email" value=${valido.email || ""} autocomplete="username" hidden readonly />
-      <${Campo} etichetta=${t("nuova_password")} nome="pw" tipo="password" valore=${pw} onInput=${setPw} autocomplete="new-password" aiuto=${t("pw_regole")} richiesto />
+      <${Campo} etichetta=${t("nuova_password")} nome="pw" tipo="password" valore=${pw} onInput=${setPw} autocomplete="new-password" richiesto />
       <${Campo} etichetta=${t("pw_ripeti")} nome="pw2" tipo="password" valore=${pw2} onInput=${setPw2} autocomplete="new-password" richiesto />
+      <${ControlloPassword} pw=${pw} pw2=${pw2} email=${valido.email || ""} />
       ${msg ? html`<p class="msg-errore" role="alert">${msg}</p>` : ""}
-      <${Bottone} tipo="primario largo" type="submit">${t("attiva_accesso")}<//>
+      <${Bottone} tipo="primario largo" type="submit" disabled=${!regolePassword(pw, pw2, valido.email || "").valida}>${t("attiva_accesso")}<//>
     </form><//>`;
 }
 

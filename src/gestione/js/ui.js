@@ -131,3 +131,46 @@ export const Testata = ({ titolo, sotto, azioni, indietro }) => html`<header cla
   ${azioni ? html`<div class="azioni">${azioni}</div>` : ""}</header>`;
 export const vai = (h) => { location.hash = h; };
 export const copia = async (testo) => { try { await navigator.clipboard.writeText(testo); avviso(t("copiato")); } catch { window.prompt(t("copia"), testo); } };
+
+// ---------- Fortschritt bei der Einrichtung des Zugangs (Passwort → App → Ersatzcodes)
+// attuale: 1–3 = aktueller Schritt, 4 = alles erledigt; teil: 0–1 = wie weit der aktuelle Schritt schon ist (läuft live mit).
+export function Passi({ attuale, teil = 0 }) {
+  const voci = [t("passo_password"), t("passo_app"), t("passo_codici")];
+  const quota = (n, x = 0) => Math.max(0, Math.min(1, (n - 1 + x) / voci.length)) * 100;
+  const [larghezza, setLarghezza] = useState(attuale > voci.length ? quota(voci.length) : quota(attuale));
+  useEffect(() => { const id = requestAnimationFrame(() => setLarghezza(quota(attuale, attuale > voci.length ? 0 : teil))); return () => cancelAnimationFrame(id); }, [attuale, teil]);
+  const fatto = attuale > voci.length;
+  return html`<div class="passi" role="group" aria-label=${fatto ? t("passo_fatto") : t("passo_di").replace("{n}", attuale)}>
+    <div class="passi-testa"><span>${fatto ? t("passo_fatto") : t("passo_di").replace("{n}", attuale)}</span><b>${Math.round(quota(attuale, fatto ? 0 : teil))} %</b></div>
+    <div class="passi-barra" aria-hidden="true"><i style=${`width:${larghezza}%`}></i></div>
+    <ol>${voci.map((v, i) => { const n = i + 1, st = n < attuale ? "fatto" : n === attuale ? "attuale" : "dopo";
+      return html`<li class=${st} aria-current=${st === "attuale" ? "step" : null}><span class="passo-n" aria-hidden="true">${st === "fatto" ? "✓" : n}</span><span class="passo-t">${v}</span></li>`; })}</ol>
+  </div>`;
+}
+
+// ---------- Passwortprüfung live, mit denselben Regeln wie der Server (netlify/server/sicurezza.mjs → passwordValida)
+export function regolePassword(pw = "", pw2, email = "") {
+  const basso = pw.toLowerCase(), locale = (email.split("@")[0] || "").toLowerCase();
+  const classi = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter((r) => r.test(pw)).length;
+  const vietata = ["password", "cavaleri", "123456", "qwerty", "admin"].some((w) => basso.includes(w)) || (locale.length >= 4 && basso.includes(locale));
+  const regole = [
+    { k: "pw_c_lunghezza", ok: pw.length >= 12 && pw.length <= 200 },
+    { k: "pw_c_tipi", ok: classi >= 3 || pw.length >= 16 },
+    { k: "pw_c_parole", ok: pw.length > 0 && !vietata },
+  ];
+  if (pw2 !== undefined) regole.push({ k: "pw_c_uguali", ok: pw.length > 0 && pw === pw2 });
+  let forza = 0;
+  if (pw.length >= 12) forza++; if (pw.length >= 16) forza++; if (classi >= 3) forza++; if (classi === 4 || pw.length >= 20) forza++;
+  if (vietata || pw.length < 12) forza = Math.min(forza, 1);
+  return { regole, forza: pw ? forza : 0, valida: regole.every((r) => r.ok) };
+}
+export function ControlloPassword({ pw, pw2, email }) {
+  const { regole, forza } = regolePassword(pw, pw2, email);
+  const livelli = ["", t("pw_f1"), t("pw_f2"), t("pw_f3"), t("pw_f4")];
+  const erfuellt = regole.filter((r) => r.ok).length;
+  return html`<div class="pw-controllo">
+    <div class="pw-forza" data-livello=${forza}><span>${t("pw_forza")}</span><div class="pw-segmenti" aria-hidden="true">${[1, 2, 3, 4].map((n) => html`<i class=${n <= forza ? "on" : ""}></i>`)}</div><b>${livelli[forza] || "–"}</b></div>
+    <ul>${regole.map((r) => html`<li class=${r.ok ? "ok" : ""}><span aria-hidden="true">${r.ok ? "✓" : "○"}</span>${t(r.k)}<span class="vh">${r.ok ? " – ✓" : ""}</span></li>`)}</ul>
+    <p class="vh" role="status">${erfuellt} / ${regole.length}</p>
+  </div>`;
+}
