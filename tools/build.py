@@ -1148,6 +1148,11 @@ def main():
                 try: os.remove(p_)
                 except OSError: pass
     os.makedirs(D, exist_ok=True)
+    # Vorschau-Deploy (Zweig „anteprima“): Business Center und Angebotsannahme gibt es nur auf der Hauptadresse.
+    if os.environ.get("CONTEXT") in ("branch-deploy", "deploy-preview") and os.environ.get("URL"):
+        haupt = os.environ["URL"].rstrip("/")
+        open(os.path.join(D, "_redirects"), "w", encoding="utf-8").write(
+            f"/gestione/*  {haupt}/gestione/:splat  302!\n/gestione  {haupt}/gestione/  302!\n/offerta/*  {haupt}/offerta/:splat  302!\n")
     # Schrift, CSS, JS mit Prüfsumme
     fonts = {}
     for sub in ("latin", "latin-ext"):

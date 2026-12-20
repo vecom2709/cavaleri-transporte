@@ -18,9 +18,15 @@ const ROTTE = [...auth, ...amministrazione, ...rotteSetup, ...crm, ...preventivi
   return { metodo, re, nomi, fn, accesso };
 });
 
+// Vorschau-Deploys (Zweig „anteprima“) laufen auf einer Kopie der Datenbank. Dort ist nur Lesen der öffentlichen
+// Angaben erlaubt – sonst würden Anmeldungen, Anfragen oder Änderungen in der Kopie landen und verloren gehen.
+const VORSCHAU = ["branch-deploy", "deploy-preview"];
+
 export default async (req, ctx) => {
   const url = new URL(req.url);
   const via = url.pathname.replace(/^\/api\/v1/, "") || "/";
+  if (VORSCHAU.includes(ctx?.deploy?.context || process.env.CONTEXT || "") && !(req.method === "GET" && via.startsWith("/pubblico/")))
+    return json({ ok: false, errore: "solo_produzione" }, 403);
   try {
     let trovata = null, p = {}, metodoOk = false;
     for (const r of ROTTE) {

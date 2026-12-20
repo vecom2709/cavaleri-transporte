@@ -129,6 +129,8 @@ export default async (req, context) => {
     return json({ token: `${ts}.${sign(ts)}` });
   }
   if (req.method !== "POST") return json({ ok: false, errore: "metodo" }, 405);
+  // In der Vorschau (Zweig „anteprima“) werden keine Anfragen angenommen: Datenbank dort ist nur eine Kopie.
+  if (["branch-deploy", "deploy-preview"].includes(context?.deploy?.context || process.env.CONTEXT || "")) return json({ ok: false, errore: "anteprima" }, 403);
   if (+(req.headers.get("content-length") || 0) > MAX_BODY) return json({ ok: false, errore: "troppo_grande" }, 413);
   const vuoleJson = (req.headers.get("accept") || "").includes("application/json");
 

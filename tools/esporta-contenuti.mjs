@@ -9,6 +9,9 @@ const token = process.env.CAV_EXPORT_TOKEN || "";
 const ziel = path.resolve(process.env.CAV_CONTENT || "content");
 const vorschau = process.env.CAV_STATO_EXPORT === "bozza" || (process.env.CONTEXT === "branch-deploy" && process.env.BRANCH === (process.env.CAV_BRANCH_ANTEPRIMA || "anteprima"));
 if (!token) { console.log("Inhalte: Dateien aus content/ (Business Center nicht verbunden)"); process.exit(0); }
+// Nur für die Ersteinrichtung: Der erste Build nach dem Setzen von CAV_EXPORT_TOKEN kann den Schlüssel noch nicht nutzen,
+// weil die laufende Schnittstelle ihn erst mit diesem Deploy erhält. CAV_EXPORT_PAUSA=1 überspringt den Abruf einmalig.
+if (process.env.CAV_EXPORT_PAUSA === "1") { console.log("Inhalte: Abruf einmalig ausgesetzt (Einrichtung) – Dateien aus content/"); process.exit(0); }
 const basis = process.env.CAV_EXPORT_URL || process.env.URL;
 if (!basis) { console.error("Inhalte: CAV_EXPORT_URL fehlt"); process.exit(1); }
 try {
