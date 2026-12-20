@@ -19,7 +19,7 @@ const T = {
         desc: "Description", qta: "Qty", um: "Unit", prezzo: "Price", sc: "Disc.", imp: "Amount", subtot: "Subtotal", sconto: "Discount", imponibile: "Taxable amount", iva: "VAT", totale: "Total",
         pagamento: "Payment", note: "Notes", bozza: "DRAFT – NOT VALID", pagina: "Page", di: "of", piva: "VAT No.", accetta: "Accept this quotation online:" },
 };
-const dataFmt = (d, l) => (d ? new Date(d).toLocaleDateString({ it: "it-IT", de: "de-DE", en: "en-GB" }[l] || "it-IT") : "");
+const dataFmt = (d, l) => (d ? new Date(d).toLocaleDateString({ it: "it-IT", de: "de-DE", en: "en-GB" }[l] || "it-IT", { timeZone: "Europe/Rome" }) : "");
 
 /** azienda: {ragione_sociale, via, zona, cap, citta, provincia, piva, telefono, email, sito, rea, pec, capitale} */
 export async function pdfPreventivo(p, cliente, azienda, linkPubblico) {

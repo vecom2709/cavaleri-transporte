@@ -1,5 +1,9 @@
 // Datenbankzugriff (Netlify Database / Postgres). Lokal: NETLIFY_DB_URL aus tools/dev.mjs.
 import { getDatabase } from "@netlify/database";
+import pg from "pg";
+
+// Kalenderdaten (DATE) als Text "JJJJ-MM-TT" liefern – keine Zeitzonen-Verschiebung
+pg.types.setTypeParser(1082, (v) => v);
 
 let _db;
 export function db() {

@@ -78,7 +78,7 @@ export function Bottone({ tipo = "secondario", onClick, children, disabled, icon
   return html`<button type=${resto.type || "button"} class=${"btn " + tipo} onClick=${clic} disabled=${disabled || occupato} aria-busy=${occupato} ...${resto}>${icona ? html`<${Icona} n=${icona} />` : ""}${children}</button>`;
 }
 const COLORI = { nuova: "blu", in_lavorazione: "ambra", preventivo: "viola", chiusa: "verde", archiviata: "grigio", bozza: "grigio", da_approvare: "ambra", approvato: "blu", inviato: "viola",
-  accettato: "verde", rifiutato: "rosso", scaduto: "grigio", annullato: "grigio", attivo: "verde", invitato: "ambra", sospeso: "rosso", urgente: "rosso", alta: "ambra", normale: "grigio", bassa: "grigio" };
+  accettato: "verde", rifiutato: "rosso", in_valutazione: "ambra", colloquio: "viola", assunta: "verde", scartata: "rosso", ritirata: "grigio", scaduto: "grigio", annullato: "grigio", attivo: "verde", invitato: "ambra", sospeso: "rosso", urgente: "rosso", alta: "ambra", normale: "grigio", bassa: "grigio" };
 export const Stato = ({ v, prefisso = "st_" }) => html`<span class=${"badge " + (COLORI[v] || "grigio")}>${t(prefisso + v)}</span>`;
 
 export function Icona({ n }) {
@@ -90,7 +90,9 @@ export function Icona({ n }) {
     piu: "M12 5v14M5 12h14", freccia: "M15 18l-6-6 6-6", scarica: "M12 3v12M7 10l5 5 5-5M5 21h14", invia: "M4 12l16-8-6 16-3-7z", copia: "M8 8h12v12H8zM4 16V4h12",
     wa: "M4 20l1.3-4A8 8 0 1 1 8 19zM9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z", occhio: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
     menu: "M3 6h18M3 12h18M3 18h18", sito: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", allegato: "M21 11l-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8",
-    cestino: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", spunta: "M5 12l5 5 9-10",
+    cestino: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+    camion: "M2 6h11v10H2zM13 9h4l4 4v3h-8zM6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",
+    magazzino: "M3 21V9l9-5 9 5v12M7 21v-7h10v7M7 17h10", valigia: "M3 8h18v12H3zM8 8V5h8v3M3 13h18", spunta: "M5 12l5 5 9-10",
   };
   return html`<svg class="icona" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d=${P[n] || ""} /></svg>`;
 }

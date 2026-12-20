@@ -26,7 +26,8 @@ async function richiestaVisibile(s, id) {
   if (s.sede && r.sede && r.sede !== "indifferente" && r.sede !== s.sede) throw new Errore(403, "permesso_negato");
   return r;
 }
-const permAmbito = { cliente: ["clienti.vedi", "clienti.modifica"], richiesta: ["richieste.vedi", "richieste.modifica"], preventivo: ["preventivi.vedi", "preventivi.modifica"] };
+const permAmbito = { cliente: ["clienti.vedi", "clienti.modifica"], richiesta: ["richieste.vedi", "richieste.modifica"], preventivo: ["preventivi.vedi", "preventivi.modifica"],
+  veicolo: ["flotta.vedi", "flotta.modifica"], dipendente: ["personale.vedi", "personale.modifica"], candidatura: ["carriere.gestisci", "carriere.gestisci"], sede: ["sedi.vedi", "sedi.modifica"] };
 
 export default [
   // ---------- Anfragen

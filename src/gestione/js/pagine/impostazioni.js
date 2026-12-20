@@ -35,5 +35,7 @@ export default function Impostazioni() {
     <${Sezione} chiave="notifiche" titolo=${t("imp_notifiche")} iniziale=${d.notifiche || { conferma_cliente: true }}>${(v, set) => h`<div class="griglia-campi">
       ${F(v, set, "email_sede_caltanissetta", "email_sede_cl", { tipo: "email" })}${F(v, set, "email_sede_catania", "email_sede_ct", { tipo: "email" })}</div>
       <${Spunta} etichetta=${t("conferma_cliente")} nome="i_conf" valore=${v.conferma_cliente !== false} onInput=${set("conferma_cliente")} />`}<//>
+    <${Sezione} chiave="carriere" titolo=${t("imp_carriere")} iniziale=${d.carriere || { conservazione_mesi: 12 }} nota=${t("nota_carriere")}>${(v, set) => h`<div class="griglia-campi">
+      ${F(v, set, "conservazione_mesi", null, { inputmode: "numeric" })}${F(v, set, "email_notifica", "email_notifica_cand", { tipo: "email" })}</div>`}<//>
   </div>`}<//>`;
 }

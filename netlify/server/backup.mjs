@@ -4,7 +4,8 @@ import zlib from "node:zlib";
 import { q, tx } from "./db.mjs";
 import { salva, elenco, elimina } from "./archivio.mjs";
 
-export const TABELLE = ["ruoli", "utenti", "impostazioni", "clienti", "contatti", "richieste", "preventivi", "preventivi_eventi", "comunicazioni", "documenti", "notifiche", "registro"];
+export const TABELLE = ["ruoli", "utenti", "impostazioni", "clienti", "contatti", "richieste", "preventivi", "preventivi_eventi", "comunicazioni", "documenti", "notifiche", "registro",
+  "veicoli", "manutenzioni", "sedi", "dipendenti", "posizioni", "candidature"];
 const TENERE = 30;
 
 export async function eseguiBackup() {

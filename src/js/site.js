@@ -260,6 +260,79 @@
     });
   }
 
+  /* Business Center: freigegebene Daten (Stellen, Fahrzeuge, Standortangaben) – erscheinen nur, wenn vorhanden */
+  const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const leggiApi = (p) => fetch("/api/v1" + p, { headers: { accept: "application/json", "x-cav": "1" } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const lingueTxt = (o, l) => (o && (o[l] || o.it)) || "";
+  const fl = $("[data-flotta-live]");
+  if (fl) leggiApi("/pubblico/flotta").then((d) => {
+    if (!d || !d.veicoli || !d.veicoli.length) return;
+    const l = fl.dataset.lang;
+    $(".fl-live-grid", fl).innerHTML = d.veicoli.map((v) => `<article class="card fl-live-card">${v.foto ? `<div class="pic r32"><img src="${esc(v.foto)}" alt="${esc(lingueTxt(v.pubblico_titolo, l))}" loading="lazy" decoding="async"></div>` : ""}
+      <div class="fl-live-body"><h3>${esc(lingueTxt(v.pubblico_titolo, l))}</h3>${lingueTxt(v.pubblico_testo, l) ? `<p>${esc(lingueTxt(v.pubblico_testo, l))}</p>` : ""}
+      <p class="fl-live-meta">${[v.marca && v.modello ? v.marca + " " + v.modello : v.marca, v.anno, v.euro, v.allestimento].filter(Boolean).map(esc).join(" · ")}</p></div></article>`).join("");
+    fl.hidden = false;
+  });
+  $$("[data-sede-live]").forEach((box) => leggiApi("/pubblico/sedi").then((d) => {
+    const s_ = d && d.sedi && d.sedi.find((x) => x.chiave === box.dataset.sedeLive); if (!s_) return;
+    const l = box.dataset.lang, L = { it: ["Indirizzo", "Contatto", "Orari"], de: ["Adresse", "Kontakt", "Öffnungszeiten"], en: ["Address", "Contact", "Opening hours"] }[l] || ["Indirizzo", "Contatto", "Orari"];
+    const ind = [s_.indirizzo, [s_.cap, s_.citta, s_.provincia ? `(${s_.provincia})` : ""].filter(Boolean).join(" ")].filter(Boolean).join("<br>");
+    const cont = [s_.telefono ? `<a href="tel:${esc(s_.telefono.replace(/[^\d+]/g, ""))}">${esc(s_.telefono)}</a>` : "", s_.email ? `<a href="mailto:${esc(s_.email)}">${esc(s_.email)}</a>` : ""].filter(Boolean).join(" · ");
+    const orari = lingueTxt(s_.orari, l);
+    let html = "";
+    const icona = (n, lab) => `<dt><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg><span class="sr">${lab}</span></dt>`;
+    if (s_.indirizzo) html += `${icona("pin", L[0])}<dd>${ind.split("<br>").map(esc).join("<br>")}</dd>`;
+    if (cont) html += `${icona("tel", L[1])}<dd>${cont}</dd>`;
+    if (orari) html += `${icona("orologio", L[2])}<dd>${esc(orari)}</dd>`;
+    if (html) { box.innerHTML = html; box.hidden = false; }
+  }));
+  const posBox = $("[data-posizioni]");
+  if (posBox) {
+    const T = JSON.parse(($("#carriere-testi") || {}).textContent || "{}"), l = posBox.dataset.lang, sel = $("#c-posizione_id");
+    leggiApi("/pubblico/posizioni").then((d) => {
+      const lista = (d && d.posizioni) || [];
+      if (!lista.length) { posBox.innerHTML = `<p class="pos-vuoto">${esc(T.nessuna)}</p>`; return; }
+      posBox.innerHTML = lista.map((p) => `<article class="card pos" id="posizione-${p.id}"><header><h3>${esc(lingueTxt(p.titolo, l))}</h3>
+        <p class="pos-meta">${[p.sede ? T.sedi[p.sede] : "", p.tipo_contratto ? T.ct[p.tipo_contratto] : ""].filter(Boolean).map(esc).join(" · ")}</p></header>
+        ${lingueTxt(p.descrizione, l) ? `<p class="pos-testo">${esc(lingueTxt(p.descrizione, l))}</p>` : ""}
+        ${lingueTxt(p.requisiti, l) ? `<h4>${esc(T.requisiti)}</h4><p class="pos-testo">${esc(lingueTxt(p.requisiti, l))}</p>` : ""}
+        ${lingueTxt(p.offerta, l) ? `<h4>${esc(T.offerta)}</h4><p class="pos-testo">${esc(lingueTxt(p.offerta, l))}</p>` : ""}
+        <a class="btn btn-line" href="#candidatura" data-candida="${p.id}">${esc(T.candidati)}</a></article>`).join("");
+      lista.forEach((p) => { const o = document.createElement("option"); o.value = p.id; o.textContent = lingueTxt(p.titolo, l); sel.append(o); });
+      posBox.addEventListener("click", (e) => { const a = e.target.closest("[data-candida]"); if (a) sel.value = a.dataset.candida; });
+      const pre = new URLSearchParams(location.search).get("posizione"); if (pre) sel.value = pre;
+    });
+  }
+  const cform = $("[data-candidatura]");
+  if (cform) {
+    const T = JSON.parse(($("#carriere-testi") || {}).textContent || "{}");
+    let ctoken = "";
+    fetch("/api/preventivo", { headers: { accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.token) ctoken = j.token; }).catch(() => {});
+    const esito = $(".kform-esito", cform), btn = $("button[type=submit]", cform);
+    const segna = (el, k) => { const f = el.closest(".fld"); f.classList.toggle("is-err", !!k); $(".err", f).textContent = k ? (T[k] || t("err_" + k)) : ""; };
+    cform.addEventListener("input", (e) => { const f = e.target.closest(".fld.is-err"); if (f) f.classList.remove("is-err"); });
+    cform.addEventListener("submit", async (e) => {
+      e.preventDefault(); let first = null;
+      $$("[required]", cform).forEach((el) => {
+        let k = "";
+        if (el.type === "checkbox") k = el.checked ? "" : "privacy";
+        else if (el.type === "file") { const f = el.files[0]; k = !f ? "obbligatorio" : !/\.(pdf|docx?)$/i.test(f.name) ? "file_tipo" : f.size > 5 * 1024 * 1024 ? "file_peso" : ""; }
+        else if (!el.value.trim()) k = "obbligatorio";
+        else if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) k = "email";
+        segna(el, k); if (k && !first) first = el;
+      });
+      if (first) { first.focus(); return; }
+      cform.elements.token.value = ctoken; btn.disabled = true; esito.hidden = true;
+      try {
+        const r = await fetch(cform.action, { method: "POST", body: new FormData(cform), headers: { accept: "application/json", "x-cav": "1" } });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) { if (j.campi) Object.entries(j.campi).forEach(([k, v]) => { const el = cform.elements[k]; if (el && el.closest) segna(el, v); }); throw new Error(j.errore || r.status); }
+        esito.textContent = T.ok; esito.className = "kform-esito ok"; esito.hidden = false;
+        cform.reset(); $$("input:not([type=hidden]),textarea,select", cform).forEach((x) => (x.disabled = true));
+      } catch { esito.textContent = T.ko; esito.className = "kform-esito ko"; esito.hidden = false; btn.disabled = false; }
+    });
+  }
+
   /* Angebotsassistent */
   const form = $("[data-wizard]");
   if (form) wizard(form);

@@ -106,7 +106,7 @@ class Ctx:
     def u(self, slug=""):
         slug = {"home": "", "azienda": "azienda/", "trasporti": "trasporti/", "magazzini": "magazzini-logistica/", "flotta": "flotta/", "marittimo": "collegamenti-marittimi/",
                 "edilizia": "ingrosso-edilizia/", "partner": "partner/", "gallery": "gallery/", "contatti": "contatti/",
-                "preventivo": "preventivo/", "privacy": "privacy-policy/", "note": "note-legali/"}.get(slug, slug)
+                "preventivo": "preventivo/", "privacy": "privacy-policy/", "note": "note-legali/", "carriere": "lavora-con-noi/"}.get(slug, slug)
         return f"{PRE[self.lang]}/{slug}"
     def pic(self, name, alt="", sizes="100vw", cls="", eager=False, fit=None, maxw=None, tag=True):
         m = meta(name)
@@ -455,6 +455,7 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
     trasp = content("trasporti", lang)["servizi"]
     ft_serv = "".join(f'<li><a href="{cx.u("trasporti/" + s["id"] + "/")}">{e(s["titolo"])}</a></li>' for s in trasp[:6])
     ft_az = "".join(f'<li><a href="{cx.u(k)}">{e(g["nav"][k])}</a></li>' for k in ["azienda", "magazzini", "flotta", "marittimo", "edilizia", "partner", "gallery"])
+    ft_az += f'<li><a href="{cx.u("carriere")}">{e(CARRIERE[cx.lang]["menu"])}</a></li>'
     soc = "".join(f'<a href="{e(g["social"][k])}" rel="noopener" target="_blank" aria-label="{k.capitalize()}">{ic(k)}</a>' for k in ("facebook", "instagram", "youtube") if g["social"].get(k))
     year = datetime.date.today().year
     i18n = {**{k: v for k, v in cx.ui.items()}, **{"err_" + k: v for k, v in content("preventivo", lang)["errori"].items()},
@@ -645,6 +646,7 @@ def p_flotta(cx):
             f'<section class="sec"><div class="wrap split"><div data-reveal><h2>{e(f["intro"]["titolo"])}</h2><div style="margin-top:20px">{prose(f["intro"]["testi"])}</div></div>'
             f'<div data-reveal="2">{checks(f["punti"])}</div></div></section>'
             f'<section class="sec sec-alt"><div class="wrap"><div class="filters" role="group" data-filter="#fl-list">{bar}</div><div id="fl-list">{cats}</div></div></section>'
+            + flotta_live(cx)
             + cta_band(cx, f["cta"]["titolo"], f["cta"]["testo"]))
     return layout(cx, "flotta", "flotta/", f["seo"]["titolo"], f["seo"]["descrizione"], body, og_img="flotta-scania", jsonld=[bc_ld(cx, tr)])
 
@@ -731,6 +733,7 @@ def p_magazzini(cx):
                   + (f'<span class="duo-badge">{ic("pin")}{e(sd["nuova"])}</span>' if nuova else "") + '</a>'
                   f'<div class="sede-body"><p class="rs-zona">{ic("pin")}{e(s_["zona"])}</p><h3>{e(s_["titolo"])}</h3><p class="sede-ruolo">{e(s_["ruolo"])}</p>'
                   f'<p>{e(s_["testo"])}</p><ul class="rs-checks">{pl}</ul>{dl}'
+                  + (f'<dl class="sede-dl sede-live" data-sede-live="{s_["id"]}" data-lang="{cx.lang}" hidden></dl>' if nuova else "") +
                   f'<div class="btns"><a class="btn" href="{sede_url(cx, s_["id"])}">{e(sd["preventivo"])}{ic("freccia")}</a>{rotta}</div></div></article>')
     sedi = f'<section class="sec sec-alt" id="sedi"><div class="wrap">{head_section(sd["eyebrow"], sd["titolo"])}<div class="grid g2 sedi-grid">{cards}</div></div></section>'
     srv = {s_["id"]: s_ for s_ in content("trasporti", cx.lang)["servizi"]}
@@ -823,6 +826,75 @@ CONTATTO_FORM = {
            "privacy": "I have read the privacy notice and consent to the processing of my data to answer my enquiry.", "privacy_link": "Privacy notice", "invia": "Send message",
            "ok": "Thank you! Your message has been sent. Reference number:", "ko": "Sending failed. Please try again or call us."},
 }
+
+CARRIERE = {
+    "it": {"menu": "Lavora con noi", "eyebrow": "Carriere", "titolo": "Lavora con noi", "testo": "Cerchiamo persone affidabili per la strada, il magazzino e l'ufficio. Qui trova le posizioni aperte e può inviarci la sua candidatura.",
+           "seo_t": "Lavora con noi – Cavaleri S.r.l. Trasporti", "seo_d": "Posizioni aperte presso Cavaleri S.r.l. a Caltanissetta e Catania: autisti, magazzino, ufficio. Invia la tua candidatura online.",
+           "aperte": "Posizioni aperte", "nessuna": "Al momento non ci sono posizioni aperte. Può comunque inviarci una candidatura spontanea.", "carica": "Caricamento delle posizioni…",
+           "requisiti": "Requisiti", "offerta": "Cosa offriamo", "candidati": "Candidati per questa posizione", "sede": "Sede", "contratto": "Contratto",
+           "ct": {"tempo_indeterminato": "Tempo indeterminato", "tempo_determinato": "Tempo determinato", "stagionale": "Stagionale", "apprendistato": "Apprendistato", "altro": "Altro"},
+           "sedi": {"caltanissetta": "Caltanissetta", "catania": "Catania"},
+           "form_t": "Invia la candidatura", "form_d": "Compili il modulo e alleghi il curriculum (PDF o Word, max 5 MB). I suoi dati servono solo per valutare la candidatura.",
+           "posizione": "Posizione", "spontanea": "Candidatura spontanea", "nome": "Nome e cognome", "email": "E-mail", "telefono": "Telefono", "messaggio": "Messaggio (facoltativo)", "cv": "Curriculum (PDF o Word)",
+           "privacy": "Ho letto l'informativa e acconsento al trattamento dei miei dati per la selezione del personale. I dati vengono conservati al massimo 12 mesi.", "privacy_link": "Informativa privacy",
+           "invia": "Invia candidatura", "ok": "Grazie! La sua candidatura è stata inviata.", "ko": "Invio non riuscito. Controlli i campi e riprovi.", "file_tipo": "Formato non valido: PDF, DOC o DOCX.", "file_peso": "File troppo grande (max 5 MB)."},
+    "de": {"menu": "Karriere", "eyebrow": "Karriere", "titolo": "Arbeiten bei Cavaleri", "testo": "Wir suchen zuverlässige Menschen für Straße, Lager und Büro. Hier finden Sie offene Stellen und können sich direkt bewerben.",
+           "seo_t": "Karriere – Cavaleri S.r.l. Transporte", "seo_d": "Offene Stellen bei Cavaleri S.r.l. in Caltanissetta und Catania: Fahrer, Lager, Büro. Jetzt online bewerben.",
+           "aperte": "Offene Stellen", "nessuna": "Derzeit sind keine Stellen ausgeschrieben. Eine Initiativbewerbung ist jederzeit willkommen.", "carica": "Stellen werden geladen…",
+           "requisiti": "Anforderungen", "offerta": "Was wir bieten", "candidati": "Auf diese Stelle bewerben", "sede": "Standort", "contratto": "Vertrag",
+           "ct": {"tempo_indeterminato": "Unbefristet", "tempo_determinato": "Befristet", "stagionale": "Saisonal", "apprendistato": "Ausbildung", "altro": "Sonstiges"},
+           "sedi": {"caltanissetta": "Caltanissetta", "catania": "Catania"},
+           "form_t": "Bewerbung senden", "form_d": "Füllen Sie das Formular aus und hängen Sie Ihren Lebenslauf an (PDF oder Word, max. 5 MB). Ihre Daten dienen nur der Prüfung der Bewerbung.",
+           "posizione": "Stelle", "spontanea": "Initiativbewerbung", "nome": "Vor- und Nachname", "email": "E-Mail", "telefono": "Telefon", "messaggio": "Nachricht (optional)", "cv": "Lebenslauf (PDF oder Word)",
+           "privacy": "Ich habe die Datenschutzerklärung gelesen und willige in die Verarbeitung meiner Daten für das Bewerbungsverfahren ein. Die Daten werden höchstens 12 Monate gespeichert.", "privacy_link": "Datenschutzerklärung",
+           "invia": "Bewerbung senden", "ok": "Vielen Dank! Ihre Bewerbung wurde gesendet.", "ko": "Senden fehlgeschlagen. Bitte Angaben prüfen und erneut versuchen.", "file_tipo": "Ungültiges Format: PDF, DOC oder DOCX.", "file_peso": "Datei zu groß (max. 5 MB)."},
+    "en": {"menu": "Careers", "eyebrow": "Careers", "titolo": "Work with us", "testo": "We are looking for reliable people for the road, the warehouse and the office. Here you will find open positions and can apply directly.",
+           "seo_t": "Careers – Cavaleri S.r.l. Transport", "seo_d": "Open positions at Cavaleri S.r.l. in Caltanissetta and Catania: drivers, warehouse, office. Apply online.",
+           "aperte": "Open positions", "nessuna": "There are no open positions at the moment. Speculative applications are always welcome.", "carica": "Loading positions…",
+           "requisiti": "Requirements", "offerta": "What we offer", "candidati": "Apply for this position", "sede": "Site", "contratto": "Contract",
+           "ct": {"tempo_indeterminato": "Permanent", "tempo_determinato": "Fixed-term", "stagionale": "Seasonal", "apprendistato": "Apprenticeship", "altro": "Other"},
+           "sedi": {"caltanissetta": "Caltanissetta", "catania": "Catania"},
+           "form_t": "Send your application", "form_d": "Fill in the form and attach your CV (PDF or Word, max 5 MB). Your data is used only to assess your application.",
+           "posizione": "Position", "spontanea": "Speculative application", "nome": "Full name", "email": "Email", "telefono": "Phone", "messaggio": "Message (optional)", "cv": "CV (PDF or Word)",
+           "privacy": "I have read the privacy notice and consent to the processing of my data for recruitment. Data is kept for no more than 12 months.", "privacy_link": "Privacy notice",
+           "invia": "Send application", "ok": "Thank you! Your application has been sent.", "ko": "Sending failed. Please check the fields and try again.", "file_tipo": "Invalid format: PDF, DOC or DOCX.", "file_peso": "File too large (max 5 MB)."},
+}
+FLOTTA_LIVE = {"it": {"eyebrow": "La flotta in dettaglio", "titolo": "Alcuni dei nostri mezzi"}, "de": {"eyebrow": "Die Flotte im Detail", "titolo": "Einige unserer Fahrzeuge"},
+               "en": {"eyebrow": "The fleet in detail", "titolo": "Some of our vehicles"}}
+SEDE_LIVE = {"it": {"indirizzo": "Indirizzo", "contatto": "Contatto", "orari": "Orari"}, "de": {"indirizzo": "Adresse", "contatto": "Kontakt", "orari": "Öffnungszeiten"}, "en": {"indirizzo": "Address", "contatto": "Contact", "orari": "Opening hours"}}
+
+def flotta_live(cx):
+    k = FLOTTA_LIVE[cx.lang]
+    return (f'<section class="sec fl-live" data-flotta-live data-lang="{cx.lang}" hidden><div class="wrap">{head_section(k["eyebrow"], k["titolo"])}'
+            f'<div class="grid g3 fl-live-grid"></div></div></section>')
+
+def p_carriere(cx):
+    K = CARRIERE[cx.lang]; tr = [(K["menu"], cx.u("carriere"))]; R_ = '<span class="req" aria-hidden="true">*</span>'
+    hero = {"eyebrow": K["eyebrow"], "titolo": K["titolo"], "testo": K["testo"], "immagine": "flotta-schierata"}
+    def fld(name, label, typ="text", req=False, auto="", full=False, extra=""):
+        inp = (f'<textarea id="c-{name}" name="{name}" maxlength="3000"></textarea>' if typ == "textarea"
+               else f'<input id="c-{name}" name="{name}" type="{typ}"{" required" if req else ""}{f" autocomplete=\"{auto}\"" if auto else ""}{extra}>')
+        return f'<div class="fld{" full" if full else ""}"><label for="c-{name}">{e(label)}{R_ if req else ""}</label>{inp}<span class="err" aria-live="polite"></span></div>'
+    meta_txt = json.dumps({"requisiti": K["requisiti"], "offerta": K["offerta"], "candidati": K["candidati"], "sede": K["sede"], "contratto": K["contratto"], "ct": K["ct"], "sedi": K["sedi"],
+                           "nessuna": K["nessuna"], "spontanea": K["spontanea"], "ok": K["ok"], "ko": K["ko"], "file_tipo": K["file_tipo"], "file_peso": K["file_peso"]}, ensure_ascii=False)
+    form = (f'<form class="wz-card kform" id="candidatura" data-candidatura action="/api/v1/pubblico/candidatura" method="post" enctype="multipart/form-data" novalidate>'
+            f'<div class="wz-body"><h2 style="font-size:1.5rem">{e(K["form_t"])}</h2><p style="margin:8px 0 20px">{e(K["form_d"])}</p><div class="fgrid">'
+            f'<div class="fld full"><label for="c-posizione_id">{e(K["posizione"])}</label><select id="c-posizione_id" name="posizione_id"><option value="">{e(K["spontanea"])}</option></select></div>'
+            f'{fld("nome", K["nome"], req=True, auto="name")}{fld("email", K["email"], "email", True, "email")}{fld("telefono", K["telefono"], "tel", auto="tel")}'
+            f'{fld("cv", K["cv"], "file", True, extra=" accept=\".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document\"")}'
+            f'{fld("messaggio", K["messaggio"], "textarea", full=True)}</div>'
+            f'<div class="fld" style="margin-top:18px"><label class="consent"><input type="checkbox" name="privacy" value="1" required><span>{e(K["privacy"])} '
+            f'<a href="{cx.u("privacy")}" target="_blank">{e(K["privacy_link"])}</a>{R_}</span></label><span class="err" aria-live="polite"></span></div>'
+            f'<div class="hp" aria-hidden="true"><label>Sito web<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
+            f'<input type="hidden" name="lingua" value="{cx.lang}"><input type="hidden" name="token" value="">'
+            f'<p class="kform-esito" role="status" aria-live="polite" hidden></p>'
+            f'<button class="btn" type="submit" style="margin-top:18px">{e(K["invia"])}{ic("freccia")}</button></div></form>')
+    body = (page_head(cx, hero, tr, cta=False) +
+            f'<section class="sec"><div class="wrap">{head_section("", K["aperte"])}'
+            f'<div class="pos-lista" data-posizioni data-lang="{cx.lang}"><p class="muto">{e(K["carica"])}</p></div>'
+            f'<noscript><p>{e(K["nessuna"])}</p></noscript><script type="application/json" id="carriere-testi">{meta_txt.replace("</", "<\\/")}</script></div></section>'
+            f'<section class="sec sec-alt"><div class="wrap" style="max-width:860px">{form}</div></section>')
+    return layout(cx, "carriere", "lavora-con-noi/", K["seo_t"], K["seo_d"], body, og_img="flotta-schierata", jsonld=[bc_ld(cx, tr)])
 
 def p_contatti(cx):
     c = content("contatti", cx.lang); g = cx.g; d_ = g["dati"]; tr = [(g["nav"]["contatti"], cx.u("contatti"))]
@@ -1055,7 +1127,7 @@ def main():
         pages = [("", p_home(cx)), ("azienda/", p_azienda(cx)), ("trasporti/", p_trasporti(cx)), ("magazzini-logistica/", p_magazzini(cx)), ("flotta/", p_flotta(cx)),
                  ("collegamenti-marittimi/", p_marittimo(cx)), ("ingrosso-edilizia/", p_edilizia(cx)), ("partner/", p_partner(cx)),
                  ("gallery/", p_gallery(cx)), ("contatti/", p_contatti(cx)), ("preventivo/", p_preventivo(cx)),
-                 ("privacy-policy/", p_legale(cx, "privacy")), ("note-legali/", p_legale(cx, "note"))]
+                 ("privacy-policy/", p_legale(cx, "privacy")), ("note-legali/", p_legale(cx, "note")), ("lavora-con-noi/", p_carriere(cx))]
         pages += [(f'trasporti/{s["id"]}/', p_servizio(cx, s)) for s in content("trasporti", lang)["servizi"]]
         for slug, htm in pages:
             write(f"{p}/{slug}index.html", htm)

@@ -1,6 +1,6 @@
 # Cavaleri Business Center – Manuale d'uso
 
-*Versione 1 (fase 1: accesso, richieste, clienti, preventivi) · Realizzazione: Vecom Design*
+*Versione 2 (fase 1: accesso, richieste, clienti, preventivi · fase 2: flotta, sedi, personale, carriere) · Realizzazione: Vecom Design*
 
 Il Business Center è l'area di gestione riservata di Cavaleri S.r.l. Si apre dal browser all'indirizzo **`/gestione/`** del sito (ad esempio `https://www.cavaleri.it/gestione/` dopo la pubblicazione). Funziona su computer, tablet e smartphone. Lingue dell'interfaccia: italiano, tedesco, inglese (selettore in alto a destra).
 
@@ -86,7 +86,48 @@ Stati: Bozza · Da approvare · Approvato · Inviato · Accettato · Rifiutato �
 
 ---
 
-## 6. Utenti e ruoli *(Direzione / Vecom Design)*
+## 6. Flotta
+
+Elenco di trattori, semirimorchi, rimorchi, motrici, furgoni e carrelli con ricerca e filtri (categoria, stato). Nella scheda del veicolo:
+
+- dati tecnici: marca, modello, targa, telaio, anno, classe Euro, allestimento, portata, chilometri, sede, stato (in servizio, in manutenzione, fuori servizio, dismesso)
+- **scadenze**: revisione, assicurazione, bollo, tachigrafo, ATP, prossima manutenzione (data e km) – colore arancione entro 14 giorni, rosso se scadute
+- **manutenzioni e interventi**: data, tipo, km, officina, costo, descrizione (i km del veicolo si aggiornano automaticamente)
+- **documenti**: libretto, assicurazione, foto, fatture officina (privati)
+- **pubblicazione sul sito** (facoltativa): titolo e descrizione in IT/DE/EN e una foto reale del veicolo. Il veicolo compare nella pagina *Flotta* del sito nella sezione «La flotta in dettaglio». **Targa, telaio, chilometri, scadenze e note non vengono mai pubblicati.** Senza veicoli pubblicati la sezione non appare.
+
+**Promemoria automatici:** ogni notte il sistema controlla le scadenze e avvisa chi gestisce la flotta 30, 14, 7 e 1 giorno prima, il giorno stesso e poi ogni settimana finché la scadenza non viene aggiornata. Le scadenze dei prossimi 30 giorni compaiono anche nella Panoramica.
+
+---
+
+## 7. Sedi e magazzini
+
+Una scheda per Caltanissetta e una per Catania: indirizzo, telefono, e-mail, referente, orari in IT/DE/EN, servizi, note interne e documenti. Con la casella **«Mostra contatti e orari di questa sede sul sito»** i dati compaiono sul sito (per Catania nella scheda della nuova sede della pagina *Magazzini & Logistica*). Inserire solo dati confermati; senza la casella i dati restano interni.
+
+---
+
+## 8. Personale
+
+Archivio interno dei dipendenti: nome, funzione, reparto, sede, contatti, data di assunzione, patenti e abilitazioni, **scadenze** (patente, CQC, carta tachigrafica, ADR) con promemoria automatici, note interne e documenti protetti (contratti, attestati). **I dati del personale non compaiono mai sul sito** e sono visibili solo a chi ha il permesso «Personale».
+
+---
+
+## 9. Carriere
+
+- **Posizioni aperte**: titolo, descrizione, requisiti e «cosa offriamo» in italiano (obbligatorio), tedesco e inglese (facoltativi), sede, tipo di contratto, data di fine pubblicazione. Con **«Pubblicata sul sito»** la posizione appare subito nella nuova pagina **Lavora con noi** del sito (link nel piè di pagina), senza nuova pubblicazione del sito.
+- **Candidature**: arrivano dal modulo del sito con curriculum (PDF o Word, max 5 MB) e consenso privacy; anche senza posizioni aperte è possibile una candidatura spontanea. Chi gestisce le carriere riceve una notifica (e un'e-mail, se impostata). Il candidato riceve una conferma di ricezione, se la posta è configurata.
+- Nella candidatura: stato (nuova, in valutazione, colloquio, assunta, scartata, ritirata), valutazione a stelle, note interne, download del CV.
+- **Protezione dei dati**: le candidature vengono cancellate automaticamente con il CV alla scadenza del periodo di conservazione (impostazione *Carriere*, predefinito 12 mesi), tranne le persone assunte. Si possono anche eliminare manualmente.
+
+---
+
+## 10. Partner
+
+La gestione dei partner nel Business Center arriva con la fase 3 (contenuti del sito). Fino ad allora la pagina *Partner* del sito resta invariata.
+
+---
+
+## 11. Utenti e ruoli *(Direzione / Vecom Design)*
 
 - **Invita utente**: nome, e-mail, ruolo, sede (vuota = tutte le sedi), lingua. Il sistema crea il link di invito (inviato anche per e-mail se la posta è configurata).
 - **Sospendi / Riattiva**, **Nuovo link di accesso** (password dimenticata), **Azzera 2FA** (telefono perso).
@@ -96,31 +137,32 @@ Tutti i permessi sono controllati sul server, non solo nell'interfaccia.
 
 ---
 
-## 7. Impostazioni *(Direzione / Vecom Design)*
+## 12. Impostazioni *(Direzione / Vecom Design)*
 
 - **Dati aziendali**: compaiono nel PDF dei preventivi (inserire solo dati confermati: REA, PEC, capitale sociale ecc.).
 - **Preventivi**: prefisso, IVA predefinita, validità, condizioni di pagamento, note IVA disponibili, note standard.
 - **Posta (SMTP)**: server, porta, utente e password della casella di Cavaleri (la password viene salvata cifrata). Pulsante *Invia e-mail di prova*.
 - **Notifiche**: indirizzi e-mail della disposizione per Caltanissetta e Catania (ricevono le nuove richieste della propria sede), conferma di ricezione automatica al cliente.
+- **Carriere**: periodo di conservazione delle candidature (mesi) ed e-mail per l'avviso di nuove candidature.
 
 ---
 
-## 8. Registro attività *(Direzione / Vecom Design)*
+## 13. Registro attività *(Direzione / Vecom Design)*
 
 Ogni operazione rilevante (accessi, modifiche, approvazioni, invii, download di documenti, impostazioni) viene registrata con data, utente e indirizzo IP. Il registro non si può modificare.
 
 ---
 
-## 9. Protezione dei dati
+## 14. Protezione dei dati
 
 - I dati sono salvati nel database del progetto Netlify di Cavaleri. La regione di conservazione e il contratto per il trattamento dei dati (DPA) con Netlify vanno indicati nell'informativa privacy prima dell'uso con dati reali.
 - Documenti e allegati sono privati: nessun indirizzo pubblico, download solo dopo l'accesso e con il permesso corretto.
 - Sicurezza: password cifrate (scrypt), verifica in due passaggi obbligatoria, cookie di sessione protetti, protezione contro richieste esterne (CSRF), blocco dopo tentativi errati, registro attività.
-- **Backup automatico ogni notte** (ultimi 30 giorni conservati). Il ripristino viene eseguito da Vecom Design su richiesta.
+- **Backup automatico ogni notte** (ultimi 30 giorni conservati, comprese flotta, sedi, personale e carriere). Il ripristino viene eseguito da Vecom Design su richiesta.
 
 ---
 
-## 10. Assistenza
+## 15. Assistenza
 
 Vecom Design · kontakt@vecom-design.it
 

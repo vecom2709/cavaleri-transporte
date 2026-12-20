@@ -1,6 +1,7 @@
 // Übersicht: Kennzahlen, neueste Anfragen und Angebote, Verlauf
 import { html, useDati, Carica, Scheda, Tabella, Stato, Testata, vai } from "../ui.js";
 import { t, dataOra, euro, getLingua, LOCALE } from "../i18n.js";
+import { Scadenza } from "./flotta.js";
 
 function Grafico({ mesi }) {
   const max = Math.max(1, ...mesi.flatMap((m) => [m.richieste, m.preventivi, m.accettati]));
@@ -22,7 +23,8 @@ export default function Panoramica({ utente }) {
   <${Carica} stato=${st}>${(d) => html`
     <div class="kpi-griglia">
       ${[["richieste_nuove", "kpi_richieste_nuove", "#/richieste?stato=nuova", "blu"], ["richieste_aperte", "kpi_richieste_aperte", "#/richieste"], ["preventivi_aperti", "kpi_preventivi_aperti", "#/preventivi"],
-         ["da_approvare", "kpi_da_approvare", "#/preventivi?stato=da_approvare", "ambra"], ["accettati_mese", "kpi_accettati_mese", "#/preventivi?stato=accettato", "verde"], ["clienti", "kpi_clienti", "#/clienti"]]
+         ["da_approvare", "kpi_da_approvare", "#/preventivi?stato=da_approvare", "ambra"], ["accettati_mese", "kpi_accettati_mese", "#/preventivi?stato=accettato", "verde"], ["clienti", "kpi_clienti", "#/clienti"],
+         ["veicoli_attivi", "kpi_veicoli", "#/flotta"], ["candidature_nuove", "kpi_candidature", "#/carriere", "blu"]]
         .filter(([k]) => d[k] !== undefined).map(([k, l, h, c]) => html`<a class=${"kpi " + (c || "")} href=${h}><span>${t(l)}</span><b>${d[k]}</b></a>`)}
       ${d.valore_accettato_anno !== undefined ? html`<div class="kpi largo"><span>${t("kpi_valore_anno")}</span><b>${euro(d.valore_accettato_anno)}</b></div>` : ""}
     </div>
@@ -40,6 +42,10 @@ export default function Panoramica({ utente }) {
           { titolo: t("stato"), valore: (r) => html`<${Stato} v=${r.stato} prefisso="pv_" />` },
           { titolo: t("totale"), classe: "dx num", valore: (r) => euro(r.totale) }]} /><//>` : ""}
     </div>
+    ${d.scadenze_veicoli || d.scadenze_personale ? html`<${Scheda} titolo=${t("scadenze_30")}>${(() => {
+      const voci = [...(d.scadenze_veicoli || []).map((x) => ({ ...x, h: "/flotta/" + x.id })), ...(d.scadenze_personale || []).map((x) => ({ ...x, h: "/personale/" + x.id }))].sort((a, b) => (a.data < b.data ? -1 : 1));
+      return voci.length ? html`<${Tabella} righe=${voci} onRiga=${(x) => vai(x.h)} colonne=${[{ titolo: t("scadenze"), valore: (x) => html`<b>${t(x.campo)}</b>` }, { titolo: t("nome"), valore: (x) => x.nome }, { titolo: t("data"), classe: "dx", valore: (x) => html`<${Scadenza} d=${x.data} />` }]} />`
+        : html`<div class="vuoto">${t("nessuna_scadenza")}</div>`; })()}<//>` : ""}
     ${d.mesi ? html`<${Scheda} titolo=${t("andamento")}><${Grafico} mesi=${d.mesi} /><//>` : ""}
   `}<//>`;
 }

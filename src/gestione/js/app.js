@@ -12,6 +12,10 @@ import Impostazioni from "./pagine/impostazioni.js";
 import Utenti from "./pagine/utenti.js";
 import Registro from "./pagine/registro.js";
 import Profilo from "./pagine/profilo.js";
+import { ElencoFlotta, DettaglioVeicolo } from "./pagine/flotta.js";
+import Sedi from "./pagine/sedi.js";
+import { ElencoPersonale, DettaglioDipendente } from "./pagine/personale.js";
+import { Carriere, DettaglioCandidatura } from "./pagine/carriere.js";
 
 const percorso = () => (location.hash.replace(/^#/, "") || "/").split("?")[0];
 function usePercorso() {
@@ -112,6 +116,11 @@ const VOCI = [
   { h: "/clienti", k: "nav_clienti", i: "persone", perm: "clienti.vedi" },
   { h: "/preventivi", k: "nav_preventivi", i: "doc", perm: "preventivi.vedi" },
   { h: "/notifiche", k: "nav_notifiche", i: "campana" },
+  { gruppo: "gruppo_operativo" },
+  { h: "/flotta", k: "nav_flotta", i: "camion", perm: "flotta.vedi" },
+  { h: "/sedi", k: "nav_sedi", i: "magazzino", perm: "sedi.vedi" },
+  { h: "/personale", k: "nav_personale", i: "persone", perm: "personale.vedi" },
+  { h: "/carriere", k: "nav_carriere", i: "valigia", perm: "carriere.gestisci" },
   { gruppo: "gruppo_amministrazione" },
   { h: "/utenti", k: "nav_utenti", i: "chiave", perm: "utenti.gestisci" },
   { h: "/impostazioni", k: "nav_impostazioni", i: "ingranaggio", perm: "impostazioni.modifica" },
@@ -166,6 +175,13 @@ function Pagina({ p, utente, onAggiornaUtente, onNotifiche }) {
   if (p === "/preventivi") return nega("preventivi.vedi") || html`<${ElencoPreventivi} utente=${utente} />`;
   if ((m = p.match(/^\/preventivi\/(\d+)$/))) return nega("preventivi.vedi") || html`<${EditorPreventivo} id=${m[1]} utente=${utente} />`;
   if (p === "/notifiche") return html`<${Notifiche} onCambia=${onNotifiche} />`;
+  if (p === "/flotta") return nega("flotta.vedi") || html`<${ElencoFlotta} utente=${utente} />`;
+  if ((m = p.match(/^\/flotta\/(\d+)$/))) return nega("flotta.vedi") || html`<${DettaglioVeicolo} id=${m[1]} utente=${utente} />`;
+  if (p === "/sedi") return nega("sedi.vedi") || html`<${Sedi} utente=${utente} />`;
+  if (p === "/personale") return nega("personale.vedi") || html`<${ElencoPersonale} utente=${utente} />`;
+  if ((m = p.match(/^\/personale\/(\d+)$/))) return nega("personale.vedi") || html`<${DettaglioDipendente} id=${m[1]} utente=${utente} />`;
+  if (p === "/carriere") return nega("carriere.gestisci") || html`<${Carriere} />`;
+  if ((m = p.match(/^\/carriere\/candidature\/(\d+)$/))) return nega("carriere.gestisci") || html`<${DettaglioCandidatura} id=${m[1]} />`;
   if (p === "/utenti") return nega("utenti.gestisci") || html`<${Utenti} utente=${utente} />`;
   if (p === "/impostazioni") return nega("impostazioni.modifica") || html`<${Impostazioni} />`;
   if (p === "/registro") return nega("registro.vedi") || html`<${Registro} />`;

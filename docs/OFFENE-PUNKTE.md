@@ -67,3 +67,10 @@ Die beiden Originalfotos (1000119856.jpg, 1000119857.jpg) liegen unverändert in
 - **Angebotsvorgaben:** Zahlungsbedingungen, Gültigkeit, MwSt.-Sonderfälle (Steuerberater), Firmendaten für das PDF (REA, PEC, Gesellschaftskapital).
 - **Mitarbeiterliste** mit Rollen und Standort für die Einladungen.
 - **Netlify-Plan:** Credit-Verbrauch im Betrieb beobachten; Personal-Plan nur nach Freigabe.
+
+## Business Center (Etappe 2) – offen
+
+- **Datenschutzerklärung ergänzen (vor Veröffentlichung der Karriereseite):** Abschnitt zu Bewerbungen – Zweck (Personalauswahl), Rechtsgrundlage (Einwilligung bzw. vorvertragliche Maßnahmen, Art. 6 Abs. 1 lit. a/b DSGVO), Empfänger (nur zuständige Mitarbeitende, Hosting Netlify), Speicherdauer (Standard 12 Monate, einstellbar), Rechte der Betroffenen. Der Text muss von Cavaleri bzw. deren Datenschutzberatung bestätigt werden.
+- **Echte Angaben** für Catania (Adresse, Telefon, Öffnungszeiten) trägt Cavaleri im Business Center ein und gibt sie dort frei.
+- **Fahrzeugdaten und -fotos** nur von Cavaleri (keine Flottengröße erfinden; nur echte Fotos des jeweiligen Fahrzeugs veröffentlichen).
+- **Stellenanzeigen** formuliert Cavaleri; Vecom kann Texte vorschlagen, veröffentlicht werden sie erst nach Freigabe.

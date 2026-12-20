@@ -124,6 +124,59 @@ const reg = (await v("GET", "/registro")).d; assert.ok(reg.voci.length > 10); ok
 const pan = (await v("GET", "/panoramica")).d; assert.ok(pan); ok("Übersicht lädt");
 assert.equal((await v("POST", "/auth/logout")).status, 200); assert.equal((await v("GET", "/clienti")).status, 401); ok("Abmelden beendet die Sitzung");
 
+// 8 Etappe 2: Fuhrpark, Standorte, Personal, Karriere
+const v2 = client(); await v2("POST", "/auth/login", { email: "kontakt@vecom-design.it", password: PW });
+await (await import("../netlify/server/db.mjs")).q("UPDATE utenti SET totp_ultimo = NULL"); // im Test: neues Zeitfenster simulieren
+assert.equal((await v2("POST", "/auth/totp", { codice: codiceTotp(segreto) })).status, 200);
+assert.equal((await v2("GET", "/veicoli")).status, 200);
+assert.equal((await v2("POST", "/veicoli", { categoria: "trattore" })).status, 422); ok("Fahrzeug ohne Angaben abgelehnt");
+const ve = await v2("POST", "/veicoli", { categoria: "trattore", marca: "Scania", modello: "R 450", targa: "ab123cd", anno: 2021, euro: "Euro 6", sede: "caltanissetta" }); assert.equal(ve.status, 200);
+const vid = ve.d.id;
+const oggi = new Date(); const tra = (g) => new Date(oggi.getTime() + g * 864e5).toISOString().slice(0, 10);
+assert.equal((await v2("PATCH", "/veicoli/" + vid, { scad_revisione: tra(7), scad_assicurazione: tra(90) })).status, 200);
+assert.equal((await v2("POST", `/veicoli/${vid}/manutenzioni`, { data: tra(-3), tipo: "manutenzione", km: 152000, officina: "Officina Test", costo: "480,50", prossima: tra(120) })).status, 200);
+const vd = (await v2("GET", "/veicoli/" + vid)).d; assert.equal(vd.veicolo.targa, "AB123CD"); assert.equal(vd.veicolo.km, 152000); assert.equal(vd.manutenzioni.length, 1); ok("Fahrzeug mit Fristen und Wartung");
+assert.equal((await anon("GET", "/pubblico/flotta")).d.veicoli.length, 0); ok("Fahrzeug nicht öffentlich ohne Freigabe");
+assert.equal((await v2("PATCH", "/veicoli/" + vid, { pubblico: true })).status, 422);
+const foto = new FormData(); foto.append("ambito", "veicolo"); foto.append("ambito_id", String(vid));
+foto.append("file", new File([Buffer.from("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==", "base64")], "scania.jpg", { type: "image/jpeg" }));
+const fid = (await v2("POST", "/documenti", foto)).d.id;
+assert.equal((await v2("PATCH", "/veicoli/" + vid, { pubblico: true, pubblico_titolo: { it: "Trattore stradale Scania", de: "Scania Sattelzugmaschine" }, foto_id: fid })).status, 200);
+const pf = (await anon("GET", "/pubblico/flotta")).d.veicoli; assert.equal(pf.length, 1); assert.equal(pf[0].targa, undefined); assert.ok(pf[0].foto);
+assert.equal((await anon("GET", pf[0].foto.replace("/api/v1", ""))).status, 200); ok("Öffentlich nur Freigegebenes, ohne Kennzeichen");
+const sedi = (await v2("GET", "/sedi")).d.sedi; const ct = sedi.find((x) => x.chiave === "catania"); assert.ok(ct && !ct.pubblico_contatti);
+assert.ok(!(await anon("GET", "/pubblico/sedi")).d.sedi.some((x) => x.chiave === "catania"));
+assert.equal((await v2("PATCH", "/sedi/" + ct.id, { telefono: "+39 095 0000000", orari: { it: "Lun–Ven 8–17" }, pubblico_contatti: true })).status, 200);
+assert.ok((await anon("GET", "/pubblico/sedi")).d.sedi.some((x) => x.chiave === "catania" && x.telefono)); ok("Standortangaben erst nach Freigabe öffentlich");
+const di = await v2("POST", "/dipendenti", { nome: "Salvatore", cognome: "Prova", reparto: "autisti", sede: "catania", patenti: "CE, CQC", scad_cqc: tra(14) }); assert.equal(di.status, 200);
+assert.equal((await r2("GET", "/dipendenti")).status, 403); assert.equal((await r2("GET", "/veicoli")).status, 403); ok("Personal und Flotte für fremde Rollen gesperrt");
+const { controllaScadenze } = await import("../netlify/server/scadenze.mjs");
+const sc1 = await controllaScadenze(); assert.equal(sc1.inviate, 2); assert.equal((await controllaScadenze()).inviate, 0); ok("Fristen-Erinnerungen (Revision 7 Tage, CQC 14 Tage), je Stufe nur einmal");
+const pan2 = (await v2("GET", "/panoramica")).d; assert.ok(pan2.scadenze_veicoli.length >= 1 && pan2.scadenze_personale.length === 1); ok("Übersicht zeigt anstehende Fristen");
+// Karriere
+assert.equal((await v2("POST", "/posizioni", { titolo: { it: "Autista patente CE" }, attiva: true })).status, 422);
+const po = await v2("POST", "/posizioni", { titolo: { it: "Autista patente CE", de: "Berufskraftfahrer (CE)" }, descrizione: { it: "Trasporti in Sicilia e Italia." }, sede: "caltanissetta", tipo_contratto: "tempo_indeterminato", attiva: true });
+assert.equal(po.status, 200);
+const nonAttiva = await v2("POST", "/posizioni", { titolo: { it: "Bozza interna" } });
+const pp = (await anon("GET", "/pubblico/posizioni")).d.posizioni; assert.equal(pp.length, 1); assert.equal(pp[0].titolo.de, "Berufskraftfahrer (CE)"); ok("Nur aktive Stellen öffentlich");
+const tok3 = await (await prev(new Request(ORIGINE + "/api/preventivo"), {})).json();
+await new Promise((r) => setTimeout(r, 3100));
+const cand = (campi, file) => { const f = new FormData(); for (const [k, x] of Object.entries(campi)) f.append(k, x); if (file) f.append("cv", file); return f; };
+const pdfCv = new File([Buffer.from("%PDF-1.4\n%cv\n")], "CV Salvo.pdf", { type: "application/pdf" });
+assert.equal((await anon("POST", "/pubblico/candidatura", cand({ token: tok3.token, nome: "Salvo", email: "salvo@example.it", privacy: "1" }))).status, 422); ok("Bewerbung ohne Lebenslauf abgelehnt");
+assert.equal((await anon("POST", "/pubblico/candidatura", cand({ token: tok3.token, nome: "Salvo", email: "salvo@example.it", privacy: "1" }, new File([Buffer.from("MZ....")], "virus.exe")))).status, 422); ok("Falscher Dateityp abgelehnt");
+const ca = await anon("POST", "/pubblico/candidatura", cand({ token: tok3.token, nome: "Salvo Candidato", email: "salvo@example.it", telefono: "+39 333 1111111", messaggio: "Esperienza 10 anni", posizione_id: String(po.d.id), privacy: "1", lingua: "it" }, pdfCv));
+assert.equal(ca.status, 200, JSON.stringify(ca.d)); ok("Bewerbung mit Lebenslauf eingegangen");
+const cl = (await v2("GET", "/candidature")).d.candidature; assert.equal(cl.length, 1);
+const cdet = (await v2("GET", "/candidature/" + cl[0].id)).d; assert.equal(cdet.documenti.length, 1);
+assert.equal((await v2("GET", "/documenti/" + cdet.documenti[0].id)).status, 200); assert.equal((await r2("GET", "/documenti/" + cdet.documenti[0].id)).status, 403); ok("Lebenslauf nur für Karriere-Berechtigte");
+assert.equal((await v2("PATCH", "/candidature/" + cl[0].id, { stato: "colloquio", valutazione: 4 })).status, 200);
+const { pulisciCandidature } = await import("../netlify/server/scadenze.mjs");
+const { q: q2 } = await import("../netlify/server/db.mjs");
+await q2("UPDATE candidature SET conserva_fino = current_date - 1");
+assert.equal(await pulisciCandidature(), 1); assert.equal((await v2("GET", "/candidature")).d.candidature.length, 0);
+assert.equal((await q2("SELECT count(*)::int AS n FROM documenti WHERE ambito = 'candidatura'"))[0].n, 0); ok("Bewerbung nach Aufbewahrungsfrist samt Lebenslauf gelöscht (DSGVO)");
+
 // 7 Datensicherung und Wiederherstellung
 const { eseguiBackup } = await import("../netlify/server/backup.mjs");
 const bk = await eseguiBackup(); assert.ok(bk.byte > 500); ok(`Sicherung erstellt (${bk.righe.preventivi} Angebote, ${bk.righe.clienti} Kunden)`);

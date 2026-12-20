@@ -131,7 +131,7 @@ export default [
   }, "impostazioni.modifica"],
   ["PUT", "/impostazioni/:chiave", async ({ req, ctx, s, b, p }) => {
     const k = p.chiave;
-    if (!["azienda", "preventivi", "smtp", "sicurezza", "notifiche"].includes(k)) throw new Errore(404, "non_trovato");
+    if (!["azienda", "preventivi", "smtp", "sicurezza", "notifiche", "carriere"].includes(k)) throw new Errore(404, "non_trovato");
     let v = {};
     if (k === "azienda") for (const f of ["ragione_sociale", "via", "zona", "cap", "citta", "provincia", "piva", "telefono", "email", "sito", "rea", "pec", "capitale", "whatsapp"]) v[f] = testo(b[f], 200);
     if (k === "preventivi") v = { prefisso: testo(b.prefisso, 8).replace(/[^A-Z0-9-]/gi, "").toUpperCase() || "CAV", iva_perc: Math.min(100, Math.max(0, numero(b.iva_perc, 22))),
@@ -143,6 +143,7 @@ export default [
         password: b.password ? cifra(String(b.password)) : vecchio.password || "" };
     }
     if (k === "sicurezza") v = { "2fa_obbligatoria": true };
+    if (k === "carriere") v = { conservazione_mesi: Math.min(36, Math.max(1, intero(b.conservazione_mesi, 12))), email_notifica: emailValida(testo(b.email_notifica, 200)) ? testo(b.email_notifica, 200) : "" };
     if (k === "notifiche") v = { email_sede_caltanissetta: testo(b.email_sede_caltanissetta, 200), email_sede_catania: testo(b.email_sede_catania, 200), conferma_cliente: !!b.conferma_cliente };
     await q("INSERT INTO impostazioni (chiave, valore) VALUES ($1,$2) ON CONFLICT (chiave) DO UPDATE SET valore = $2, aggiornato_il = now()", [k, v]);
     await registra(req, ctx, s, "impostazioni_modificate", "impostazioni", k, k === "smtp" ? { ...v, password: v.password ? "***" : "" } : v);
@@ -186,6 +187,16 @@ export default [
         FROM generate_series(date_trunc('month', now()) - interval '5 months', date_trunc('month', now()), interval '1 month') AS m ORDER BY m`);
     }
     if (puo(s, "clienti.vedi")) dati.clienti = await conta("SELECT count(*)::int AS n FROM clienti WHERE archiviato = false");
+    if (puo(s, "flotta.vedi")) {
+      dati.veicoli_attivi = await conta("SELECT count(*)::int AS n FROM veicoli WHERE stato = 'attivo'");
+      dati.scadenze_veicoli = await q(`SELECT v.id, concat_ws(' ', v.marca, v.modello, v.targa) AS nome, x.campo, x.data FROM veicoli v,
+          LATERAL (VALUES ('scad_revisione', v.scad_revisione), ('scad_assicurazione', v.scad_assicurazione), ('scad_bollo', v.scad_bollo), ('scad_tachigrafo', v.scad_tachigrafo), ('scad_atp', v.scad_atp), ('prossima_manutenzione', v.prossima_manutenzione)) AS x(campo, data)
+          WHERE v.stato <> 'dismesso' AND x.data IS NOT NULL AND x.data <= current_date + 30 ORDER BY x.data LIMIT 8`);
+    }
+    if (puo(s, "personale.vedi")) dati.scadenze_personale = await q(`SELECT d.id, concat_ws(' ', d.nome, d.cognome) AS nome, x.campo, x.data FROM dipendenti d,
+          LATERAL (VALUES ('scad_patente', d.scad_patente), ('scad_cqc', d.scad_cqc), ('scad_carta_tachigrafica', d.scad_carta_tachigrafica), ('scad_adr', d.scad_adr)) AS x(campo, data)
+          WHERE d.attivo AND x.data IS NOT NULL AND x.data <= current_date + 30 ORDER BY x.data LIMIT 8`);
+    if (puo(s, "carriere.gestisci")) dati.candidature_nuove = await conta("SELECT count(*)::int AS n FROM candidature WHERE stato = 'nuova'");
     dati.utenti_attivi = puo(s, "utenti.gestisci") ? await conta("SELECT count(*)::int AS n FROM utenti WHERE stato = 'attivo'") : undefined;
     return dati;
   }, "panoramica"],

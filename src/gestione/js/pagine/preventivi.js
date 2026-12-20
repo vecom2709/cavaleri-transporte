@@ -55,7 +55,7 @@ export function EditorPreventivo({ id, utente }) {
   const st = useDati("/preventivi/" + id);
   const [p, setP] = useState(null), [cliente, setCliente] = useState(null), [sporco, setSporco] = useState(false), [modale, setModale] = useState(null);
   const [impost, setImpost] = useState(null);
-  useEffect(() => { if (st.dati) { setP(st.dati.preventivo); setCliente(st.dati.cliente); setSporco(false); } }, [st.dati]);
+  useEffect(() => { if (st.dati && !sporco) { setP(st.dati.preventivo); setCliente(st.dati.cliente); } }, [st.dati]); // ungespeicherte Eingaben bleiben beim Hochladen erhalten
   useEffect(() => { api("/preventivi-impostazioni").then(setImpost).catch(() => {}); }, []);
   const calcolo = useMemo(() => (p ? calcola(p) : null), [p]);
   useEffect(() => { const f = (e) => { if (sporco) { e.preventDefault(); e.returnValue = ""; } }; addEventListener("beforeunload", f); return () => removeEventListener("beforeunload", f); }, [sporco]);
@@ -70,7 +70,7 @@ export function EditorPreventivo({ id, utente }) {
 
   const salva = async () => {
     if (p.stato === "approvato" && !(await chiedi(t("modifica_dopo_approvazione")))) return false;
-    try { await api("/preventivi/" + id, { metodo: "PATCH", dati: { ...p, cliente_id: cliente?.id || null } }); avviso(t("salvato")); await st.ricarica(); return true; }
+    try { await api("/preventivi/" + id, { metodo: "PATCH", dati: { ...p, cliente_id: cliente?.id || null } }); avviso(t("salvato")); setSporco(false); await st.ricarica(); return true; }
     catch (e) { errore(e); return false; }
   };
   const azione = async (az) => {

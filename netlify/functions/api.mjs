@@ -7,8 +7,10 @@ import auth from "../server/rotte/auth.mjs";
 import amministrazione, { rotteSetup } from "../server/rotte/amministrazione.mjs";
 import crm from "../server/rotte/crm.mjs";
 import preventivi from "../server/rotte/preventivi.mjs";
+import operativo from "../server/rotte/operativo.mjs";
+import carriere from "../server/rotte/carriere.mjs";
 
-const ROTTE = [...auth, ...amministrazione, ...rotteSetup, ...crm, ...preventivi].map(([metodo, schema, fn, accesso]) => {
+const ROTTE = [...auth, ...amministrazione, ...rotteSetup, ...crm, ...preventivi, ...operativo, ...carriere].map(([metodo, schema, fn, accesso]) => {
   const nomi = []; const re = new RegExp("^" + schema.replace(/:(\w+)/g, (_, n) => { nomi.push(n); return "([^/]+)"; }) + "$");
   return { metodo, re, nomi, fn, accesso };
 });
