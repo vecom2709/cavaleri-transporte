@@ -45,3 +45,9 @@ Alle Seiten in drei Sprachen gebaut und geprüft (Screenshots, Formular Ende-zu-
 - Build: `node tools/esporta-contenuti.mjs && python3 tools/build.py` (holt veröffentlichte Inhalte über `/api/v1/interno/esporta`; Vorschau-Zweig `anteprima` holt Entwürfe). Medien der Bibliothek: Namen `m-…`, ausgeliefert über `netlify/functions/media.mjs` unter `/m/`.
 - Decap CMS ist abgeschaltet (`/admin/` → `/gestione/`). `admin/config.yml` bleibt die Feldbeschreibung.
 - Lokale Vorschau: „Veröffentlichen“ baut `dist/` neu, „Anteprima“ baut `dist-anteprima/` (Port 8091). Sauber beenden: POST `/__stop` mit Kopf `x-cav-stop` (Datei `stop` im Datenordner) oder Strg+C.
+
+## Netlify (seit 20.12.2026 eingerichtet)
+- Projekt `cavaleri-trasporti-v2` ist mit GitHub verbunden (`v2` = Produktion, `anteprima` = Vorschau); `CAV_EXPORT_TOKEN` ist gesetzt → Inhalte kommen aus der Datenbank.
+- Ein Push baut NICHT automatisch. Nach Code-Änderungen: `business` → `v2` und `anteprima` pushen, dann `..\_einrichtung\netlify-einrichten.ps1 -Schritt build` (≈ 15 Credits je Produktions-Deploy, Vorschau kostenlos).
+- Vorschau-Deploys sind nur lesend (api.mjs/preventivo.mjs prüfen `ctx.deploy.context`; build.py schreibt `_redirects` für `/gestione/`, `/offerta/`).
+- Neue Umgebungsvariablen brauchen einen neuen Deploy, bevor Funktionen sie sehen. Free-Plan: keine Scope-Auswahl, keine „secret“-Markierung.

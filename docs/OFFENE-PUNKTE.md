@@ -52,7 +52,7 @@ Die beiden Originalfotos (1000119856.jpg, 1000119857.jpg) liegen unverändert in
 
 ## Technik vor dem Livegang
 
-1. Netlify mit dem GitHub-Repository verbinden (Zweig `v2` zur Vorschau, später `main`).
+1. ~~Netlify mit dem GitHub-Repository verbinden~~ – erledigt (siehe unten); zum Livegang Zweig `v2` nach `main` übernehmen.
 2. Umgebungsvariablen setzen: `FORM_SECRET` (beliebige lange Zeichenkette), optional `SMTP_*` und `MAIL_TO`.
 3. Netlify → Forms: Formularerkennung einschalten, E-Mail-Benachrichtigung „preventivo“ an die bestätigte Adresse.
 4. Für die Verwaltung: GitHub-OAuth bei Netlify hinterlegen, Mitarbeiter als Mitglieder des Repositorys einladen.
@@ -60,7 +60,6 @@ Die beiden Originalfotos (1000119856.jpg, 1000119857.jpg) liegen unverändert in
 
 ## Business Center (Etappe 1) – offen für den Livegang
 
-- **Netlify Database aktivieren** und Umgebungsvariablen `CAV_CHIAVE` und `CAV_SETUP` setzen (Vecom Design, nach Freigabe).
 - **Datenschutz:** Regionsangabe der Datenbank und Auftragsverarbeitungsvertrag mit Netlify in die Datenschutzerklärung aufnehmen; Hinweis auf das Kontaktformular und die Online-Annahme von Angeboten ergänzen.
 - **SMTP-Zugang** des Firmenpostfachs (trägt Cavaleri im Business Center ein) – bis dahin werden keine E-Mails verschickt; Anfragen kommen weiterhin über Netlify Forms an.
 - **E-Mail der Disposition** je Standort (Caltanissetta, Catania).
@@ -75,8 +74,19 @@ Die beiden Originalfotos (1000119856.jpg, 1000119857.jpg) liegen unverändert in
 - **Fahrzeugdaten und -fotos** nur von Cavaleri (keine Flottengröße erfinden; nur echte Fotos des jeweiligen Fahrzeugs veröffentlichen).
 - **Stellenanzeigen** formuliert Cavaleri; Vecom kann Texte vorschlagen, veröffentlicht werden sie erst nach Freigabe.
 
-## Business Center (Etappe 3) – Einrichtung für die Online-Veröffentlichung
+## Netlify-Einrichtung (erledigt am 20.12.2026)
 
-- Netlify-Projekt mit GitHub verbinden (bisher manuelle Deploys vom PC); danach baut Netlify bei jeder Veröffentlichung.
-- Umgebungsvariablen `CAV_EXPORT_TOKEN`, `CAV_EXPORT_URL`, `CAV_BUILD_HOOK`; für die Vorschau Zweig `anteprima`, `CAV_BUILD_HOOK_ANTEPRIMA`, `CAV_URL_ANTEPRIMA`; optional `CAV_WEBHOOK_SECRET` + Deploy-Benachrichtigung.
-- Ab dann ist die Datenbank die Quelle der Inhalte – Inhaltsänderungen nur noch im Business Center (nicht mehr in `content/*.json`).
+Projekt **cavaleri-trasporti-v2** (https://cavaleri-trasporti-v2.netlify.app) – das alte Projekt *cavaleri-trasporti* und die Domain cavaleri.it sind unberührt.
+
+- Repository `vecom2709/cavaleri-transporte` verbunden (Zweig `v2` = Produktion, `anteprima` = Vorschau), Deploy-Schlüssel nur lesend.
+- Netlify Database aktiv, alle drei Migrationen angewendet.
+- Umgebungsvariablen: `CAV_CHIAVE`, `CAV_SETUP`, `CAV_WEBHOOK_SECRET`, `CAV_EXPORT_TOKEN`, `CAV_EXPORT_URL`, `CAV_BUILD_HOOK`, `CAV_BUILD_HOOK_ANTEPRIMA`, `CAV_URL_ANTEPRIMA` (plus `FORM_SECRET`, `SITE_URL`). Sicherungskopie der Schlüssel nur auf Uwes PC unter `%USERPROFILE%\.cavaleri-gestione-produzione\`.
+- Build-Hooks „Business Center - Pubblica“ (v2) und „Business Center - Anteprima“ (anteprima); Deploy-Benachrichtigungen an `/api/v1/interno/deploy-notifica` (signiert).
+- Einrichtungsskript: `..\_einrichtung\netlify-einrichten.ps1 -Schritt status|build|anteprima|invito` (gibt keine Geheimnisse aus).
+- **Push auf GitHub baut nicht automatisch** (kein Webhook); gebaut wird über das Business Center (Veröffentlichen) oder `-Schritt build`.
+- **Kosten:** Free-Plan, jede Veröffentlichung in Produktion ≈ 15 Credits; Vorschau-Builds kostenlos.
+- Vorschau-Zweig ist nur lesend: kein Login, keine Anfragen, `/gestione/` und `/offerta/` leiten zur Hauptadresse.
+- Ab jetzt ist die **Datenbank die Quelle der Inhalte** – Änderungen nur noch im Business Center, nicht mehr in `content/*.json`.
+
+## Noch offen
+- Erster Zugang online: Einladungslink liegt auf Uwes Desktop (`Cavaleri-Einladung-cavaleri-trasporti-v2.netlify.app.txt`), einmalig nutzbar.
