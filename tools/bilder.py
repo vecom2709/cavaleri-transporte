@@ -59,6 +59,7 @@ B.update({
  "prod-rivestimento": (C + "p13_0.png", (.02, .058, .34, .25), "catalogo"),
  "mare-stiva": (K + "mare-stiva.png", None, "visual"), "mare-traghetto": (K + "mare-traghetto.png", None, "visual"),
  "mare-porto": (K + "mare-porto.png", None, "visual"),
+ "hero-porto": ("originali/vorlage/porto-sera.jpg", None, "visual"),   # Startbild nach Vorlage (KI-Darstellung, Schrift entfernt)
  "prod-frangisoli": (K + "prodotto-frangisoli.png", None, "visual"), "prod-fontana": (K + "prodotto-fontana.png", None, "visual"),
 })
 BREITEN = [480, 800, 1200, 1600, 2400, 3200]

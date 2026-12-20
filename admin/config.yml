@@ -89,6 +89,8 @@ collections:
               {label: "Collegamenti marittimi", name: marittimo, widget: string, i18n: true}, {label: "Ingrosso edilizia", name: edilizia, widget: string, i18n: true},
               {label: Partner, name: partner, widget: string, i18n: true}, {label: Gallery, name: gallery, widget: string, i18n: true},
               {label: Contatti, name: contatti, widget: string, i18n: true}]}
+          - {label: "Menu – nomi brevi nella barra in alto", name: nav_breve, widget: object, collapsed: true, i18n: true, fields: [
+              {label: "Magazzini & Logistica", name: magazzini, widget: string, i18n: true}, {label: "Ingrosso edilizia", name: edilizia, widget: string, i18n: true}]}
           - {label: "Pulsante preventivo", name: cta_preventivo, widget: string, i18n: true}
           - {label: "Piè di pagina", name: footer, widget: object, collapsed: true, i18n: true, fields: [
               {label: "Testo", name: testo, widget: text, i18n: true}, {label: "Privacy", name: privacy, widget: string, i18n: true},
@@ -117,6 +119,18 @@ collections:
           - {label: "Intestazione (immagine grande)", name: hero, widget: object, i18n: true, fields: [
               {label: "Riga sopra il titolo", name: kicker, widget: string, i18n: true}, {label: "Titolo principale", name: titolo, widget: string, i18n: true},
               {label: "Testo", name: testo, widget: text, i18n: true}, {label: "Secondo pulsante", name: cta_secondaria, widget: string, i18n: true}, *img]}
+          - {label: "Pagina iniziale 2027 (immagine, mappa, quattro punti, sedi)", name: vetrina, widget: object, i18n: true, fields: [
+              {label: "Immagine grande", name: immagine, widget: image, i18n: duplicate}, {label: "Pulsante collegamenti marittimi", name: cta_mare, widget: string, i18n: true},
+              {label: "Etichetta continente sulla mappa", name: continente, widget: string, i18n: true},
+              {label: "Descrizione della mappa (per lettori di schermo)", name: mappa_titolo, widget: string, i18n: true},
+              {label: "Quattro punti sotto l'immagine", name: punti, widget: list, i18n: true, fields: [*icona, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: string, i18n: true},
+                {label: "Collegamento", name: link, widget: select, options: [trasporti, marittimo, magazzini, "magazzini#sede-catania", "magazzini#sede-caltanissetta", flotta, edilizia, partner, contatti], i18n: duplicate}]},
+              {label: "Sedi – sopratitolo", name: sedi_eyebrow, widget: string, i18n: true}, {label: "Sedi – titolo", name: sedi_titolo, widget: string, i18n: true},
+              {label: "Sedi – testo", name: sedi_testo, widget: text, i18n: true},
+              {label: "Sedi", name: sedi, widget: list, i18n: true, fields: [{label: ID, name: id, widget: select, options: [caltanissetta, catania], i18n: duplicate},
+                {label: Foto, name: immagine, widget: image, i18n: duplicate}, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Sottotitolo, name: sotto, widget: string, i18n: true},
+                {label: "Etichetta (vuota = nessuna)", name: badge, widget: string, i18n: true, required: false},
+                {label: "Riquadro grande", name: grande, widget: boolean, i18n: duplicate, required: false}]}]}
           - {label: "Tre punti di forza", name: vantaggi, widget: list, i18n: true, fields: [*icona, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true},
               {label: "Collegamento", name: link, widget: select, options: [trasporti, marittimo, flotta, edilizia, partner, contatti], i18n: duplicate}]}
           - {label: "Nuova sede Catania", name: catania, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true},

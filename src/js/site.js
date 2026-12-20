@@ -16,6 +16,10 @@
     on(); addEventListener("scroll", on, { passive: true });
   }
 
+  /* Aufmacher 2027: Lichtpunkte auf den Seewegen nur laufen lassen, solange der Aufmacher sichtbar ist (spart Rechenzeit) */
+  const hx = $(".hx");
+  if (hx && "IntersectionObserver" in window) new IntersectionObserver(([en]) => hx.classList.toggle("is-paused", !en.isIntersecting)).observe(hx);
+
   /* Mobiles Menü */
   const burger = $(".hd-burger"), drawer = $("#drawer");
   if (burger && drawer) {

@@ -360,6 +360,27 @@
        ]
       },
       {
+       "label": "Menu – nomi brevi nella barra in alto",
+       "name": "nav_breve",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Magazzini & Logistica",
+         "name": "magazzini",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Ingrosso edilizia",
+         "name": "edilizia",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
        "label": "Pulsante preventivo",
        "name": "cta_preventivo",
        "widget": "string",
@@ -612,6 +633,179 @@
          "required": false,
          "i18n": "duplicate",
          "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Pagina iniziale 2027 (immagine, mappa, quattro punti, sedi)",
+       "name": "vetrina",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Immagine grande",
+         "name": "immagine",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Pulsante collegamenti marittimi",
+         "name": "cta_mare",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Etichetta continente sulla mappa",
+         "name": "continente",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione della mappa (per lettori di schermo)",
+         "name": "mappa_titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Quattro punti sotto l'immagine",
+         "name": "punti",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Collegamento",
+           "name": "link",
+           "widget": "select",
+           "options": [
+            "trasporti",
+            "marittimo",
+            "magazzini",
+            "magazzini#sede-catania",
+            "magazzini#sede-caltanissetta",
+            "flotta",
+            "edilizia",
+            "partner",
+            "contatti"
+           ],
+           "i18n": "duplicate"
+          }
+         ]
+        },
+        {
+         "label": "Sedi – sopratitolo",
+         "name": "sedi_eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Sedi – titolo",
+         "name": "sedi_titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Sedi – testo",
+         "name": "sedi_testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Sedi",
+         "name": "sedi",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "ID",
+           "name": "id",
+           "widget": "select",
+           "options": [
+            "caltanissetta",
+            "catania"
+           ],
+           "i18n": "duplicate"
+          },
+          {
+           "label": "Foto",
+           "name": "immagine",
+           "widget": "image",
+           "i18n": "duplicate"
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Sottotitolo",
+           "name": "sotto",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Etichetta (vuota = nessuna)",
+           "name": "badge",
+           "widget": "string",
+           "i18n": true,
+           "required": false
+          },
+          {
+           "label": "Riquadro grande",
+           "name": "grande",
+           "widget": "boolean",
+           "i18n": "duplicate",
+           "required": false
+          }
+         ]
         }
        ]
       },

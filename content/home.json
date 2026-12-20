@@ -172,6 +172,58 @@
   "cta": {
    "titolo": "Hai una merce da spostare?",
    "testo": "Raccontaci cosa, da dove e per dove: ti rispondiamo con un preventivo su misura."
+  },
+  "vetrina": {
+   "immagine": "hero-porto",
+   "continente": "Continente",
+   "mappa_titolo": "Collegamenti via mare tra i porti del continente e la Sicilia, con le sedi Cavaleri di Caltanissetta e Catania",
+   "punti": [
+    {
+     "icona": "camion",
+     "titolo": "Trasporti nazionali",
+     "testo": "Collegamenti rapidi e sicuri in tutta Italia",
+     "link": "trasporti"
+    },
+    {
+     "icona": "nave",
+     "titolo": "Collegamenti marittimi",
+     "testo": "Trasporti efficienti tra Sicilia e continente",
+     "link": "marittimo"
+    },
+    {
+     "icona": "magazzino",
+     "titolo": "Logistica e magazzini",
+     "testo": "Stoccaggio, movimentazione e distribuzione",
+     "link": "magazzini"
+    },
+    {
+     "icona": "pin",
+     "titolo": "Catania",
+     "testo": "Deposito operativo e servizi logistici integrati",
+     "link": "magazzini#sede-catania"
+    }
+   ],
+   "sedi_eyebrow": "Le nostre sedi operative",
+   "sedi_titolo": "Due hub strategici per collegare la Sicilia al resto d'Italia.",
+   "sedi_testo": "Una rete logistica efficiente con sedi a Catania e Caltanissetta, per offrire ai nostri clienti copertura, flessibilità e un servizio sempre più vicino alle esigenze del territorio.",
+   "sedi": [
+    {
+     "id": "catania",
+     "immagine": "catania-esterno",
+     "titolo": "Sede di Catania",
+     "sotto": "Sede operativa e logistica",
+     "badge": "Nuova sede"
+    },
+    {
+     "id": "caltanissetta",
+     "immagine": "hero",
+     "titolo": "Magazzino Caltanissetta",
+     "sotto": "Deposito e piattaforma logistica",
+     "badge": "Sede principale",
+     "grande": true
+    }
+   ],
+   "cta_mare": "Scopri i collegamenti marittimi"
   }
  },
  "de": {
@@ -314,6 +366,44 @@
   "cta": {
    "titolo": "Haben Sie Ware zu transportieren?",
    "testo": "Sagen Sie uns, was, von wo und wohin – wir antworten mit einem individuellen Angebot."
+  },
+  "vetrina": {
+   "continente": "Festland",
+   "mappa_titolo": "Seeverbindungen zwischen den Häfen des Festlands und Sizilien, mit den Cavaleri-Standorten Caltanissetta und Catania",
+   "punti": [
+    {
+     "titolo": "Nationale Transporte",
+     "testo": "Schnelle und sichere Verbindungen in ganz Italien"
+    },
+    {
+     "titolo": "Seeverbindungen",
+     "testo": "Effiziente Transporte zwischen Sizilien und dem Festland"
+    },
+    {
+     "titolo": "Logistik und Lager",
+     "testo": "Lagerung, Umschlag und Verteilung"
+    },
+    {
+     "titolo": "Catania",
+     "testo": "Betriebslager und integrierte Logistikleistungen"
+    }
+   ],
+   "sedi_eyebrow": "Unsere Standorte",
+   "sedi_titolo": "Zwei strategische Standorte, die Sizilien mit dem übrigen Italien verbinden.",
+   "sedi_testo": "Ein effizientes Logistiknetz mit Standorten in Catania und Caltanissetta – für Reichweite, Flexibilität und einen Service, der immer näher an den Anforderungen der Region ist.",
+   "sedi": [
+    {
+     "titolo": "Standort Catania",
+     "sotto": "Betriebs- und Logistikstandort",
+     "badge": "Neuer Standort"
+    },
+    {
+     "titolo": "Lager Caltanissetta",
+     "sotto": "Depot und Logistikplattform",
+     "badge": "Hauptsitz"
+    }
+   ],
+   "cta_mare": "Die Seeverbindungen entdecken"
   }
  },
  "en": {
@@ -456,6 +546,44 @@
   "cta": {
    "titolo": "Do you have goods to move?",
    "testo": "Tell us what, from where and to where – we will reply with a tailored quote."
+  },
+  "vetrina": {
+   "continente": "Mainland",
+   "mappa_titolo": "Sea connections between mainland ports and Sicily, with the Cavaleri sites in Caltanissetta and Catania",
+   "punti": [
+    {
+     "titolo": "National transport",
+     "testo": "Fast and safe connections throughout Italy"
+    },
+    {
+     "titolo": "Sea connections",
+     "testo": "Efficient transport between Sicily and the mainland"
+    },
+    {
+     "titolo": "Logistics and warehouses",
+     "testo": "Storage, handling and distribution"
+    },
+    {
+     "titolo": "Catania",
+     "testo": "Operating depot and integrated logistics services"
+    }
+   ],
+   "sedi_eyebrow": "Our operating sites",
+   "sedi_titolo": "Two strategic hubs linking Sicily with the rest of Italy.",
+   "sedi_testo": "An efficient logistics network with sites in Catania and Caltanissetta, giving our customers coverage, flexibility and a service ever closer to the needs of the region.",
+   "sedi": [
+    {
+     "titolo": "Catania site",
+     "sotto": "Operations and logistics site",
+     "badge": "New site"
+    },
+    {
+     "titolo": "Caltanissetta warehouse",
+     "sotto": "Depot and logistics platform",
+     "badge": "Head office"
+    }
+   ],
+   "cta_mare": "Explore our sea connections"
   }
  }
 }

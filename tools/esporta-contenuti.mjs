@@ -19,9 +19,17 @@ try {
   if (!r.ok) throw new Error("HTTP " + r.status);
   const d = await r.json();
   fs.mkdirSync(ziel, { recursive: true });
+  // Stand der Datenbank über den Code-Stand legen: neue Felder aus content/*.json bleiben erhalten (gleiche Regel wie im Business Center)
+  const unisci = (base, sopra) => {
+    if (sopra === undefined || sopra === null) return base ?? sopra;
+    if (typeof sopra !== "object" || Array.isArray(sopra) || !base || typeof base !== "object" || Array.isArray(base)) return sopra;
+    const o = { ...base }; for (const [k, v] of Object.entries(sopra)) o[k] = unisci(base[k], v); return o;
+  };
   for (const [k, v] of Object.entries(d.contenuti || {})) {
     if (!/^[a-z0-9_-]{2,40}$/.test(k)) continue;
-    fs.writeFileSync(path.join(ziel, k + ".json"), JSON.stringify(v, null, 1));
+    const f = path.join(ziel, k + ".json");
+    let base; try { base = JSON.parse(fs.readFileSync(f, "utf8")); } catch { base = undefined; }
+    fs.writeFileSync(f, JSON.stringify(unisci(base, v), null, 1));
   }
   fs.writeFileSync(path.join(ziel, "_media.json"), JSON.stringify(d.media || {}, null, 1));
   console.log(`Inhalte: ${Object.keys(d.contenuti || {}).length} Dateien aus dem Business Center (${vorschau ? "Entwürfe/Vorschau" : "veröffentlicht"}), ${Object.keys(d.media || {}).length} Medien`);
