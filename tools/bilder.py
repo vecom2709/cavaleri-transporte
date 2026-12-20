@@ -59,6 +59,7 @@ B.update({
  "prod-rivestimento": (C + "p13_0.png", (.02, .058, .34, .25), "catalogo"),
  "mare-stiva": (K + "mare-stiva.png", None, "visual"), "mare-traghetto": (K + "mare-traghetto.png", None, "visual"),
  "mare-porto": (K + "mare-porto.png", None, "visual"),
+ "hero-notte": (K + "hero-notte.jpg", None, "visual"),   # Startbild 2027: Abendstimmung aus mare-porto (tools/grade-notte.py)
  "prod-frangisoli": (K + "prodotto-frangisoli.png", None, "visual"), "prod-fontana": (K + "prodotto-fontana.png", None, "visual"),
 })
 BREITEN = [480, 800, 1200, 1600, 2400, 3200]

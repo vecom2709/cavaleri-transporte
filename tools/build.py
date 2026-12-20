@@ -450,8 +450,10 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
     alt_slug = slug if alt_slug is None else alt_slug
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PRE[l]}/{alt_slug}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{alt_slug}">'
     nav_keys = ["home", "azienda", "trasporti", "magazzini", "flotta", "marittimo", "edilizia", "partner", "gallery", "contatti"]
+    top_keys = ["azienda", "trasporti", "magazzini", "flotta", "marittimo", "edilizia", "contatti"]   # Hauptnavigation (Vorlage 2027); Partner und Gallery im Menü und im Fuß
     cur = lambda k: ' aria-current="page"' if k == key or (k == "trasporti" and key == "servizio") else ""
-    nav = "".join(f'<li><a href="{cx.u(k)}"{cur(k)}>{e(g["nav"][k])}</a></li>' for k in nav_keys)
+    corto = lambda k: (g.get("nav_breve") or {}).get(k) or g["nav"][k]
+    nav = "".join(f'<li><a href="{cx.u(k)}"{cur(k)}>{e(corto(k))}</a></li>' for k in top_keys)
     drawer = "".join(f'<a href="{cx.u(k)}"{cur(k)}>{e(g["nav"][k])}{ic("chev-r")}</a>' for k in nav_keys)
     langs = "".join(f'<li><a href="{PRE[l]}/{alt_slug}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{e(content("generale", l)["lingue"][l])}<span>{l.upper()}</span></a></li>' for l in LANGS)
     dlangs = "".join(f'<a href="{PRE[l]}/{alt_slug}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{l.upper()}</a>' for l in LANGS)
@@ -488,15 +490,16 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
     font = ASSETS["font_latin"]
     pre_hero = ""
     if key == "home":
-        m = meta("hero")
-        if m: pre_hero = f'<link rel="preload" as="image" type="image/avif" imagesrcset="{srcset("hero", ".avif", m)}" imagesizes="100vw" fetchpriority="high">'
+        hv = content("home", lang); img_h = (hv.get("vetrina") or {}).get("immagine") or hv["hero"]["immagine"]
+        m = meta(img_h)
+        if m and img_h not in CMS: pre_hero = f'<link rel="preload" as="image" type="image/avif" imagesrcset="{srcset(img_h, ".avif", m)}" imagesizes="100vw" fetchpriority="high">'
     return f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <meta name="robots" content="{"index,follow,max-image-preview:large" if INDEX else "noindex,nofollow"}">
 <link rel="canonical" href="{SITE}{path}">{alts}
-<meta name="theme-color" content="#0b428c"><meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#07142a"><meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cavaleri S.r.l."><meta property="og:locale" content="{LOCALE[lang]}">
 {"".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if l != lang)}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
@@ -513,7 +516,7 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
 <a class="hd-logo" href="{cx.u()}" aria-label="{e(cx.ui["home_logo"])}">{logo()}</a>
 <nav class="hd-nav" aria-label="Menu"><ul>{nav}</ul></nav>
 <div class="hd-act"><details class="lang" data-lang><summary>{ic("globo")}<span>{lang.upper()}</span><span class="sr"> – {e(g["lingue"]["etichetta"])}: {e(g["lingue"][lang])}</span>{ic("chev", "ic ic-chev")}</summary><ul>{langs}</ul></details>
-<a class="btn btn-quote hd-cta" href="{cx.u("preventivo")}">{e(g["cta_preventivo"])}</a>
+<a class="btn btn-quote hd-cta" href="{cx.u("preventivo")}">{ic("camion")}<span>{e(g["cta_preventivo"])}</span>{ic("freccia", "ic ic-go")}</a>
 <button class="hd-burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="{e(cx.ui["menu"])}"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
 </div>
 <div class="drawer" id="drawer" hidden><nav aria-label="Menu">{drawer}</nav><div class="drawer-lang">{dlangs}</div>
@@ -542,6 +545,74 @@ def bc_ld(cx, trail):
     items = [(cx.g["nav"]["home"], cx.u())] + trail
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
+
+# ---------------------------------------------------------------- Startseite 2027 (Vorlage Vecom: Abendhafen, leuchtende Seewege)
+HX_VB = (30, 30, 930, 1070)      # Ausschnitt Italien in Kartenkoordinaten (x, y, Breite, Höhe)
+HX_LBL = {"genova": "su", "livorno": "sx", "civitavecchia": "sx", "napoli": "dx", "ravenna": "dx"}
+
+def hx_pos(lon, lat):
+    x, y = proj(lon, lat)
+    return (x - HX_VB[0]) / HX_VB[2] * 100, (y - HX_VB[1]) / HX_VB[3] * 100
+
+def mappa_hero(cx, mar, v):
+    """Leuchtende Übersichtskarte im Aufmacher: nur die bestätigten Häfen aus „Collegamenti marittimi“ und die beiden Sedi.
+    Beschriftungen als HTML über dem SVG, damit sie unabhängig von der Kartengröße gut lesbar bleiben."""
+    rs = content("home", cx.lang)["rete_sedi"]
+    it = "".join(f'<path class="hx-it" d="{d}"/>' for d in MP["italia"])
+    routes, glow, dots, labels = [], [], [], []
+    for i, p in enumerate(mar["porti"]):
+        d = smooth([(p["lng"], p["lat"])] + [tuple(x) for x in p["via"]])
+        routes.append(f'<path class="hx-route" d="{d}" pathLength="100" style="--i:{i}"/>')
+        glow.append(f'<path class="hx-pulse" d="{d}" pathLength="100" style="--i:{i}"/>')
+        x, y = proj(p["lng"], p["lat"])
+        dots.append(f'<circle class="hx-halo" cx="{x:.1f}" cy="{y:.1f}" r="22" style="--i:{i}"/><circle class="hx-dot" cx="{x:.1f}" cy="{y:.1f}" r="8"/>')
+        px, py = hx_pos(p["lng"], p["lat"])
+        labels.append(f'<span class="hx-pill {HX_LBL.get(p["id"], "dx")}" style="left:{px:.2f}%;top:{py:.2f}%">{e(p["nome"])}</span>')
+    # Straße über die Meerenge (wie in der Netzkarte der Website: Stretto di Messina)
+    road = smooth([(15.09, 37.50), (15.42, 37.95), (15.6, 38.2), (15.95, 38.75), (16.25, 39.35)])
+    sedi = [("Caltanissetta", 14.06, 37.49, "sotto"), ("Catania", 15.09, 37.50, "dx")]   # Beschriftung unter bzw. rechts vom Punkt
+    hq = ""
+    for nome, lo, la, pos in sedi:
+        x, y = proj(lo, la)
+        hq += f'<path class="hx-hq" d="M{x:.1f} {y - 13:.1f}l13 13-13 13-13-13z"/>'
+        px, py = hx_pos(lo, la)
+        labels.append(f'<span class="hx-pill hx-sede {pos}" style="left:{px:.2f}%;top:{py:.2f}%">{e(nome)}</span>')
+    sx, sy = hx_pos(11.75, 37.85)
+    labels.append(f'<span class="hx-big" style="left:{sx:.2f}%;top:{sy:.2f}%">{e(rs["etichette"]["sicilia"])}</span>')
+    labels.append(f'<span class="hx-pill hx-cont" style="left:78%;top:9%">{e(v["continente"])}</span>')
+    vb = " ".join(str(n) for n in HX_VB)
+    leg = (f'<p class="hx-leg"><span><i class="l-mare"></i>{e(mar["mappa"]["legenda_rotta"])}</span><span><i class="l-strada"></i>{e(rs["legenda"]["strada"])}</span>'
+           f'<span><i class="l-sede"></i>{e(rs["legenda"]["sede"])}</span></p><p class="hx-nota">{e(rs["nota"])}</p>')
+    return (f'<figure class="hx-map" aria-labelledby="hx-map-t"><figcaption class="sr" id="hx-map-t">{e(v["mappa_titolo"])}</figcaption>'
+            f'<div class="hx-map-in"><svg viewBox="{vb}" aria-hidden="true" focusable="false">'
+            f'<defs><linearGradient id="hx-sic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7dff"/><stop offset="1" stop-color="#1b3fb8"/></linearGradient></defs>'
+            f'<g class="hx-land">{it}</g><path class="hx-sic" d="{MP["sicilia"]}"/>'
+            f'<path class="hx-road" d="{road}"/><g class="hx-routes">{"".join(routes)}</g><g class="hx-pulses">{"".join(glow)}</g>'
+            f'{hq}<g class="hx-dots">{"".join(dots)}</g></svg>{"".join(labels)}</div>{leg}</figure>')
+
+def hero_2027(cx, h, mar):
+    g = cx.g; hero = h["hero"]; v = h["vetrina"]
+    img = v.get("immagine") or hero["immagine"]
+    vis = (f'<span class="vis-tag" title="{e(cx.ui["visual_nota"])}">{e(cx.ui["visual"])}</span>' if (meta(img) or {}).get("herkunft") == "visual" else "")
+    t = hero["titolo"].rsplit(" ", 1)
+    h1 = f'{e(t[0])} <span class="hx-ult">{e(t[1])}</span>' if len(t) == 2 else e(hero["titolo"])
+    punti = "".join(f'<li><a href="{cx.u(pt["link"].partition("#")[0]) + (("#" + pt["link"].partition("#")[2]) if "#" in pt["link"] else "")}"><span class="hx-ico">{ic(pt["icona"])}</span><span><b>{e(pt["titolo"])}</b><small>{e(pt["testo"])}</small></span></a></li>' for pt in v["punti"])
+    return (f'<section class="hx" aria-labelledby="h1"><div class="hx-media">{cx.pic(img, "", "100vw", eager=True, tag=False)}</div>{vis}'
+            f'<div class="wrap hx-grid"><div class="hx-copy"><p class="hx-kicker">{e(hero["kicker"])}</p><h1 id="h1">{h1}</h1>'
+            f'<p class="hx-lead">{e(hero["testo"])}</p><div class="btns"><a class="btn btn-quote" href="{cx.u("preventivo")}">{e(g["cta_preventivo"])}{ic("freccia")}</a>'
+            f'<a class="btn btn-glass" href="{cx.u("marittimo")}">{ic("nave")}{e(hero["cta_secondaria"])}</a></div></div>{mappa_hero(cx, mar, v)}</div>'
+            f'<div class="hx-strip"><ul class="wrap">{punti}</ul></div></section>')
+
+def sedi_hub(cx, v):
+    cards = ""
+    for s_ in v["sedi"]:
+        big = " big" if s_.get("badge") else ""
+        badge = f'<span class="hub-badge">{ic("magazzino")}{e(s_["badge"])}</span>' if s_.get("badge") else ""
+        cards += (f'<a class="hub-card{big}" href="{cx.u("magazzini")}#sede-{e(s_["id"])}" data-reveal="2">{cx.pic(s_["immagine"], s_["titolo"], "(max-width:900px) 100vw, 40vw", tag=False)}'
+                  f'{badge}<span class="hub-txt">{ic("pin", "ic hub-pin")}<span><b>{e(s_["titolo"])}</b><small>{e(s_["sotto"])}</small></span></span>'
+                  f'<span class="hub-go" aria-hidden="true">{ic("chev-r")}</span></a>')
+    return (f'<section class="sec hub" aria-labelledby="hub-h"><div class="wrap hub-grid"><div class="hub-copy" data-reveal><p class="eyebrow">{e(v["sedi_eyebrow"])}</p>'
+            f'<h2 id="hub-h">{e(v["sedi_titolo"])}</h2><p>{e(v["sedi_testo"])}</p></div>{cards}</div></section>')
 
 # ---------------------------------------------------------------- Seiten
 def p_home(cx):
@@ -590,7 +661,10 @@ def p_home(cx):
            f'<div class="slider-nav" data-slider-nav></div></div><div class="slider" data-slider data-lb-group><div class="slider-track">{slides}</div>'
            f'<div class="head-row" style="margin:18px 0 0"><a class="link" href="{cx.u("gallery")}">{e(gl["link"])}{ic("freccia")}</a>'
            f'<div class="slider-nav"><button class="icon-btn" type="button" data-prev aria-label="{e(cx.ui["precedente"])}">{ic("chev-l")}</button><button class="icon-btn" type="button" data-next aria-label="{e(cx.ui["successivo"])}">{ic("chev-r")}</button></div></div></div></div></section>')
-    body = hero_html + catania_block(cx) + rete_section(cx) + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
+    if h.get("vetrina"):   # Gestaltung 2027 nach Vorlage – die bisherigen Blöcke Catania/Netzkarte stehen weiter auf „Magazzini & Logistica“
+        body = hero_2027(cx, h, mar) + sedi_hub(cx, h["vetrina"]) + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
+    else:
+        body = hero_html + catania_block(cx) + rete_section(cx) + intro_html + sea + serv + flotta + rete + edil + gal + cta_band(cx, h["cta"]["titolo"], h["cta"]["testo"])
     return layout(cx, "home", "", h["seo"]["titolo"], h["seo"]["descrizione"], body, og_img="flotta-scania")
 
 def p_marittimo(cx):

@@ -231,6 +231,10 @@
    "titolo": "Pagina non trovata",
    "testo": "La pagina che cerchi non esiste o è stata spostata. Nel nuovo sito trovi tutti i contenuti a partire dalla home.",
    "bottone": "Torna alla home"
+  },
+  "nav_breve": {
+   "magazzini": "Logistica",
+   "edilizia": "Edilizia"
   }
  },
  "de": {
@@ -384,6 +388,10 @@
    "titolo": "Seite nicht gefunden",
    "testo": "Die gesuchte Seite existiert nicht oder wurde verschoben. Auf der neuen Website finden Sie alle Inhalte ab der Startseite.",
    "bottone": "Zur Startseite"
+  },
+  "nav_breve": {
+   "magazzini": "Logistik",
+   "edilizia": "Baustoffe"
   }
  },
  "en": {
@@ -537,6 +545,10 @@
    "titolo": "Page not found",
    "testo": "The page you are looking for does not exist or has moved. You will find all content of the new website starting from the home page.",
    "bottone": "Back to home"
+  },
+  "nav_breve": {
+   "magazzini": "Logistics",
+   "edilizia": "Building supplies"
   }
  }
 }
