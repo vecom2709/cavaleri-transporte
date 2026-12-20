@@ -234,6 +234,32 @@
     box.append(f); btn.closest(".hq-consent").remove(); box.querySelector("svg")?.remove();
   }));
 
+  /* Allgemeine Kontaktanfrage (Kontaktseite) */
+  const kform = $("[data-contatto]");
+  if (kform) {
+    let ktoken = "";
+    fetch("/api/preventivo", { headers: { accept: "application/json" } }).then((r) => r.ok ? r.json() : null).then((j) => { if (j && j.token) ktoken = j.token; }).catch(() => {});
+    const esito = $(".kform-esito", kform), btn = $("button[type=submit]", kform);
+    kform.addEventListener("input", (e) => { const f = e.target.closest(".fld.is-err"); if (f) f.classList.remove("is-err"); });
+    kform.addEventListener("submit", async (e) => {
+      e.preventDefault(); let first = null;
+      $$("[required]", kform).forEach((el) => {
+        const v = el.type === "checkbox" ? el.checked : el.value.trim();
+        let k = !v ? (el.name === "privacy" ? "privacy" : "obbligatorio") : el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) ? "email" : "";
+        const f = el.closest(".fld"); f.classList.toggle("is-err", !!k); $(".err", f).textContent = k ? t("err_" + k) : ""; if (k && !first) first = el;
+      });
+      if (first) { first.focus(); return; }
+      kform.elements.token.value = ktoken; btn.disabled = true; esito.hidden = true;
+      try {
+        const r = await fetch(kform.action, { method: "POST", body: new FormData(kform), headers: { accept: "application/json" } });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.errore || r.status);
+        esito.textContent = kform.dataset.ok + " " + j.rif; esito.className = "kform-esito ok"; esito.hidden = false;
+        kform.reset(); $$("input:not([type=hidden]),textarea,select", kform).forEach((x) => (x.disabled = true));
+      } catch { esito.textContent = kform.dataset.ko; esito.className = "kform-esito ko"; esito.hidden = false; btn.disabled = false; }
+    });
+  }
+
   /* Angebotsassistent */
   const form = $("[data-wizard]");
   if (form) wizard(form);

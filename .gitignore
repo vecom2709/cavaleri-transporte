@@ -16,3 +16,8 @@ media/kie/*.png
 
 # Originalfotos Catania (lesbare Kennzeichen) nur lokal; im Repository nur die aufbereiteten Fassungen
 media/originali/catania/10001198*.jpg
+
+# Business Center lokal (Datenbank, Schluessel, Dokumente, Postausgang)
+_dati_locali/
+_test_dati/
+Cavaleri-Einladung-*.txt

@@ -57,3 +57,13 @@ Die beiden Originalfotos (1000119856.jpg, 1000119857.jpg) liegen unverändert in
 3. Netlify → Forms: Formularerkennung einschalten, E-Mail-Benachrichtigung „preventivo“ an die bestätigte Adresse.
 4. Für die Verwaltung: GitHub-OAuth bei Netlify hinterlegen, Mitarbeiter als Mitglieder des Repositorys einladen.
 5. Zum Livegang: `INDICIZZA=1`, Domain cavaleri.it auf Netlify umstellen (DNS), alte Adressen leiten automatisch weiter.
+
+## Business Center (Etappe 1) – offen für den Livegang
+
+- **Netlify Database aktivieren** und Umgebungsvariablen `CAV_CHIAVE` und `CAV_SETUP` setzen (Vecom Design, nach Freigabe).
+- **Datenschutz:** Regionsangabe der Datenbank und Auftragsverarbeitungsvertrag mit Netlify in die Datenschutzerklärung aufnehmen; Hinweis auf das Kontaktformular und die Online-Annahme von Angeboten ergänzen.
+- **SMTP-Zugang** des Firmenpostfachs (trägt Cavaleri im Business Center ein) – bis dahin werden keine E-Mails verschickt; Anfragen kommen weiterhin über Netlify Forms an.
+- **E-Mail der Disposition** je Standort (Caltanissetta, Catania).
+- **Angebotsvorgaben:** Zahlungsbedingungen, Gültigkeit, MwSt.-Sonderfälle (Steuerberater), Firmendaten für das PDF (REA, PEC, Gesellschaftskapital).
+- **Mitarbeiterliste** mit Rollen und Standort für die Einladungen.
+- **Netlify-Plan:** Credit-Verbrauch im Betrieb beobachten; Personal-Plan nur nach Freigabe.

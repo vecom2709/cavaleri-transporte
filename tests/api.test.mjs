@@ -1,0 +1,140 @@
+// Ende-zu-Ende-Test der Schnittstelle gegen eine frische lokale Datenbank. Aufruf: node tests/api.test.mjs
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import assert from "node:assert/strict";
+import { NetlifyDB } from "@netlify/database-dev";
+
+const DIR = path.resolve("_test_dati"); fs.rmSync(DIR, { recursive: true, force: true }); fs.mkdirSync(DIR, { recursive: true });
+const db = new NetlifyDB({ directory: path.join(DIR, "db"), logger: () => {} });
+process.env.CAV_DB_URL = await db.start();
+await db.applyMigrations(path.resolve("netlify/database/migrations"));
+Object.assign(process.env, { CAV_CHIAVE: crypto.randomBytes(32).toString("base64url"), CAV_SETUP: crypto.randomBytes(24).toString("base64url"), FORM_SECRET: "x".repeat(32),
+  CAV_ARCHIVIO_LOCALE: path.join(DIR, "archivio"), CAV_POSTA_LOCALE: path.join(DIR, "posta") });
+const api = (await import("../netlify/functions/api.mjs")).default;
+const prev = (await import("../netlify/functions/preventivo.mjs")).default;
+const { codiceTotp } = await import("../netlify/server/sicurezza.mjs");
+
+const ORIGINE = "http://localhost:8090";
+function client() {
+  let cookie = "";
+  return async (metodo, via, dati, opz = {}) => {
+    const h = { origin: ORIGINE, ...(opz.senzaCsrf ? {} : { "x-cav": "1" }), ...(cookie ? { cookie } : {}) };
+    let body; if (dati instanceof FormData) body = dati; else if (dati !== undefined) { h["content-type"] = "application/json"; body = JSON.stringify(dati); }
+    const r = await api(new Request(ORIGINE + "/api/v1" + via, { method: metodo, headers: h, body }), { ip: opz.ip || "127.0.0.1" });
+    const sc = r.headers.get("set-cookie"); if (sc) { const m = /cav_s=([^;]*)/.exec(sc); cookie = m && m[1] ? `cav_s=${m[1]}` : ""; }
+    const ct = r.headers.get("content-type") || "";
+    return { status: r.status, d: ct.includes("json") ? await r.json() : Buffer.from(await r.arrayBuffer()), ct };
+  };
+}
+let passati = 0; const ok = (nome) => { passati++; console.log("  ✓", nome); };
+const PW = "Gestione-Trasporti-2026!";
+
+// 1 Erstzugang
+const anon = client();
+assert.equal((await anon("POST", "/setup", { token: "falsch".padEnd(32, "x"), email: "a@b.it" })).status, 404); ok("Setup mit falschem Wert abgelehnt");
+const setup = await anon("POST", "/setup", { token: process.env.CAV_SETUP, email: "kontakt@vecom-design.it", nome: "Vecom Design" });
+assert.equal(setup.status, 200); const invito = setup.d.link.split("/invito/")[1]; ok("Setup erzeugt Einladung");
+assert.equal((await anon("POST", "/setup", { token: process.env.CAV_SETUP, email: "x@y.it" })).status, 409); ok("Setup nur einmal möglich");
+assert.equal((await anon("GET", "/panoramica")).status, 401); ok("Ohne Anmeldung kein Zugriff");
+assert.equal((await anon("POST", "/auth/login", { email: "a@b.it", password: "x" }, { senzaCsrf: true })).status, 403); ok("Ohne CSRF-Kopf abgelehnt");
+
+// 2 Einladung annehmen, 2FA einrichten
+const va = client();
+assert.equal((await va("POST", "/auth/invito/verifica", { token: invito })).status, 200);
+assert.equal((await va("POST", "/auth/invito/accetta", { token: invito, password: "kurz" })).status, 422); ok("Schwaches Passwort abgelehnt");
+assert.equal((await va("POST", "/auth/invito/accetta", { token: invito, password: PW })).status, 200); ok("Einladung angenommen");
+assert.equal((await va("GET", "/panoramica")).status, 401); ok("Vor 2FA kein Zugriff auf Daten");
+const conf = await va("GET", "/auth/totp/configura"); assert.equal(conf.status, 200); assert.match(conf.d.svg, /<svg/);
+const segreto = conf.d.segreto;
+assert.equal((await va("POST", "/auth/totp/conferma", { codice: "000000" })).status, 401);
+const cc = await va("POST", "/auth/totp/conferma", { codice: codiceTotp(segreto) }); assert.equal(cc.status, 200); assert.equal(cc.d.codici.length, 8); ok("2FA eingerichtet, Ersatzcodes erhalten");
+const io = await va("GET", "/auth/io"); assert.equal(io.d.utente.email, "kontakt@vecom-design.it"); assert.ok(io.d.utente.permessi.includes("*")); ok("Sitzung vollständig");
+assert.equal((await va("POST", "/auth/invito/accetta", { token: invito, password: PW })).status, 404); ok("Einladung nur einmal verwendbar");
+
+// 3 Neue Anmeldung mit 2FA, Sperre nach Fehlversuchen
+const v = client();
+const l1 = await v("POST", "/auth/login", { email: "kontakt@vecom-design.it", password: PW }); assert.equal(l1.d.passo, "totp");
+assert.equal((await v("GET", "/clienti")).status, 401);
+assert.equal((await v("POST", "/auth/totp", { codice: codiceTotp(segreto) })).status, 401); ok("Bereits verwendeter 2FA-Code abgelehnt");
+const codice = codiceTotp(segreto, Date.now() + 30000); // nächstes Zeitfenster (innerhalb der Toleranz)
+assert.equal((await v("POST", "/auth/totp", { codice })).status, 200); ok("Anmeldung mit Passwort + 2FA");
+const x = client();
+for (let i = 0; i < 5; i++) { const rr = await x("POST", "/auth/login", { email: "kontakt@vecom-design.it", password: "Falsch-Falsch-123!" }, { ip: "10.0.0.9" }); if (rr.status !== 401) console.log("Versuch", i, rr.status, rr.d); }
+assert.equal((await x("POST", "/auth/login", { email: "kontakt@vecom-design.it", password: PW }, { ip: "10.0.0.9" })).status, 429); ok("Konto nach 5 Fehlversuchen gesperrt");
+await (await import("../netlify/server/db.mjs")).q("UPDATE utenti SET bloccato_fino = NULL, tentativi_falliti = 0");
+
+// 4 Einstellungen, Benutzer mit eingeschränkter Rolle
+assert.equal((await v("PUT", "/impostazioni/azienda", { rea: "CL-00000", pec: "" })).status, 200);
+const ruoli = (await v("GET", "/ruoli")).d.ruoli; const redazione = ruoli.find((r) => r.chiave === "redazione");
+const nu = await v("POST", "/utenti", { email: "redazione@example.it", nome: "Test Redazione", ruolo_id: redazione.id }); assert.equal(nu.status, 200); ok("Benutzer eingeladen");
+const r2 = client(); await r2("POST", "/auth/invito/accetta", { token: nu.d.link.split("/invito/")[1], password: PW + "x" });
+const c2 = await r2("GET", "/auth/totp/configura"); await r2("POST", "/auth/totp/conferma", { codice: codiceTotp(c2.d.segreto) });
+assert.equal((await r2("GET", "/clienti")).status, 403); assert.equal((await r2("GET", "/preventivi")).status, 403); ok("Rolle ohne Recht: Kunden/Angebote gesperrt (403)");
+
+// 5 Öffentliche Anfrage → Datenbank → Kunde → Angebot
+const tok = await (await prev(new Request(ORIGINE + "/api/preventivo"), {})).json();
+await new Promise((r) => setTimeout(r, 3100));
+const fd = new FormData();
+for (const [k, val] of Object.entries({ token: tok.token, tipo_richiesta: "trasporto", cliente: "azienda", ragione_sociale: "Test Logistica Srl", referente: "Mario Prova", telefono: "+39 333 0000000",
+  email: "mario@test-logistica.it", partenza: "Caltanissetta", destinazione: "Milano", merce: "Pallet bevande", sede: "caltanissetta", privacy: "1", lingua: "it" })) fd.append(k, val);
+fd.append("allegati", new File([Buffer.from("%PDF-1.4\n%test\n")], "bolla.pdf", { type: "application/pdf" }));
+const pr = await prev(new Request(ORIGINE + "/api/preventivo", { method: "POST", body: fd, headers: { accept: "application/json" } }), { ip: "10.1.1.1" });
+const prd = await pr.json(); assert.equal(pr.status, 200, JSON.stringify(prd)); ok("Öffentliche Anfrage angenommen (" + prd.rif + ")");
+const ric = (await v("GET", "/richieste")).d.richieste; assert.equal(ric.length, 1); assert.equal(ric[0].rif, prd.rif); ok("Anfrage im Anfragezentrum");
+const det = (await v("GET", "/richieste/" + ric[0].id)).d; assert.equal(det.documenti.length, 1); ok("Anhang privat abgelegt");
+const doc = await v("GET", "/documenti/" + det.documenti[0].id); assert.equal(doc.status, 200); assert.equal(doc.d.subarray(0, 4).toString(), "%PDF"); ok("Anhang mit Recht abrufbar");
+assert.equal((await anon("GET", "/documenti/" + det.documenti[0].id)).status, 401); ok("Anhang ohne Anmeldung gesperrt");
+assert.equal((await v("POST", `/richieste/${ric[0].id}/cliente`)).status, 200);
+const kd = (await v("GET", "/richieste/" + ric[0].id)).d; assert.ok(kd.cliente?.id); ok("Kunde aus Anfrage angelegt");
+const np = await v("POST", `/richieste/${ric[0].id}/preventivo`); assert.equal(np.status, 200); const pid = np.d.preventivo_id;
+let p = (await v("GET", "/preventivi/" + pid)).d.preventivo; assert.match(p.numero, /^CAV-\d{4}-0001$/); ok("Angebot " + p.numero + " aus Anfrage");
+assert.equal((await v("PATCH", "/preventivi/" + pid, { righe: [{ descrizione: "Trasporto completo CL → MI", quantita: 1, unita: "viaggio", prezzo: 1450 }, { descrizione: "Sponda idraulica", quantita: 2, prezzo: 35, sconto_perc: 10 }],
+  maggiorazioni: [{ descrizione: "Supplemento traghetto", tipo: "importo", valore: 120 }], sconto_perc: 5, iva_perc: 22 })).status, 200);
+p = (await v("GET", "/preventivi/" + pid)).d; assert.equal(Number(p.preventivo.totale), p.calcolo.totale);
+// (1450 + 63) = 1513 → −5% = 1437.35 → +120 = 1557.35 → IVA 342.62 → 1899.97
+assert.equal(p.calcolo.totale, 1899.97); ok("Summen serverseitig richtig (1.899,97 €)");
+assert.equal((await v("POST", `/preventivi/${pid}/invia`, { a: "mario@test-logistica.it" })).status, 422); ok("Versand vor Freigabe gesperrt");
+const pdf0 = await v("GET", `/preventivi/${pid}/pdf`); assert.equal(pdf0.d.subarray(0, 4).toString(), "%PDF"); fs.writeFileSync(path.join(DIR, "bozza.pdf"), pdf0.d); ok("PDF (Entwurf) erzeugt");
+assert.equal((await v("POST", `/preventivi/${pid}/stato`, { azione: "richiedi_approvazione" })).status, 200);
+assert.equal((await v("POST", `/preventivi/${pid}/stato`, { azione: "approva" })).status, 200); ok("Angebot freigegeben");
+const inv = await v("POST", `/preventivi/${pid}/invia`, { a: "mario@test-logistica.it", messaggio: "In allegato il preventivo." }); assert.ok(inv.d.locale); ok("E-Mail mit PDF erstellt (lokal als Datei)");
+fs.writeFileSync(path.join(DIR, "approvato.pdf"), (await v("GET", `/preventivi/${pid}/pdf`)).d);
+const wa = await v("POST", `/preventivi/${pid}/whatsapp`, { numero: "+39 333 0000000" }); assert.match(wa.d.url, /^https:\/\/wa\.me\/393330000000\?text=/); ok("WhatsApp-Link");
+p = (await v("GET", "/preventivi/" + pid)).d.preventivo; assert.equal(p.stato, "inviato"); const t = p.link_pubblico.split("t=")[1];
+const pub = await anon("GET", "/pubblico/preventivo?t=" + t); assert.equal(pub.status, 200); assert.equal(pub.d.totale, 1899.97); assert.equal(pub.d.note_interne, undefined); ok("Öffentliche Ansicht ohne interne Notizen");
+assert.equal((await anon("GET", "/pubblico/preventivo?t=falsch-falsch-falsch-falsch")).status, 404);
+assert.equal((await anon("POST", "/pubblico/preventivo/risposta", { t, azione: "accetta", nome: "Mario Prova" })).status, 422);
+assert.equal((await anon("POST", "/pubblico/preventivo/risposta", { t, azione: "accetta", nome: "Mario Prova", conferma: true })).status, 200); ok("Digitale Annahme durch den Kunden");
+assert.equal((await anon("POST", "/pubblico/preventivo/risposta", { t, azione: "rifiuta", nome: "X" })).status, 409); ok("Annahme nur einmal möglich");
+const not = (await v("GET", "/notifiche")).d; assert.ok(not.notifiche.some((n) => n.tipo === "risposta")); ok("Benachrichtigung über Annahme");
+const dup = await v("POST", `/preventivi/${pid}/duplica`); assert.match((await v("GET", "/preventivi/" + dup.d.id)).d.preventivo.numero, /-0002$/); ok("Angebot dupliziert (fortlaufende Nummer)");
+
+// 5b Allgemeine Kontaktanfrage (ohne Telefon) landet im Anfragezentrum
+const tok2 = await (await prev(new Request(ORIGINE + "/api/preventivo"), {})).json();
+await new Promise((r) => setTimeout(r, 3100));
+const fk = new FormData();
+for (const [k, val] of Object.entries({ token: tok2.token, tipo_richiesta: "contatto", referente: "Anna Test", email: "anna@example.it", note: "Informazioni sulla nuova sede di Catania", sede: "catania", privacy: "1", lingua: "de" })) fk.append(k, val);
+const kr = await prev(new Request(ORIGINE + "/api/preventivo", { method: "POST", body: fk, headers: { accept: "application/json" } }), { ip: "10.1.1.2" });
+assert.equal(kr.status, 200); assert.ok((await v("GET", "/richieste?tipo=contatto")).d.richieste.some((r) => r.nome === "Anna Test")); ok("Kontaktformular → Anfragezentrum (Typ Kontakt)");
+
+// 6 Kunden-Export, Protokoll, Übersicht
+const csv = await v("GET", "/clienti/esporta"); assert.ok(csv.d.toString().includes("Test Logistica Srl")); ok("Kunden-Export (CSV)");
+const reg = (await v("GET", "/registro")).d; assert.ok(reg.voci.length > 10); ok("Änderungsprotokoll schreibt mit (" + reg.voci.length + " Einträge)");
+const pan = (await v("GET", "/panoramica")).d; assert.ok(pan); ok("Übersicht lädt");
+assert.equal((await v("POST", "/auth/logout")).status, 200); assert.equal((await v("GET", "/clienti")).status, 401); ok("Abmelden beendet die Sitzung");
+
+// 7 Datensicherung und Wiederherstellung
+const { eseguiBackup } = await import("../netlify/server/backup.mjs");
+const bk = await eseguiBackup(); assert.ok(bk.byte > 500); ok(`Sicherung erstellt (${bk.righe.preventivi} Angebote, ${bk.righe.clienti} Kunden)`);
+const { q: qq } = await import("../netlify/server/db.mjs");
+await qq("DELETE FROM comunicazioni"); await qq("UPDATE clienti SET ragione_sociale = 'KAPUTT'");
+const { ripristina } = await import("../netlify/server/backup.mjs");
+const zlib = await import("node:zlib");
+await ripristina(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(DIR, "archivio", bk.chiave))).toString()));
+assert.ok((await qq("SELECT count(*)::int AS n FROM comunicazioni"))[0].n > 0);
+assert.equal((await qq("SELECT ragione_sociale FROM clienti ORDER BY id LIMIT 1"))[0].ragione_sociale, "Test Logistica Srl"); ok("Wiederherstellung aus der Sicherung");
+const nuovo = await qq("INSERT INTO clienti (nome) VALUES ('Nach Wiederherstellung') RETURNING id"); assert.ok(nuovo[0].id > 1); ok("Zähler nach Wiederherstellung korrekt");
+
+console.log(`\n${passati} Prüfungen bestanden.`);
+await db.stop(); process.exit(0);

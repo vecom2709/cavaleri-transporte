@@ -803,6 +803,27 @@ def sedi_strip(cx, c):
                     f'<span class="link">{e(cx.g["nav"]["magazzini"])}{ic("freccia")}</span></span></a>' for i, s_ in enumerate(cx.g["sedi"]))
     return f'<section class="sec-tight"><div class="wrap">{head_section("", c["sedi_titolo"], c["sedi_testo"])}<div class="grid g2">{items}</div></div></section>'
 
+CONTATTO_FORM = {
+    "it": {"eyebrow": "Scriveteci", "titolo": "Una domanda? Scriveteci.", "testo": "Per informazioni generali, collaborazioni o richieste alla sede di Caltanissetta o Catania. Rispondiamo il prima possibile.",
+           "preventivo_nota": "Le serve un'offerta per un trasporto o un servizio di magazzino?", "preventivo_link": "Usi la richiesta di preventivo.",
+           "nome": "Nome e cognome", "azienda": "Azienda (facoltativo)", "email": "E-mail", "telefono": "Telefono (facoltativo)", "sede": "Sede", "messaggio": "Messaggio",
+           "sedi": {"caltanissetta": "Caltanissetta – sede principale", "catania": "Catania – nuova sede", "indifferente": "Indifferente"},
+           "privacy": "Ho letto l'informativa e acconsento al trattamento dei dati per rispondere alla mia richiesta.", "privacy_link": "Informativa privacy", "invia": "Invia messaggio",
+           "ok": "Grazie! Il messaggio è stato inviato. Numero di riferimento:", "ko": "Invio non riuscito. Riprovi o ci chiami."},
+    "de": {"eyebrow": "Schreiben Sie uns", "titolo": "Eine Frage? Schreiben Sie uns.", "testo": "Für allgemeine Informationen, Zusammenarbeit oder Anliegen an den Standort Caltanissetta oder Catania. Wir antworten so schnell wie möglich.",
+           "preventivo_nota": "Sie brauchen ein Angebot für einen Transport oder eine Lagerleistung?", "preventivo_link": "Nutzen Sie die Angebotsanfrage.",
+           "nome": "Vor- und Nachname", "azienda": "Firma (optional)", "email": "E-Mail", "telefono": "Telefon (optional)", "sede": "Standort", "messaggio": "Nachricht",
+           "sedi": {"caltanissetta": "Caltanissetta – Hauptsitz", "catania": "Catania – neuer Standort", "indifferente": "Egal"},
+           "privacy": "Ich habe die Datenschutzerklärung gelesen und willige in die Verarbeitung meiner Daten zur Beantwortung meiner Anfrage ein.", "privacy_link": "Datenschutzerklärung", "invia": "Nachricht senden",
+           "ok": "Vielen Dank! Ihre Nachricht wurde gesendet. Referenznummer:", "ko": "Senden fehlgeschlagen. Bitte erneut versuchen oder anrufen."},
+    "en": {"eyebrow": "Write to us", "titolo": "A question? Write to us.", "testo": "For general information, partnerships or enquiries for our Caltanissetta or Catania site. We reply as soon as possible.",
+           "preventivo_nota": "Need a quote for a transport or warehousing service?", "preventivo_link": "Use the quote request.",
+           "nome": "Full name", "azienda": "Company (optional)", "email": "Email", "telefono": "Phone (optional)", "sede": "Site", "messaggio": "Message",
+           "sedi": {"caltanissetta": "Caltanissetta – head office", "catania": "Catania – new site", "indifferente": "Either"},
+           "privacy": "I have read the privacy notice and consent to the processing of my data to answer my enquiry.", "privacy_link": "Privacy notice", "invia": "Send message",
+           "ok": "Thank you! Your message has been sent. Reference number:", "ko": "Sending failed. Please try again or call us."},
+}
+
 def p_contatti(cx):
     c = content("contatti", cx.lang); g = cx.g; d_ = g["dati"]; tr = [(g["nav"]["contatti"], cx.u("contatti"))]
     tels = " / ".join(f'<a href="{tel_href(t)}">{e(t)}</a>' for t in d_["telefoni"])
@@ -832,11 +853,33 @@ def p_contatti(cx):
                    f'<h3 style="margin-top:10px">{e(p["nome"])}</h3><p>{e(p["ruolo"])}</p><div class="cnt"><a href="{tel_href(p["tel"])}">{ic("tel")}{e(p["tel"])}</a>'
                    f'<a href="mailto:{e(p["email"])}">{ic("mail")}{e(p["email"])}</a></div></div></article>')
     soc = "".join(f'<a href="{e(g["social"][k])}" rel="noopener" target="_blank">{ic(k)}{k.capitalize()}</a>' for k in ("facebook", "instagram", "youtube") if g["social"].get(k))
+    # Allgemeine Kontaktanfrage -> Anfragezentrum im Business Center (Typ "contatto")
+    K = CONTATTO_FORM[cx.lang]; R_ = '<span class="req" aria-hidden="true">*</span>'
+    def kf(name, label, typ="text", req=False, auto="", full=False):
+        inp = (f'<textarea id="k-{name}" name="{name}" maxlength="3000"{" required" if req else ""}></textarea>' if typ == "textarea"
+               else f'<input id="k-{name}" name="{name}" type="{typ}"{" required" if req else ""}{f" autocomplete=\"{auto}\"" if auto else ""}>')
+        return f'<div class="fld{" full" if full else ""}"><label for="k-{name}">{e(label)}{R_ if req else ""}</label>{inp}<span class="err" aria-live="polite"></span></div>'
+    sedi_opt = "".join(f'<option value="{v}">{e(K["sedi"][v])}</option>' for v in ("caltanissetta", "catania", "indifferente"))
+    kform = (f'<form class="wz-card kform" data-contatto action="/api/preventivo" method="post" enctype="multipart/form-data" novalidate data-ok="{e(K["ok"])}" data-ko="{e(K["ko"])}">'
+             f'<div class="wz-body"><div class="fgrid">{kf("referente", K["nome"], req=True, auto="name")}{kf("ragione_sociale", K["azienda"], auto="organization")}'
+             f'{kf("email", K["email"], "email", True, "email")}{kf("telefono", K["telefono"], "tel", auto="tel")}'
+             f'<div class="fld full"><label for="k-sede">{e(K["sede"])}</label><select id="k-sede" name="sede">{sedi_opt}</select></div>'
+             f'{kf("note", K["messaggio"], "textarea", True, full=True)}</div>'
+             f'<div class="fld" style="margin-top:18px"><label class="consent"><input type="checkbox" name="privacy" value="1" required><span>{e(K["privacy"])} '
+             f'<a href="{cx.u("privacy")}" target="_blank">{e(K["privacy_link"])}</a>{R_}</span></label><span class="err" aria-live="polite"></span></div>'
+             f'<div class="hp" aria-hidden="true"><label>Sito web<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>'
+             f'<input type="hidden" name="tipo_richiesta" value="contatto"><input type="hidden" name="lingua" value="{cx.lang}"><input type="hidden" name="token" value="">'
+             f'<p class="kform-esito" role="status" aria-live="polite" hidden></p>'
+             f'<button class="btn" type="submit" style="margin-top:18px">{e(K["invia"])}{ic("freccia")}</button></div></form>')
+    contatto_sec = (f'<section class="sec" id="scrivici"><div class="wrap split"><div data-reveal><p class="eyebrow">{e(K["eyebrow"])}</p><h2>{e(K["titolo"])}</h2>'
+                    f'<p class="lead" style="margin:16px 0 18px">{e(K["testo"])}</p><p>{e(K["preventivo_nota"])} <a href="{cx.u("preventivo")}">{e(K["preventivo_link"])}</a></p></div>'
+                    f'<div data-reveal="2">{kform}</div></div></section>')
     body = (page_head(cx, c["hero"], tr) +
             f'<section class="sec"><div class="wrap">{hq}</div></section>'
             + sedi_strip(cx, c) +
             f'<section class="sec sec-alt"><div class="wrap">{head_section("", c["reparti_titolo"])}<div class="grid g4">{people}</div></div></section>'
-            f'<section class="sec"><div class="wrap split"><div data-reveal><h2>{e(c["form"]["titolo"])}</h2><p class="lead" style="margin:16px 0 24px">{e(c["form"]["testo"])}</p>'
+            + contatto_sec +
+            f'<section class="sec sec-alt"><div class="wrap split"><div data-reveal><h2>{e(c["form"]["titolo"])}</h2><p class="lead" style="margin:16px 0 24px">{e(c["form"]["testo"])}</p>'
             f'<a class="btn btn-quote" href="{cx.u("preventivo")}">{e(c["form"]["bottone"])}{ic("freccia")}</a></div>'
             f'<div data-reveal="2"><h2 style="font-size:1.5rem;margin-bottom:16px">{e(c["social_titolo"])}</h2><div class="soc">{soc}</div></div></div></section>')
     return layout(cx, "contatti", "contatti/", c["seo"]["titolo"], c["seo"]["descrizione"], body, og_img="contatti-flotta", jsonld=[bc_ld(cx, tr)])
@@ -985,6 +1028,21 @@ def main():
             open(os.path.join(D, "admin", "config.yml"), "w", encoding="utf-8").write(json.dumps(cfg, ensure_ascii=False, indent=1))
         except ImportError:
             print("Hinweis: PyYAML fehlt – admin/config.yml wird unverändert ausgeliefert")
+    # Business Center (/gestione/) und öffentliche Angebotsseite (/offerta/): statische Dateien, Schrift und Version einsetzen
+    versione = hashlib.sha256(b"".join(open(os.path.join(dp, f), "rb").read() for sub in ("gestione", "offerta")
+                                          for dp, _, fs in sorted(os.walk(os.path.join(SRC, sub))) for f in sorted(fs))).hexdigest()[:10]
+    for sub in ("gestione", "offerta"):
+        if not os.path.isdir(os.path.join(SRC, sub)): continue
+        for dp, _, fs in os.walk(os.path.join(SRC, sub)):
+            for f_ in fs:
+                src_f = os.path.join(dp, f_); dst_f = os.path.join(D, os.path.relpath(src_f, SRC)); os.makedirs(os.path.dirname(dst_f), exist_ok=True)
+                if f_.endswith((".css", ".html")):
+                    txt = open(src_f, encoding="utf-8").read()
+                    txt = (txt.replace("__FONT_LATIN__", fonts["latin"][0]).replace("__FONT_LATINEXT__", fonts["latin-ext"][0])
+                              .replace("__RANGE_LATIN__", fonts["latin"][1]).replace("__RANGE_LATINEXT__", fonts["latin-ext"][1]).replace("__VERSIONE__", versione))
+                    open(dst_f, "w", encoding="utf-8").write(minify_css(txt) if f_.endswith(".css") else txt)
+                else:
+                    shutil.copyfile(src_f, dst_f)
     if os.path.isdir(os.path.join(S, "uploads")):
         for root_, _, fs in os.walk(os.path.join(S, "uploads")):
             for f_ in fs:

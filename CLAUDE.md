@@ -32,3 +32,10 @@ Ziel-Domain www.cavaleri.it. Diese Fassung liegt im Git-Zweig `v2`; die Vorgäng
 
 ## Stand 19.12.2026
 Alle Seiten in drei Sprachen gebaut und geprüft (Screenshots, Formular Ende-zu-Ende, Verwaltung lädt). Offen: siehe `docs/OFFENE-PUNKTE.md`, Netlify-Einrichtung siehe `docs/INSTALLATION.md`.
+
+## Business Center (/gestione/)
+- Server: `netlify/functions/api.mjs` (Router `/api/v1/*`), Logik in `netlify/server/` (db, sicurezza, accesso, http, archivio, posta, pdf, backup, rotte/*). Datenbank: Netlify Database, Migrationen in `netlify/database/migrations/` – **angewendete Migrationen nie ändern**, nur neue anhängen.
+- Oberfläche: `src/gestione/` (Preact + htm ohne Build, Texte IT/DE/EN in `js/i18n.js`), öffentliche Angebotsseite `src/offerta/`. `tools/build.py` kopiert beides nach `dist/`.
+- Lokal: `node tools/dev.mjs` (eigene Datenbank in `_dati_locali/`, nichts wird verschickt), Erstzugang `node tools/gestione-invito.mjs http://localhost:8090 <email> "<Name>"`.
+- Tests: `node tests/api.test.mjs` (muss grün sein vor jedem Deploy).
+- Handbuch für Cavaleri: `docs/MANUALE-BUSINESS-CENTER.md`; Plan und Stand: `docs/BUSINESS-PLAN.md`.

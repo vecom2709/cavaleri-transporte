@@ -809,3 +809,11 @@ html.nav-open{overflow:hidden}
 .flow4 .flow::before{left:12.5%;right:12.5%}
 @media (max-width:620px){.rs-inset{display:none}}
 @media (max-width:520px){.rs-btn .chip-new{display:none}}
+
+/* Allgemeine Kontaktanfrage */
+.kform .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kform .fld.full{grid-column:1/-1}
+.kform-esito{margin:16px 0 0;padding:14px 16px;border-radius:var(--r-m);font-weight:600}
+.kform-esito.ok{background:#e8f4ee;color:var(--green);border:1px solid #bfdfcd}
+.kform-esito.ko{background:#fdecef;color:var(--red);border:1px solid #f0c4cc}
+@media (max-width:620px){.kform .fgrid{grid-template-columns:1fr}}
