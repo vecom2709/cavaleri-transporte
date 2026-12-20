@@ -22,14 +22,20 @@ process.env.CAV_SETUP ||= segreto("setup");
 process.env.FORM_SECRET ||= segreto("form");
 process.env.CAV_ARCHIVIO_LOCALE = path.join(DATI, "archivio");
 process.env.CAV_POSTA_LOCALE = path.join(DATI, "posta");
+process.env.CAV_EXPORT_TOKEN ||= segreto("export");
+process.env.CAV_EXPORT_URL = `http://localhost:${PORT}`;
+process.env.CAV_BUILD_LOCALE = "1";                       // Veröffentlichen baut lokal neu (tools/pubblica-locale.mjs)
+process.env.CAV_URL_ANTEPRIMA = `http://localhost:${PORT + 1}/`;
+process.env.CAV_DATI_LOCALI = DATI;
 
 const api = (await import("../netlify/functions/api.mjs")).default;
 const preventivo = (await import("../netlify/functions/preventivo.mjs")).default;
-const DIST = path.join(ROOT, "dist");
+const media = (await import("../netlify/functions/media.mjs")).default;
+const DIST = path.join(ROOT, "dist"), DIST_ANTEPRIMA = path.join(ROOT, "dist-anteprima");
 const TIPI = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml",
   ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".ico": "image/x-icon", ".pdf": "application/pdf", ".mp4": "video/mp4", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
 
-function statico(url, res) {
+function statico(url, res, DIST) {
   let p = decodeURIComponent(url.pathname);
   if (p.includes("..")) { res.writeHead(400).end(); return; }
   let f = path.join(DIST, p);
@@ -44,18 +50,24 @@ function statico(url, res) {
   fs.createReadStream(f).pipe(res);
 }
 
-http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://localhost:${PORT}`);
+const STOP = segreto("stop");
+const gestore = (radice, porta) => async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${porta}`);
+  // sauberes Beenden von außen (z. B. vor einer Aktualisierung): POST /__stop mit Kopf x-cav-stop = Inhalt der Datei "stop" im Datenordner
+  if (url.pathname === "/__stop" && req.method === "POST" && req.headers["x-cav-stop"] === STOP) { res.writeHead(200).end("ok"); setTimeout(ferma, 100); return; }
   try {
-    const fn = url.pathname.startsWith("/api/v1/") ? api : url.pathname === "/api/preventivo" ? preventivo : null;
-    if (!fn) { if (url.pathname === "/__forms.html" && req.method === "POST") { res.writeHead(404).end(); return; } return statico(url, res); }
+    const fn = url.pathname.startsWith("/api/v1/") ? api : url.pathname === "/api/preventivo" ? preventivo : url.pathname.startsWith("/m/") ? media : null;
+    if (!fn) { if (url.pathname === "/__forms.html" && req.method === "POST") { res.writeHead(404).end(); return; } return statico(url, res, radice); }
     const chunks = []; for await (const c of req) chunks.push(c);
     const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks);
     const r = await fn(new Request(url, { method: req.method, headers: req.headers, body }), { ip: req.socket.remoteAddress });
     const h = {}; r.headers.forEach((v, k) => { h[k] = k === "set-cookie" && h[k] ? [].concat(h[k], v) : v; });
     res.writeHead(r.status, h); res.end(Buffer.from(await r.arrayBuffer()));
   } catch (e) { console.error(e); res.writeHead(500).end("Fehler"); }
-}).listen(PORT, () => console.log(`Vorschau: http://localhost:${PORT}  ·  Business Center: http://localhost:${PORT}/gestione/`));
+};
+http.createServer(gestore(DIST, PORT)).listen(PORT, () => console.log(`Vorschau: http://localhost:${PORT}  ·  Business Center: http://localhost:${PORT}/gestione/`));
+// Vorschau der Entwürfe (wird über «Anteprima» im Business Center gebaut)
+http.createServer(gestore(DIST_ANTEPRIMA, PORT + 1)).listen(PORT + 1, () => console.log(`Entwurfs-Vorschau: http://localhost:${PORT + 1}`));
 const ferma = async () => { try { await db.stop(); } catch {} process.exit(0); };
 for (const sig of ["SIGINT", "SIGTERM", "SIGBREAK"]) process.on(sig, ferma);
 console.log("Lokale Daten:", DATI, "· Beenden mit Strg+C");

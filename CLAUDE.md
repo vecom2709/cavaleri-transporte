@@ -39,3 +39,9 @@ Alle Seiten in drei Sprachen gebaut und geprüft (Screenshots, Formular Ende-zu-
 - Lokal: `node tools/dev.mjs` (eigene Datenbank in `~/.cavaleri-gestione-locale/` außerhalb von OneDrive, nichts wird verschickt; mit Strg+C beenden, nicht hart abbrechen), Erstzugang `node tools/gestione-invito.mjs http://localhost:8090 <email> "<Name>"`.
 - Tests: `node tests/api.test.mjs` (muss grün sein vor jedem Deploy).
 - Handbuch für Cavaleri: `docs/MANUALE-BUSINESS-CENTER.md`; Plan und Stand: `docs/BUSINESS-PLAN.md`.
+
+## Website-Inhalte seit Etappe 3 (wichtig)
+- Im Betrieb liegen die Inhalte in der **Datenbank** (Tabelle `contenuti`, mit Versionen). `content/*.json` ist nur noch Ausgangsstand (erste Übernahme) und Rückfall ohne Business Center. Änderungen an `content/*.json` erscheinen online NICHT mehr, sobald `CAV_EXPORT_TOKEN` gesetzt ist – Inhalte im Business Center ändern (oder neue Felder: `admin/config.yml` erweitern → `src/gestione/schema.json` wird beim Build erzeugt, Build-Code mit `.get()` robust halten).
+- Build: `node tools/esporta-contenuti.mjs && python3 tools/build.py` (holt veröffentlichte Inhalte über `/api/v1/interno/esporta`; Vorschau-Zweig `anteprima` holt Entwürfe). Medien der Bibliothek: Namen `m-…`, ausgeliefert über `netlify/functions/media.mjs` unter `/m/`.
+- Decap CMS ist abgeschaltet (`/admin/` → `/gestione/`). `admin/config.yml` bleibt die Feldbeschreibung.
+- Lokale Vorschau: „Veröffentlichen“ baut `dist/` neu, „Anteprima“ baut `dist-anteprima/` (Port 8091). Sauber beenden: POST `/__stop` mit Kopf `x-cav-stop` (Datei `stop` im Datenordner) oder Strg+C.

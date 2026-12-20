@@ -333,7 +333,7 @@ gallery = {
             "descrizione": "An extensive photo gallery of Cavaleri S.r.l. and some of the services carried out by our qualified staff: fleet, transport, boarding, depot, building materials and the new Catania site."},
     "hero": {"eyebrow": "Gallery", "titolo": "Cavaleri in pictures", "testo": "An extensive photo gallery of Cavaleri S.r.l. and some of the services carried out by our qualified staff."},
     "categorie": {"tutti": "All", "catania": "New Catania site", "azienda": "Company", "flotta": "Fleet", "trasporti": "Transport", "marittimo": "Sea transport",
-                  "carico": "Loading and unloading", "legname": "Timber", "edilizia": "Building materials", "deposito": "Depot", "storia": "History", "altre": "Other"},
+                  "carico": "Loading and unloading", "legname": "Timber", "edilizia": "Building materials", "deposito": "Depot", "storia": "History", "altre": "Other", "rimorchi": "Trailers", "persone": "Our team", "lavoro": "At work"},
     "immagini": [{"didascalia": d} for d in [
         "The new site in Catania", "Offices and warehouse area at the Catania site",
         "Scania tractor units of the Cavaleri fleet", "Scania tractor units lined up in the yard", "Tractor units in a row, with the “Giovanni” lettering",

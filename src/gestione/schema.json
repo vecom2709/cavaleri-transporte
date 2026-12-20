@@ -1,0 +1,4438 @@
+{
+ "collections": [
+  {
+   "name": "azienda_dati",
+   "label": "Impostazioni generali",
+   "description": "Dati aziendali, contatti, menu, testi comuni e numeri chiave.",
+   "files": [
+    {
+     "name": "generale",
+     "label": "Dati aziendali, contatti e testi comuni",
+     "file": "content/generale.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "Dati aziendali",
+       "name": "dati",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Ragione sociale",
+         "name": "ragione_sociale",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Via",
+         "name": "via",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Zona",
+         "name": "zona",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "CAP",
+         "name": "cap",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Città",
+         "name": "citta",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Provincia",
+         "name": "provincia",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Paese",
+         "name": "paese",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Partita IVA",
+         "name": "piva",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Telefoni",
+         "name": "telefoni",
+         "widget": "list",
+         "field": {
+          "label": "Telefono",
+          "name": "n",
+          "widget": "string"
+         },
+         "i18n": false
+        },
+        {
+         "label": "E-mail",
+         "name": "email",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Latitudine",
+         "name": "lat",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Longitudine",
+         "name": "lng",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Orari",
+         "name": "orari",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Social",
+       "name": "social",
+       "widget": "object",
+       "i18n": false,
+       "fields": [
+        {
+         "label": "Facebook",
+         "name": "facebook",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "label": "Instagram",
+         "name": "instagram",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "label": "YouTube",
+         "name": "youtube",
+         "widget": "string",
+         "required": false
+        }
+       ]
+      },
+      {
+       "label": "Catalogo (PDF)",
+       "name": "catalogo",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "File",
+         "name": "file",
+         "widget": "file",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Pulsante",
+         "name": "bottone",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Referenti",
+       "name": "contatti",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Reparto",
+         "name": "reparto",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Nome",
+         "name": "nome",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Ruolo",
+         "name": "ruolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Telefono",
+         "name": "tel",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "E-mail",
+         "name": "email",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Foto",
+         "name": "foto",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate"
+        }
+       ]
+      },
+      {
+       "label": "Numeri chiave",
+       "name": "kpi",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Inserire solo dati confermati dall'azienda.",
+       "fields": [
+        {
+         "label": "Numero",
+         "name": "numero",
+         "widget": "number",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Formato",
+         "name": "formato",
+         "widget": "select",
+         "options": [
+          "numero",
+          "anno",
+          "h24"
+         ],
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Prefisso (es. circa)",
+         "name": "prefisso",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Suffisso (es. m²)",
+         "name": "suffisso",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Etichetta",
+         "name": "etichetta",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Icona",
+         "name": "icona",
+         "widget": "select",
+         "i18n": "duplicate",
+         "options": [
+          "nave",
+          "italia",
+          "europa",
+          "pin",
+          "calendario",
+          "persone",
+          "magazzino",
+          "piazzale",
+          "scudo",
+          "stretta",
+          "cumulo",
+          "spiga",
+          "riciclo",
+          "camion",
+          "tronchi",
+          "mattoni",
+          "colli",
+          "pallet",
+          "ritiro",
+          "carico",
+          "porto",
+          "approdo",
+          "consegna",
+          "radar",
+          "cuffie",
+          "occhio",
+          "orologio",
+          "euro"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Menu",
+       "name": "nav",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Home",
+         "name": "home",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Azienda",
+         "name": "azienda",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Trasporti",
+         "name": "trasporti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Magazzini & Logistica",
+         "name": "magazzini",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Flotta",
+         "name": "flotta",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Collegamenti marittimi",
+         "name": "marittimo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Ingrosso edilizia",
+         "name": "edilizia",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Partner",
+         "name": "partner",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Gallery",
+         "name": "gallery",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Contatti",
+         "name": "contatti",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Pulsante preventivo",
+       "name": "cta_preventivo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Piè di pagina",
+       "name": "footer",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Privacy",
+         "name": "privacy",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Note legali",
+         "name": "note",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Diritti",
+         "name": "diritti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Crediti",
+         "name": "crediti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Colonna azienda",
+         "name": "col_azienda",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Colonna servizi",
+         "name": "col_servizi",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Colonna contatti",
+         "name": "col_contatti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Colonna social",
+         "name": "col_social",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Riga sedi",
+         "name": "sedi",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Sedi (Caltanissetta, Catania)",
+       "name": "sedi",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Solo dati confermati: nessuna superficie, capacità o indirizzo non verificato.",
+       "fields": [
+        {
+         "label": "ID",
+         "name": "id",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Città",
+         "name": "citta",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Provincia",
+         "name": "provincia",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Latitudine (per la mappa)",
+         "name": "lat",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Longitudine (per la mappa)",
+         "name": "lng",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Nuova sede",
+         "name": "nuova",
+         "widget": "boolean",
+         "required": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Ruolo",
+         "name": "ruolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Zona",
+         "name": "zona",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Punti",
+         "name": "punti",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Punto",
+          "name": "p",
+          "widget": "string"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Descrizione SEO generale",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Descrizione",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pagine",
+   "label": "Pagine",
+   "files": [
+    {
+     "name": "home",
+     "label": "Home",
+     "file": "content/home.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione (immagine grande)",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Riga sopra il titolo",
+         "name": "kicker",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo principale",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Secondo pulsante",
+         "name": "cta_secondaria",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Tre punti di forza",
+       "name": "vantaggi",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Icona",
+         "name": "icona",
+         "widget": "select",
+         "i18n": "duplicate",
+         "options": [
+          "nave",
+          "italia",
+          "europa",
+          "pin",
+          "calendario",
+          "persone",
+          "magazzino",
+          "piazzale",
+          "scudo",
+          "stretta",
+          "cumulo",
+          "spiga",
+          "riciclo",
+          "camion",
+          "tronchi",
+          "mattoni",
+          "colli",
+          "pallet",
+          "ritiro",
+          "carico",
+          "porto",
+          "approdo",
+          "consegna",
+          "radar",
+          "cuffie",
+          "occhio",
+          "orologio",
+          "euro"
+         ]
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Collegamento",
+         "name": "link",
+         "widget": "select",
+         "options": [
+          "trasporti",
+          "marittimo",
+          "flotta",
+          "edilizia",
+          "partner",
+          "contatti"
+         ],
+         "i18n": "duplicate"
+        }
+       ]
+      },
+      {
+       "label": "Nuova sede Catania",
+       "name": "catania",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Secondo testo",
+         "name": "testo2",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Punti",
+         "name": "punti",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "string",
+           "i18n": true
+          }
+         ]
+        },
+        {
+         "label": "Etichetta partner",
+         "name": "partner",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Pulsante pagina",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Pulsante richiesta",
+         "name": "cta",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Foto esterna",
+         "name": "esterno",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Didascalia foto esterna",
+         "name": "didascalia_esterno",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Foto interna",
+         "name": "interno",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Didascalia foto interna",
+         "name": "didascalia_interno",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Etichetta sulla foto",
+         "name": "badge",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Rete delle sedi (mappa)",
+       "name": "rete_sedi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Istruzione",
+         "name": "istruzione",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo sedi",
+         "name": "sedi_titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo servizi",
+         "name": "livelli_titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Servizi della rete",
+         "name": "livelli",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "ID",
+           "name": "id",
+           "widget": "select",
+           "options": [
+            "magazzino",
+            "strada",
+            "mare"
+           ],
+           "i18n": "duplicate"
+          },
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          }
+         ]
+        },
+        {
+         "label": "Nota",
+         "name": "nota",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Azienda",
+       "name": "intro",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Titolo numeri chiave",
+       "name": "kpi_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Collegamenti via mare",
+       "name": "mare",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Cosa trasportiamo",
+       "name": "servizi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Flotta",
+       "name": "flotta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Rete e partner",
+       "name": "rete",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Frase Monier",
+         "name": "monier",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Ingrosso edilizia",
+       "name": "edilizia",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Galleria in home",
+       "name": "gallery",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagini",
+         "name": "immagini",
+         "widget": "list",
+         "i18n": false,
+         "field": {
+          "label": "Immagine",
+          "name": "img",
+          "widget": "image"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "azienda",
+     "label": "Azienda e storia",
+     "file": "content/azienda.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Introduzione",
+       "name": "intro",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Storia",
+       "name": "storia",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Tappe",
+         "name": "voci",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Anno",
+           "name": "anno",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          },
+          {
+           "label": "Immagine",
+           "name": "immagine",
+           "widget": "image",
+           "required": false,
+           "i18n": "duplicate",
+           "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+          },
+          {
+           "label": "Didascalia",
+           "name": "didascalia",
+           "widget": "string",
+           "required": false,
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Direzione",
+       "name": "direzione",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Persone",
+         "name": "persone",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Nome",
+           "name": "nome",
+           "widget": "string",
+           "i18n": "duplicate"
+          },
+          {
+           "label": "Ruolo",
+           "name": "ruolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Foto",
+           "name": "foto",
+           "widget": "image",
+           "i18n": "duplicate"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Punti di forza",
+       "name": "forza",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Voci",
+         "name": "voci",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Sede",
+       "name": "sede",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "magazzini",
+     "label": "Magazzini & Logistica",
+     "file": "content/magazzini.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Introduzione",
+       "name": "intro",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Sedi (testi)",
+       "name": "sedi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Nota contatti Catania",
+         "name": "catania_contatto",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Pulsante richiesta",
+         "name": "preventivo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Pulsante percorso",
+         "name": "percorso",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Servizi logistici",
+       "name": "servizi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Servizi mostrati (ID)",
+         "name": "ids",
+         "widget": "list",
+         "i18n": "duplicate",
+         "field": {
+          "label": "ID",
+          "name": "id",
+          "widget": "select",
+          "options": [
+           "deposito-logistica",
+           "groupage",
+           "distribuzione-pallet",
+           "carico-completo",
+           "materiale-edile",
+           "legname",
+           "inerti",
+           "cereali",
+           "rifiuti"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Come lavoriamo",
+       "name": "processo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Passi",
+         "name": "passi",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Partner",
+       "name": "partner",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Link",
+         "name": "link",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Galleria",
+       "name": "galleria",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagini",
+         "name": "immagini",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Immagine",
+           "name": "img",
+           "widget": "image",
+           "i18n": "duplicate"
+          },
+          {
+           "label": "Didascalia",
+           "name": "didascalia",
+           "widget": "string",
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "marittimo",
+     "label": "Collegamenti marittimi",
+     "file": "content/marittimo.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Introduzione",
+       "name": "intro",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Testi della mappa",
+       "name": "mappa",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Istruzione",
+         "name": "istruzione",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Nota",
+         "name": "nota",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Sede",
+         "name": "sede",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Legenda rotta",
+         "name": "legenda_rotta",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Legenda porto",
+         "name": "legenda_porto",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Legenda Astre",
+         "name": "legenda_astre",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Destinazione",
+         "name": "destinazione",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo destinazione",
+         "name": "destinazione_testo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Mare",
+         "name": "mare_label",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Porti",
+       "name": "porti",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Inserire solo collegamenti confermati. Niente orari o tempi di traversata non confermati.",
+       "fields": [
+        {
+         "label": "ID (senza spazi)",
+         "name": "id",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Nome",
+         "name": "nome",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Regione",
+         "name": "regione",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Mare",
+         "name": "mare",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Latitudine",
+         "name": "lat",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Longitudine",
+         "name": "lng",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Arrivo",
+         "name": "arrivo",
+         "widget": "select",
+         "options": [
+          "nord",
+          "est"
+         ],
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Punti della rotta [lon, lat]",
+         "name": "via",
+         "widget": "list",
+         "i18n": false,
+         "field": {
+          "label": "Punto",
+          "name": "p",
+          "widget": "list",
+          "field": {
+           "label": "Valore",
+           "name": "v",
+           "widget": "number",
+           "value_type": "float"
+          }
+         }
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Piattaforme Astre",
+       "name": "piattaforme",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Nome",
+         "name": "nome",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Luogo",
+         "name": "luogo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Latitudine",
+         "name": "lat",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Longitudine",
+         "name": "lng",
+         "widget": "number",
+         "value_type": "float",
+         "i18n": "duplicate"
+        }
+       ]
+      },
+      {
+       "label": "Come funziona",
+       "name": "processo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Passi",
+         "name": "passi",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Galleria",
+       "name": "galleria",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagini",
+         "name": "immagini",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Immagine",
+           "name": "img",
+           "widget": "image",
+           "i18n": "duplicate"
+          },
+          {
+           "label": "Didascalia",
+           "name": "didascalia",
+           "widget": "string",
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Vantaggi",
+       "name": "vantaggi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Voci",
+         "name": "voci",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "flotta",
+     "label": "Flotta",
+     "file": "content/flotta.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Introduzione",
+       "name": "intro",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Filtro «tutti»",
+       "name": "filtro_tutti",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Categorie di mezzi",
+       "name": "categorie",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Pubblicare solo foto e dati reali della flotta. Niente targhe, portate o modelli non confermati.",
+       "fields": [
+        {
+         "label": "ID",
+         "name": "id",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagini",
+         "name": "immagini",
+         "widget": "list",
+         "i18n": false,
+         "field": {
+          "label": "Immagine",
+          "name": "img",
+          "widget": "image"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Punti",
+       "name": "punti",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Icona",
+         "name": "icona",
+         "widget": "select",
+         "i18n": "duplicate",
+         "options": [
+          "nave",
+          "italia",
+          "europa",
+          "pin",
+          "calendario",
+          "persone",
+          "magazzino",
+          "piazzale",
+          "scudo",
+          "stretta",
+          "cumulo",
+          "spiga",
+          "riciclo",
+          "camion",
+          "tronchi",
+          "mattoni",
+          "colli",
+          "pallet",
+          "ritiro",
+          "carico",
+          "porto",
+          "approdo",
+          "consegna",
+          "radar",
+          "cuffie",
+          "occhio",
+          "orologio",
+          "euro"
+         ]
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "trasporti",
+     "label": "Trasporti e servizi",
+     "file": "content/trasporti.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Introduzione",
+       "name": "intro",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Ambiti",
+       "name": "ambiti",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Icona",
+         "name": "icona",
+         "widget": "select",
+         "i18n": "duplicate",
+         "options": [
+          "nave",
+          "italia",
+          "europa",
+          "pin",
+          "calendario",
+          "persone",
+          "magazzino",
+          "piazzale",
+          "scudo",
+          "stretta",
+          "cumulo",
+          "spiga",
+          "riciclo",
+          "camion",
+          "tronchi",
+          "mattoni",
+          "colli",
+          "pallet",
+          "ritiro",
+          "carico",
+          "porto",
+          "approdo",
+          "consegna",
+          "radar",
+          "cuffie",
+          "occhio",
+          "orologio",
+          "euro"
+         ]
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Titolo servizi",
+       "name": "servizi_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Testo servizi",
+       "name": "servizi_testo",
+       "widget": "text",
+       "i18n": true
+      },
+      {
+       "label": "Servizi (ognuno ha una propria pagina)",
+       "name": "servizi",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "ID / indirizzo pagina",
+         "name": "id",
+         "widget": "string",
+         "i18n": "duplicate",
+         "hint": "Solo lettere minuscole e trattini. Cambiandolo cambia l'indirizzo della pagina."
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        },
+        {
+         "label": "Icona",
+         "name": "icona",
+         "widget": "select",
+         "i18n": "duplicate",
+         "options": [
+          "nave",
+          "italia",
+          "europa",
+          "pin",
+          "calendario",
+          "persone",
+          "magazzino",
+          "piazzale",
+          "scudo",
+          "stretta",
+          "cumulo",
+          "spiga",
+          "riciclo",
+          "camion",
+          "tronchi",
+          "mattoni",
+          "colli",
+          "pallet",
+          "ritiro",
+          "carico",
+          "porto",
+          "approdo",
+          "consegna",
+          "radar",
+          "cuffie",
+          "occhio",
+          "orologio",
+          "euro"
+         ]
+        },
+        {
+         "label": "Breve descrizione",
+         "name": "breve",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        },
+        {
+         "label": "Mezzi impiegati",
+         "name": "mezzi",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Foto collegate",
+         "name": "galleria",
+         "widget": "list",
+         "i18n": false,
+         "field": {
+          "label": "Immagine",
+          "name": "img",
+          "widget": "image"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Garanzie",
+       "name": "garanzie",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Icona",
+         "name": "icona",
+         "widget": "select",
+         "i18n": "duplicate",
+         "options": [
+          "nave",
+          "italia",
+          "europa",
+          "pin",
+          "calendario",
+          "persone",
+          "magazzino",
+          "piazzale",
+          "scudo",
+          "stretta",
+          "cumulo",
+          "spiga",
+          "riciclo",
+          "camion",
+          "tronchi",
+          "mattoni",
+          "colli",
+          "pallet",
+          "ritiro",
+          "carico",
+          "porto",
+          "approdo",
+          "consegna",
+          "radar",
+          "cuffie",
+          "occhio",
+          "orologio",
+          "euro"
+         ]
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "edilizia",
+     "label": "Ingrosso edilizia (catalogo prodotti)",
+     "file": "content/edilizia.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Introduzione",
+       "name": "intro",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Servizi",
+       "name": "servizi",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Icona",
+         "name": "icona",
+         "widget": "select",
+         "i18n": "duplicate",
+         "options": [
+          "nave",
+          "italia",
+          "europa",
+          "pin",
+          "calendario",
+          "persone",
+          "magazzino",
+          "piazzale",
+          "scudo",
+          "stretta",
+          "cumulo",
+          "spiga",
+          "riciclo",
+          "camion",
+          "tronchi",
+          "mattoni",
+          "colli",
+          "pallet",
+          "ritiro",
+          "carico",
+          "porto",
+          "approdo",
+          "consegna",
+          "radar",
+          "cuffie",
+          "occhio",
+          "orologio",
+          "euro"
+         ]
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Titolo catalogo",
+       "name": "catalogo_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Testo catalogo",
+       "name": "catalogo_testo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Nomi dei gruppi",
+       "name": "gruppi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Tutti",
+         "name": "tutti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Laterizi",
+         "name": "laterizi",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Pietre",
+         "name": "pietre",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Leganti",
+         "name": "leganti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Legno",
+         "name": "legno",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Esterni",
+         "name": "esterni",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Prodotti",
+       "name": "prodotti",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Niente prezzi o giacenze sul sito: si richiedono con il modulo.",
+       "fields": [
+        {
+         "label": "ID",
+         "name": "id",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Gruppo",
+         "name": "gruppo",
+         "widget": "select",
+         "options": [
+          "laterizi",
+          "pietre",
+          "leganti",
+          "legno",
+          "esterni"
+         ],
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Articoli",
+         "name": "voci",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Articolo",
+          "name": "v",
+          "widget": "string"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Etichetta articoli",
+       "name": "scheda_voci",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Pulsante scheda",
+       "name": "scheda_richiesta",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Marchi",
+       "name": "marchi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Catalogo PDF",
+       "name": "catalogo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "partner",
+     "label": "Partner e marchi",
+     "file": "content/partner.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Rete",
+       "name": "rete",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Paragrafi",
+         "name": "testi",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Paragrafo",
+          "name": "p",
+          "widget": "text"
+         }
+        },
+        {
+         "label": "Titolo piattaforme",
+         "name": "piattaforme_titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Piattaforme",
+         "name": "piattaforme",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Nome",
+           "name": "nome",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Luogo",
+           "name": "luogo",
+           "widget": "string",
+           "i18n": "duplicate"
+          }
+         ]
+        },
+        {
+         "label": "Logo",
+         "name": "logo",
+         "widget": "image",
+         "i18n": "duplicate"
+        }
+       ]
+      },
+      {
+       "label": "Vantaggi",
+       "name": "vantaggi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Voci",
+         "name": "voci",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Icona",
+           "name": "icona",
+           "widget": "select",
+           "i18n": "duplicate",
+           "options": [
+            "nave",
+            "italia",
+            "europa",
+            "pin",
+            "calendario",
+            "persone",
+            "magazzino",
+            "piazzale",
+            "scudo",
+            "stretta",
+            "cumulo",
+            "spiga",
+            "riciclo",
+            "camion",
+            "tronchi",
+            "mattoni",
+            "colli",
+            "pallet",
+            "ritiro",
+            "carico",
+            "porto",
+            "approdo",
+            "consegna",
+            "radar",
+            "cuffie",
+            "occhio",
+            "orologio",
+            "euro"
+           ]
+          },
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Titolo partner",
+       "name": "partner_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Partner",
+       "name": "partner",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Aggiungere solo partnership confermate dall'azienda.",
+       "fields": [
+        {
+         "label": "ID",
+         "name": "id",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Nome",
+         "name": "nome",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Logo",
+         "name": "logo",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Sito ufficiale",
+         "name": "url",
+         "widget": "string",
+         "required": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Tipo / categoria",
+         "name": "tipo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Visibile sul sito",
+         "name": "visibile",
+         "widget": "boolean",
+         "required": false,
+         "default": true,
+         "i18n": "duplicate"
+        }
+       ]
+      },
+      {
+       "label": "Testi marchi",
+       "name": "marchi",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Link sito",
+         "name": "visita",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Marchi trattati",
+       "name": "elenco_marchi",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "ID",
+         "name": "id",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Nome",
+         "name": "nome",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Logo",
+         "name": "logo",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Sito ufficiale",
+         "name": "url",
+         "widget": "string",
+         "required": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Invito al contatto (fondo pagina)",
+       "name": "cta",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "gallery",
+     "label": "Gallery",
+     "file": "content/gallery.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Nomi delle categorie",
+       "name": "categorie",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Tutti",
+         "name": "tutti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Nuova sede Catania",
+         "name": "catania",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Azienda",
+         "name": "azienda",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Flotta",
+         "name": "flotta",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Trasporti",
+         "name": "trasporti",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Trasporto marittimo",
+         "name": "marittimo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Carico e scarico",
+         "name": "carico",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Legname",
+         "name": "legname",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Materiali edili",
+         "name": "edilizia",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Deposito",
+         "name": "deposito",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Rimorchi e semirimorchi",
+         "name": "rimorchi",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Il nostro team",
+         "name": "persone",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Al lavoro",
+         "name": "lavoro",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Storia",
+         "name": "storia",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Altre",
+         "name": "altre",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Foto",
+       "name": "immagini",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Solo fotografie reali dell'azienda.",
+       "fields": [
+        {
+         "label": "Immagine",
+         "name": "img",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Categorie",
+         "name": "cat",
+         "widget": "select",
+         "multiple": true,
+         "options": [
+          "catania",
+          "azienda",
+          "flotta",
+          "rimorchi",
+          "trasporti",
+          "marittimo",
+          "carico",
+          "legname",
+          "edilizia",
+          "deposito",
+          "persone",
+          "lavoro",
+          "storia",
+          "altre"
+         ],
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Didascalia",
+         "name": "didascalia",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Video",
+       "name": "video",
+       "widget": "list",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "File video (nome in static/media, senza estensione – gestito da Vecom Design)",
+         "name": "src",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Immagine di anteprima",
+         "name": "poster",
+         "widget": "image",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Categorie",
+         "name": "cat",
+         "widget": "select",
+         "multiple": true,
+         "options": [
+          "catania",
+          "azienda",
+          "flotta",
+          "rimorchi",
+          "trasporti",
+          "marittimo",
+          "carico",
+          "legname",
+          "edilizia",
+          "deposito",
+          "persone",
+          "lavoro",
+          "storia",
+          "altre"
+         ],
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Didascalia",
+         "name": "didascalia",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Nota",
+       "name": "nota",
+       "widget": "string",
+       "i18n": true
+      }
+     ]
+    },
+    {
+     "name": "contatti",
+     "label": "Contatti",
+     "file": "content/contatti.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate",
+         "hint": "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."
+        }
+       ]
+      },
+      {
+       "label": "Titolo sede",
+       "name": "sede_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Titolo referenti",
+       "name": "reparti_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Titolo sedi",
+       "name": "sedi_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Testo sedi",
+       "name": "sedi_testo",
+       "widget": "text",
+       "i18n": true
+      },
+      {
+       "label": "Mappa",
+       "name": "mappa",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo consenso",
+         "name": "consenso",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Pulsante",
+         "name": "bottone",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Google",
+         "name": "google",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Apple",
+         "name": "apple",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Waze",
+         "name": "waze",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Titolo social",
+       "name": "social_titolo",
+       "widget": "string",
+       "i18n": true
+      },
+      {
+       "label": "Rimando al modulo",
+       "name": "form",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Pulsante",
+         "name": "bottone",
+         "widget": "string",
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "legale",
+     "label": "Privacy e note legali",
+     "file": "content/legale.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "Privacy policy",
+       "name": "privacy",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione SEO",
+         "name": "seo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Aggiornamento",
+         "name": "aggiornata",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Sezioni",
+         "name": "sezioni",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Sezione",
+          "name": "s",
+          "widget": "list",
+          "field": {
+           "label": "Titolo / testo",
+           "name": "t",
+           "widget": "text"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "Note legali",
+       "name": "note",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione SEO",
+         "name": "seo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Sezioni",
+         "name": "sezioni",
+         "widget": "list",
+         "i18n": true,
+         "field": {
+          "label": "Sezione",
+          "name": "s",
+          "widget": "list",
+          "field": {
+           "label": "Titolo / testo",
+           "name": "t",
+           "widget": "text"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aggiuntivi",
+   "label": "Notizie e pagine aggiuntive",
+   "description": "Notizie dell'azienda e pagine nuove (es. una pagina per un servizio o un evento).",
+   "files": [
+    {
+     "name": "notizie",
+     "label": "Notizie",
+     "file": "content/notizie.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "SEO (Google)",
+       "name": "seo",
+       "widget": "object",
+       "collapsed": true,
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Titolo pagina (max 65 caratteri)",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Descrizione (max 160 caratteri)",
+         "name": "descrizione",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Intestazione",
+       "name": "hero",
+       "widget": "object",
+       "i18n": true,
+       "fields": [
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        }
+       ]
+      },
+      {
+       "label": "Articoli",
+       "name": "articoli",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Solo notizie vere e confermate dall'azienda. Testo: righe vuote separano i paragrafi; link con [testo](https://…).",
+       "fields": [
+        {
+         "label": "Indirizzo (slug)",
+         "name": "slug",
+         "widget": "string",
+         "i18n": "duplicate",
+         "hint": "Solo lettere minuscole, numeri e trattini, es. nuova-sede-catania."
+        },
+        {
+         "label": "Data (AAAA-MM-GG)",
+         "name": "data",
+         "widget": "string",
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Pubblicata",
+         "name": "pubblicata",
+         "widget": "boolean",
+         "required": false,
+         "default": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Riassunto",
+         "name": "riassunto",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Testo",
+         "name": "testo",
+         "widget": "text",
+         "i18n": true
+        },
+        {
+         "label": "Immagine",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Didascalia immagine",
+         "name": "didascalia",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "pagine",
+     "label": "Pagine aggiuntive",
+     "file": "content/pagine.json",
+     "format": "json",
+     "i18n": true,
+     "fields": [
+      {
+       "label": "Pagine",
+       "name": "pagine",
+       "widget": "list",
+       "i18n": true,
+       "hint": "Ogni pagina appare all'indirizzo /slug/ (IT) e /de/slug/, /en/slug/.",
+       "fields": [
+        {
+         "label": "Indirizzo (slug)",
+         "name": "slug",
+         "widget": "string",
+         "i18n": "duplicate",
+         "hint": "Solo lettere minuscole, numeri e trattini. Non usare indirizzi già esistenti."
+        },
+        {
+         "label": "Pubblicata",
+         "name": "pubblicata",
+         "widget": "boolean",
+         "required": false,
+         "default": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Link nel piè di pagina",
+         "name": "footer",
+         "widget": "boolean",
+         "required": false,
+         "default": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Titolo nel menu / piè di pagina",
+         "name": "menu",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "SEO (Google)",
+         "name": "seo",
+         "widget": "object",
+         "collapsed": true,
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Titolo pagina (max 65 caratteri)",
+           "name": "titolo",
+           "widget": "string",
+           "i18n": true
+          },
+          {
+           "label": "Descrizione (max 160 caratteri)",
+           "name": "descrizione",
+           "widget": "text",
+           "i18n": true
+          }
+         ]
+        },
+        {
+         "label": "Sopratitolo",
+         "name": "eyebrow",
+         "widget": "string",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Titolo",
+         "name": "titolo",
+         "widget": "string",
+         "i18n": true
+        },
+        {
+         "label": "Introduzione",
+         "name": "intro",
+         "widget": "text",
+         "required": false,
+         "i18n": true
+        },
+        {
+         "label": "Immagine principale",
+         "name": "immagine",
+         "widget": "image",
+         "required": false,
+         "i18n": "duplicate"
+        },
+        {
+         "label": "Sezioni",
+         "name": "sezioni",
+         "widget": "list",
+         "i18n": true,
+         "fields": [
+          {
+           "label": "Titolo",
+           "name": "titolo",
+           "widget": "string",
+           "required": false,
+           "i18n": true
+          },
+          {
+           "label": "Testo",
+           "name": "testo",
+           "widget": "text",
+           "i18n": true
+          },
+          {
+           "label": "Immagine",
+           "name": "immagine",
+           "widget": "image",
+           "required": false,
+           "i18n": "duplicate"
+          }
+         ]
+        },
+        {
+         "label": "Mostra invito a richiedere un preventivo",
+         "name": "cta",
+         "widget": "boolean",
+         "required": false,
+         "default": true,
+         "i18n": "duplicate"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 # Cavaleri S.r.l. – Website 2.0 (Netlify)
 [build]
-  command = "python3 tools/build.py"
+  # Business Center: veröffentlichte Inhalte holen (ohne CAV_EXPORT_TOKEN: Dateien aus content/), dann bauen
+  command = "node tools/esporta-contenuti.mjs && python3 tools/build.py"
   publish = "dist"
   functions = "netlify/functions"
 
@@ -10,6 +11,18 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# ---- Decap CMS abgeschaltet: Inhalte werden im Business Center gepflegt ----
+[[redirects]]
+  from = "/admin/*"
+  to = "/gestione/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/admin"
+  to = "/gestione/"
+  status = 301
+  force = true
 
 # ---- Weiterleitungen der bisherigen Adressen (www.cavaleri.it) ----
 [[redirects]]

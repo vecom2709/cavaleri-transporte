@@ -1,0 +1,38 @@
+{
+ "it": {
+  "seo": {
+   "titolo": "Notizie – Cavaleri S.r.l.",
+   "descrizione": "Novità e comunicazioni di Cavaleri S.r.l., trasporti e logistica in Sicilia."
+  },
+  "hero": {
+   "eyebrow": "Notizie",
+   "titolo": "Notizie",
+   "testo": "Novità dall'azienda."
+  },
+  "articoli": []
+ },
+ "de": {
+  "seo": {
+   "titolo": "Neuigkeiten – Cavaleri S.r.l.",
+   "descrizione": "Neuigkeiten und Mitteilungen der Cavaleri S.r.l., Transport und Logistik auf Sizilien."
+  },
+  "hero": {
+   "eyebrow": "Neuigkeiten",
+   "titolo": "Neuigkeiten",
+   "testo": "Neues aus dem Unternehmen."
+  },
+  "articoli": []
+ },
+ "en": {
+  "seo": {
+   "titolo": "News – Cavaleri S.r.l.",
+   "descrizione": "News and announcements from Cavaleri S.r.l., transport and logistics in Sicily."
+  },
+  "hero": {
+   "eyebrow": "News",
+   "titolo": "News",
+   "testo": "News from the company."
+  },
+  "articoli": []
+ }
+}

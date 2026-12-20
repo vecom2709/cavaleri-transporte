@@ -11,6 +11,9 @@ import copy, datetime, hashlib, html, json, math, os, re, shutil, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C, S, SRC, D = (os.path.join(R, x) for x in ("content", "static", "src", "dist"))
+# Business Center: Inhalte können aus einem anderen Ordner kommen (Export), Ausgabe für die Entwurfs-Vorschau getrennt
+if os.environ.get("CAV_CONTENT"): C = os.path.abspath(os.environ["CAV_CONTENT"])
+if os.environ.get("CAV_DIST"): D = os.path.join(R, os.environ["CAV_DIST"])
 LANGS = ["it", "de", "en"]
 PRE = {"it": "", "de": "/de", "en": "/en"}
 LOCALE = {"it": "it_IT", "de": "de_DE", "en": "en_GB"}
@@ -33,7 +36,9 @@ def merge(base, over):
         return over if over else base
     return base if over in (None, "") else over
 
-RAW = {n[:-5]: json.load(open(os.path.join(C, n), encoding="utf-8")) for n in os.listdir(C) if n.endswith(".json")}
+RAW = {n[:-5]: json.load(open(os.path.join(C, n), encoding="utf-8")) for n in os.listdir(C) if n.endswith(".json") and not n.startswith("_")}
+# Medien aus der Bibliothek des Business Centers (Namen mit Präfix m-), ausgeliefert unter /m/
+CMS = json.load(open(os.path.join(C, "_media.json"), encoding="utf-8")) if os.path.exists(os.path.join(C, "_media.json")) else {}
 def content(name, lang):
     r = RAW[name]
     return merge(r["it"], r.get(lang, {})) if lang != "it" else r["it"]
@@ -82,6 +87,7 @@ def upload_variants(path):
     return out
 
 def img_url(name, b, ext):
+    if name in CMS: return CMS[name]["urls"].get(f"{b}{ext}", "")
     if name.startswith("/"):
         v = upload_variants(name); return v["urls"][(b, ext)] if v else name
     return publish(os.path.join(S, "img", f"{name}-{b}{ext}"), f"img/{name}-{b}{ext}")
@@ -89,15 +95,16 @@ def img_url(name, b, ext):
 def meta(name):
     if not name: return None
     if name.startswith("/"): return upload_variants(name)
+    if name in CMS: return CMS[name] if CMS[name].get("w") else None
     m = MAN.get(name)
     if not m: return None
     da = [b for b in m["breiten"] if os.path.exists(os.path.join(S, "img", f"{name}-{b}.jpg"))]
     return {**m, "breiten": da} if da else None
 
 def srcset(name, ext, m, maxw=None):
-    exts = (".webp", ".jpg") if name.startswith("/") else (".avif", ".webp", ".jpg")
+    exts = (".webp", ".jpg") if name.startswith("/") or name in CMS else (".avif", ".webp", ".jpg")
     if ext not in exts: return ""
-    ok = lambda b: name.startswith("/") or os.path.exists(os.path.join(S, "img", f"{name}-{b}{ext}"))
+    ok = lambda b: name.startswith("/") or name in CMS or os.path.exists(os.path.join(S, "img", f"{name}-{b}{ext}"))
     return ", ".join(f"{img_url(name, b, ext)} {b}w" for b in m["breiten"] if (not maxw or b <= maxw or b == m["breiten"][0]) and ok(b))
 
 class Ctx:
@@ -129,7 +136,7 @@ class Ctx:
         big = max([b for b in m["breiten"] if b <= 2400] or m["breiten"])
         a = f'href="{img_url(name, big, ".jpg")}" data-lb data-caption="{e(caption)}" data-alt="{e(caption)}"'
         a += f' data-jpg="{srcset(name, ".jpg", m)}" data-webp="{srcset(name, ".webp", m)}"'
-        if not name.startswith("/"): a += f' data-avif="{srcset(name, ".avif", m)}"'
+        if not name.startswith("/") and name not in CMS: a += f' data-avif="{srcset(name, ".avif", m)}"'
         if m.get("herkunft") == "visual": a += " data-visual"
         return a
     def og(self, name):
@@ -337,7 +344,7 @@ def sede_url(cx, sid, tipo="logistica"):
     return f'{cx.u("preventivo")}?tipo={tipo}&amp;sede={sid}'
 
 def partner_logos(cx, ids, cls="pl-row"):
-    pt = {p["id"]: p for p in content("partner", cx.lang)["partner"]}
+    pt = {p["id"]: p for p in content("partner", cx.lang)["partner"] if p.get("visibile", True) is not False}
     return (f'<ul class="{cls}">' + "".join(f'<li><a href="{cx.u("partner")}#p-{e(i)}" aria-label="{e(pt[i]["nome"])}">{cx.pic(pt[i]["logo"], pt[i]["nome"], "180px", tag=False)}</a></li>'
                                            for i in ids if i in pt and meta(pt[i]["logo"])) + "</ul>")
 
@@ -456,6 +463,8 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
     ft_serv = "".join(f'<li><a href="{cx.u("trasporti/" + s["id"] + "/")}">{e(s["titolo"])}</a></li>' for s in trasp[:6])
     ft_az = "".join(f'<li><a href="{cx.u(k)}">{e(g["nav"][k])}</a></li>' for k in ["azienda", "magazzini", "flotta", "marittimo", "edilizia", "partner", "gallery"])
     ft_az += f'<li><a href="{cx.u("carriere")}">{e(CARRIERE[cx.lang]["menu"])}</a></li>'
+    if notizie_pubblicate(lang): ft_az += f'<li><a href="{cx.u("notizie/")}">{e(content("notizie", lang)["hero"]["titolo"])}</a></li>'
+    ft_az += "".join(f'<li><a href="{cx.u(pg["slug"] + "/")}">{e(pg.get("menu") or pg["titolo"])}</a></li>' for pg in pagine_pubblicate(lang) if pg.get("footer"))
     soc = "".join(f'<a href="{e(g["social"][k])}" rel="noopener" target="_blank" aria-label="{k.capitalize()}">{ic(k)}</a>' for k in ("facebook", "instagram", "youtube") if g["social"].get(k))
     year = datetime.date.today().year
     i18n = {**{k: v for k, v in cx.ui.items()}, **{"err_" + k: v for k, v in content("preventivo", lang)["errori"].items()},
@@ -761,7 +770,7 @@ def p_partner(cx):
     plat = "".join(f'<div><b>{e(p["nome"])}</b><span>{e(p["luogo"])}</span></div>' for p in rete["piattaforme"])
     cards = "".join(f'<article class="card ptn" id="p-{e(p["id"])}" data-reveal="{i % 3 + 1}"><div class="ptn-logo">{cx.pic(p["logo"], p["nome"], "150px", tag=False)}</div><div><span class="chip">{e(p["tipo"])}</span>'
                     f'<h3>{e(p["nome"])}</h3><p>{e(p["testo"])}</p>' + (f'<a class="link" href="{e(p["url"])}" rel="noopener" target="_blank">{e(pt["marchi"]["visita"])}{ic("esterno")}</a>' if p.get("url") else "") + "</div></article>"
-                    for i, p in enumerate(pt["partner"]))
+                    for i, p in enumerate([x for x in pt["partner"] if x.get("visibile", True) is not False]))
     marchi = "".join(f'<article class="card ptn" data-reveal="{i % 2 + 1}"><div class="ptn-logo">{cx.pic(m["logo"], m["nome"], "150px", tag=False)}</div><div>'
                      f'<h3>{e(m["nome"])}</h3><p>{e(m["testo"])}</p>' + (f'<a class="link" href="{e(m["url"])}" rel="noopener" target="_blank">{e(pt["marchi"]["visita"])}{ic("esterno")}</a>' if m.get("url") else "") + "</div></article>"
                      for i, m in enumerate(pt["elenco_marchi"]))
@@ -779,10 +788,10 @@ def p_gallery(cx):
     gl = content("gallery", cx.lang); g = cx.g; tr = [(g["nav"]["gallery"], cx.u("gallery"))]
     items = [x for x in gl["immagini"] if meta(x["img"])]
     used = {c for x in items for c in x["cat"]} | {c for v in gl["video"] for c in v["cat"]}
-    keys = ["catania", "azienda", "flotta", "trasporti", "marittimo", "carico", "legname", "edilizia", "deposito", "storia", "altre"]
+    keys = ["catania", "azienda", "flotta", "rimorchi", "trasporti", "marittimo", "carico", "legname", "edilizia", "deposito", "persone", "lavoro", "storia", "altre"]
     count = lambda k: sum(1 for x in items if k in x["cat"]) + sum(1 for v in gl["video"] if k in v["cat"])
     bar = f'<button type="button" data-value="*" aria-pressed="true">{e(gl["categorie"]["tutti"])}<span>{len(items) + len(gl["video"])}</span></button>' + "".join(
-        f'<button type="button" data-value="{k}" aria-pressed="false">{e(gl["categorie"][k])}<span>{count(k)}</span></button>' for k in keys if k in used)
+        f'<button type="button" data-value="{k}" aria-pressed="false">{e(gl["categorie"].get(k, k))}<span>{count(k)}</span></button>' for k in keys if k in used)
     vids = ""
     for v in gl["video"]:
         mp4 = os.path.join(S, "media", v["src"] + ".mp4")
@@ -826,6 +835,73 @@ CONTATTO_FORM = {
            "privacy": "I have read the privacy notice and consent to the processing of my data to answer my enquiry.", "privacy_link": "Privacy notice", "invia": "Send message",
            "ok": "Thank you! Your message has been sent. Reference number:", "ko": "Sending failed. Please try again or call us."},
 }
+
+# ---------------------------------------------------------------- Notizie und zusätzliche Seiten (aus dem Business Center)
+RISERVATI = {"azienda", "trasporti", "magazzini-logistica", "flotta", "collegamenti-marittimi", "ingrosso-edilizia", "partner", "gallery", "contatti", "preventivo",
+             "privacy-policy", "note-legali", "lavora-con-noi", "notizie", "de", "en", "gestione", "offerta", "api", "m", "img", "css", "js", "fonts", "media", "marke", "admin", "uploads", "home", "index"}
+SLUG_OK = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+){0,8}$")
+def notizie_pubblicate(lang):
+    if "notizie" not in RAW: return []
+    oggi = datetime.date.today().isoformat()
+    return sorted([a for a in content("notizie", lang).get("articoli", []) if a.get("pubblicata") and SLUG_OK.match(a.get("slug") or "") and (a.get("data") or "") <= oggi and a.get("titolo")],
+                  key=lambda a: a.get("data") or "", reverse=True)
+def pagine_pubblicate(lang):
+    if "pagine" not in RAW: return []
+    return [pg for pg in content("pagine", lang).get("pagine", []) if pg.get("pubblicata") and SLUG_OK.match(pg.get("slug") or "") and pg["slug"] not in RISERVATI and pg.get("titolo")]
+
+def testo_ricco(t):
+    """Absätze (Leerzeile), Zeilenumbrüche, **fett** und [Link](https://…) – alles andere wird als Text ausgegeben."""
+    out = []
+    for par in re.split(r"\n\s*\n", (t or "").strip()):
+        if not par.strip(): continue
+        x = e(par.strip())
+        x = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", x)
+        x = re.sub(r"\[([^\]]{1,120})\]\((https?://[^\s)]{1,300}|/[^\s)]{0,300}|mailto:[^\s)]{1,200}|tel:[0-9+ ]{3,30})\)",
+                   lambda m: f'<a href="{m.group(2)}"' + (' rel="noopener" target="_blank"' if m.group(2).startswith("http") else "") + f'>{m.group(1)}</a>', x)
+        out.append("<p>" + x.replace("\n", "<br>") + "</p>")
+    return '<div class="prose">' + "".join(out) + "</div>"
+
+def data_lunga(d, lang):
+    try: dt = datetime.date.fromisoformat(d)
+    except Exception: return ""
+    mesi = {"it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre", "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
+            "en": "January February March April May June July August September October November December"}[lang].split()
+    return f"{dt.day}. {mesi[dt.month - 1]} {dt.year}" if lang == "de" else f"{mesi[dt.month - 1]} {dt.day}, {dt.year}" if lang == "en" else f"{dt.day} {mesi[dt.month - 1]} {dt.year}"
+
+def p_notizie(cx):
+    n = content("notizie", cx.lang); tr = [(n["hero"]["titolo"], cx.u("notizie/"))]
+    cards = "".join(f'<article class="card news" data-reveal="{i % 3 + 1}">' + (f'<a class="pic r32" href="{cx.u("notizie/" + a["slug"] + "/")}" tabindex="-1">{cx.pic(a["immagine"], a.get("didascalia") or a["titolo"], "(max-width:900px) 100vw, 33vw")}</a>' if a.get("immagine") and meta(a["immagine"]) else "")
+                    + f'<div class="news-body"><time datetime="{e(a["data"])}">{e(data_lunga(a["data"], cx.lang))}</time><h2><a href="{cx.u("notizie/" + a["slug"] + "/")}">{e(a["titolo"])}</a></h2>'
+                    f'<p>{e(a.get("riassunto", ""))}</p></div></article>' for i, a in enumerate(notizie_pubblicate(cx.lang)))
+    body = page_head(cx, n["hero"], tr, image=False, cta=False) + f'<section class="sec"><div class="wrap"><div class="grid g3 news-grid">{cards}</div></div></section>'
+    return layout(cx, "notizie", "notizie/", n["seo"]["titolo"], n["seo"]["descrizione"], body, jsonld=[bc_ld(cx, tr)])
+
+def p_articolo(cx, a):
+    n = content("notizie", cx.lang); tr = [(n["hero"]["titolo"], cx.u("notizie/")), (a["titolo"], cx.u("notizie/" + a["slug"] + "/"))]
+    img = (f'<figure class="art-img">{cx.pic(a["immagine"], a.get("didascalia") or a["titolo"], "(max-width:900px) 100vw, 860px", eager=True)}'
+           + (f'<figcaption>{e(a["didascalia"])}</figcaption>' if a.get("didascalia") else "") + "</figure>") if a.get("immagine") and meta(a["immagine"]) else ""
+    body = (f'<section class="ph ph-plain"><div class="wrap" style="max-width:860px">{crumbs(cx, tr)}<p class="eyebrow"><time datetime="{e(a["data"])}">{e(data_lunga(a["data"], cx.lang))}</time></p>'
+            f'<h1>{e(a["titolo"])}</h1><p class="lead">{e(a.get("riassunto", ""))}</p></div></section>'
+            f'<section class="sec"><div class="wrap" style="max-width:860px">{img}{testo_ricco(a.get("testo"))}'
+            f'<p style="margin-top:32px"><a class="link" href="{cx.u("notizie/")}">{ic("chev-l")}{e(n["hero"]["titolo"])}</a></p></div></section>')
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["titolo"][:110], "datePublished": a["data"], "inLanguage": cx.lang,
+          "publisher": {"@id": SITE + "/#azienda"}, **({"image": cx.og(a["immagine"])} if a.get("immagine") and meta(a["immagine"]) else {})}
+    return layout(cx, "notizie", "notizie/" + a["slug"] + "/", f'{a["titolo"]} – Cavaleri S.r.l.', (a.get("riassunto") or a["titolo"])[:160], body,
+                  og_img=a.get("immagine") if a.get("immagine") and meta(a["immagine"]) else None, jsonld=[bc_ld(cx, tr), ld])
+
+def p_pagina(cx, pg):
+    tr = [(pg.get("menu") or pg["titolo"], cx.u(pg["slug"] + "/"))]
+    hero = {"eyebrow": pg.get("eyebrow", ""), "titolo": pg["titolo"], "testo": pg.get("intro", ""), "immagine": pg.get("immagine") if pg.get("immagine") and meta(pg.get("immagine")) else None}
+    sez = ""
+    for i, x in enumerate(pg.get("sezioni") or []):
+        im = x.get("immagine") if x.get("immagine") and meta(x.get("immagine")) else None
+        testo = (f'<h2>{e(x["titolo"])}</h2>' if x.get("titolo") else "") + testo_ricco(x.get("testo"))
+        sez += (f'<section class="sec{" sec-alt" if i % 2 else ""}"><div class="wrap {"split" if im else ""}" style="{"" if im else "max-width:860px"}"><div data-reveal>{testo}</div>'
+                + (f'<div data-reveal="2"><figure class="pic r32 card">{cx.pic(im, x.get("titolo") or pg["titolo"], "(max-width:900px) 100vw, 50vw")}</figure></div>' if im else "") + "</div></section>")
+    seo = pg.get("seo") or {}
+    body = page_head(cx, hero, tr, cta=pg.get("cta", True) is not False) + sez + (cta_band(cx, content("home", cx.lang)["cta"]["titolo"], content("home", cx.lang)["cta"]["testo"]) if pg.get("cta", True) is not False else "")
+    return layout(cx, "pagina", pg["slug"] + "/", seo.get("titolo") or f'{pg["titolo"]} – Cavaleri S.r.l.', seo.get("descrizione") or (pg.get("intro") or pg["titolo"])[:160], body,
+                  og_img=hero["immagine"], jsonld=[bc_ld(cx, tr)])
 
 CARRIERE = {
     "it": {"menu": "Lavora con noi", "eyebrow": "Carriere", "titolo": "Lavora con noi", "testo": "Cerchiamo persone affidabili per la strada, il magazzino e l'ufficio. Qui trova le posizioni aperte e può inviarci la sua candidatura.",
@@ -1090,16 +1166,46 @@ def main():
     # feste Dateien
     for f in ("favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "cavaleri-srl-catalogo.pdf"):
         if os.path.exists(os.path.join(S, f)): shutil.copyfile(os.path.join(S, f), os.path.join(D, f))
-    if os.path.isdir(os.path.join(R, "admin")):
-        shutil.copytree(os.path.join(R, "admin"), os.path.join(D, "admin"), dirs_exist_ok=True)
-        try:   # YAML-Bausteine (&anker) auflösen, Hilfsschlüssel entfernen -> sauberes config.yml
-            import yaml
-            cfg = yaml.safe_load(open(os.path.join(R, "admin", "config.yml"), encoding="utf-8"))
-            cfg = {k: v for k, v in cfg.items() if not k.startswith("_")}
-            if os.environ.get("CMS_BRANCH"): cfg["backend"]["branch"] = os.environ["CMS_BRANCH"]
-            open(os.path.join(D, "admin", "config.yml"), "w", encoding="utf-8").write(json.dumps(cfg, ensure_ascii=False, indent=1))
-        except ImportError:
-            print("Hinweis: PyYAML fehlt – admin/config.yml wird unverändert ausgeliefert")
+    # Decap CMS ist abgeschaltet (/admin/ leitet zum Business Center um). admin/config.yml bleibt die Feldbeschreibung
+    # der Inhalte und wird als src/gestione/schema.json für den Inhaltseditor bereitgestellt.
+    try:
+        import yaml
+        cfg = yaml.safe_load(open(os.path.join(R, "admin", "config.yml"), encoding="utf-8"))
+        schema = {"collections": cfg["collections"]}
+        open(os.path.join(SRC, "gestione", "schema.json"), "w", encoding="utf-8").write(json.dumps(schema, ensure_ascii=False, indent=1))
+    except ImportError:
+        print("Hinweis: PyYAML fehlt – vorhandenes src/gestione/schema.json wird verwendet")
+    # Handbuch für Cavaleri als Seite im Business Center (aus docs/MANUALE-BUSINESS-CENTER.md)
+    man_p = os.path.join(R, "docs", "MANUALE-BUSINESS-CENTER.md")
+    if os.path.exists(man_p):
+        def inline(x):
+            x = e(x); x = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", x); x = re.sub(r"\*(.+?)\*", r"<em>\1</em>", x)
+            return re.sub(r"`([^`]+)`", r"<code>\1</code>", x)
+        righe, html_, lista = open(man_p, encoding="utf-8").read().splitlines(), [], None
+        for r_ in righe + [""]:
+            m_ = re.match(r"^(#{1,3}) (.*)", r_); li = re.match(r"^\s*(?:[-*]|\d+\.) (.*)", r_)
+            if lista and not li: html_.append(f"</{lista}>"); lista = None
+            if m_: html_.append(f"<h{len(m_.group(1))}>{inline(m_.group(2))}</h{len(m_.group(1))}>")
+            elif li:
+                tag = "ol" if re.match(r"^\s*\d+\.", r_) else "ul"
+                if not lista: html_.append(f"<{tag}>"); lista = tag
+                html_.append(f"<li>{inline(li.group(1))}</li>")
+            elif r_.strip() == "---": html_.append("<hr>")
+            elif r_.strip(): html_.append(f"<p>{inline(r_)}</p>")
+        os.makedirs(os.path.join(D, "gestione"), exist_ok=True)
+        open(os.path.join(D, "gestione", "manuale.html"), "w", encoding="utf-8").write(
+            '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+            '<title>Manuale – Cavaleri Business Center</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#22324b;max-width:860px;margin:40px auto;padding:0 20px}'
+            'h1,h2,h3{color:#0e1e36}h2{margin-top:2em;padding-top:1em;border-top:1px solid #dfe5ec}code{background:#f3f6f9;padding:1px 5px;border-radius:4px}hr{display:none}'
+            '@media print{h2{break-before:auto}}</style></head><body>' + "".join(html_) + "</body></html>")
+    # Bildwähler des Inhaltseditors: alle Bilder der Website mit kleinster Vorschau
+    libreria = []
+    for nome_ in sorted(MAN):
+        if nome_.startswith("_"): continue
+        mm = meta(nome_)
+        if mm: libreria.append({"nome": nome_, "w": mm["w"], "h": mm["h"], "herkunft": mm.get("herkunft", "foto"), "url": img_url(nome_, min(mm["breiten"]), ".jpg")})
+    os.makedirs(os.path.join(D, "gestione"), exist_ok=True)
+    open(os.path.join(D, "gestione", "libreria.json"), "w", encoding="utf-8").write(json.dumps(libreria, ensure_ascii=False))
     # Business Center (/gestione/) und öffentliche Angebotsseite (/offerta/): statische Dateien, Schrift und Version einsetzen
     versione = hashlib.sha256(b"".join(open(os.path.join(dp, f), "rb").read() for sub in ("gestione", "offerta")
                                           for dp, _, fs in sorted(os.walk(os.path.join(SRC, sub))) for f in sorted(fs))).hexdigest()[:10]
@@ -1128,6 +1234,10 @@ def main():
                  ("collegamenti-marittimi/", p_marittimo(cx)), ("ingrosso-edilizia/", p_edilizia(cx)), ("partner/", p_partner(cx)),
                  ("gallery/", p_gallery(cx)), ("contatti/", p_contatti(cx)), ("preventivo/", p_preventivo(cx)),
                  ("privacy-policy/", p_legale(cx, "privacy")), ("note-legali/", p_legale(cx, "note")), ("lavora-con-noi/", p_carriere(cx))]
+        if notizie_pubblicate(lang):
+            pages.append(("notizie/", p_notizie(cx)))
+            pages += [(f'notizie/{a["slug"]}/', p_articolo(cx, a)) for a in notizie_pubblicate(lang)]
+        pages += [(f'{pg["slug"]}/', p_pagina(cx, pg)) for pg in pagine_pubblicate(lang)]
         pages += [(f'trasporti/{s["id"]}/', p_servizio(cx, s)) for s in content("trasporti", lang)["servizi"]]
         for slug, htm in pages:
             write(f"{p}/{slug}index.html", htm)

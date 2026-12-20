@@ -333,7 +333,7 @@ gallery = {
             "descrizione": "Eine umfangreiche Fotogalerie der Cavaleri S.r.l. und einiger Leistungen unseres qualifizierten Personals: Flotte, Transporte, Einschiffung, Lager, Baustoffe und der neue Standort Catania."},
     "hero": {"eyebrow": "Galerie", "titolo": "Cavaleri in Bildern", "testo": "Eine umfangreiche Fotogalerie der Cavaleri S.r.l. und einiger Leistungen unseres qualifizierten Personals."},
     "categorie": {"tutti": "Alle", "catania": "Neuer Standort Catania", "azienda": "Unternehmen", "flotta": "Flotte", "trasporti": "Transporte", "marittimo": "Seetransport",
-                  "carico": "Be- und Entladen", "legname": "Holz", "edilizia": "Baustoffe", "deposito": "Lager", "storia": "Geschichte", "altre": "Weitere"},
+                  "carico": "Be- und Entladen", "legname": "Holz", "edilizia": "Baustoffe", "deposito": "Lager", "storia": "Geschichte", "altre": "Weitere", "rimorchi": "Anhänger und Auflieger", "persone": "Unser Team", "lavoro": "Arbeitsabläufe"},
     "immagini": [{"didascalia": d} for d in [
         "Der neue Standort in Catania", "Büros und Lagerbereich am Standort Catania",
         "Scania-Zugmaschinen der Cavaleri-Flotte", "Scania-Zugmaschinen aufgereiht auf dem Gelände", "Zugmaschinen in einer Reihe, mit dem Schriftzug „Giovanni“",

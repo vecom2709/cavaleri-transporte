@@ -1,6 +1,6 @@
 # Cavaleri Business Center – Manuale d'uso
 
-*Versione 2 (fase 1: accesso, richieste, clienti, preventivi · fase 2: flotta, sedi, personale, carriere) · Realizzazione: Vecom Design*
+*Versione 3 (fase 1: accesso, richieste, clienti, preventivi · fase 2: flotta, sedi, personale, carriere · fase 3: contenuti del sito, media, Service Center) · Realizzazione: Vecom Design*
 
 Il Business Center è l'area di gestione riservata di Cavaleri S.r.l. Si apre dal browser all'indirizzo **`/gestione/`** del sito (ad esempio `https://www.cavaleri.it/gestione/` dopo la pubblicazione). Funziona su computer, tablet e smartphone. Lingue dell'interfaccia: italiano, tedesco, inglese (selettore in alto a destra).
 
@@ -121,13 +121,47 @@ Archivio interno dei dipendenti: nome, funzione, reparto, sede, contatti, data d
 
 ---
 
-## 10. Partner
+## 10. Contenuti del sito
 
-La gestione dei partner nel Business Center arriva con la fase 3 (contenuti del sito). Fino ad allora la pagina *Partner* del sito resta invariata.
+Tutti i testi e le immagini del sito (home, azienda, trasporti, magazzini, flotta, collegamenti marittimi, edilizia, partner, gallery, contatti, note legali, notizie e pagine aggiuntive) si modificano in **Sito web → Contenuti**.
+
+1. Aprire una pagina dall'elenco. I campi sono ordinati come sul sito; i gruppi si aprono con un clic.
+2. Schede **Italiano / Tedesco / Inglese**: l'italiano contiene tutto (testi, immagini, ordine degli elementi). In tedesco e inglese si traducono solo i testi; un campo vuoto mostra sul sito il testo italiano.
+3. Elenchi (punti di forza, partner, foto della gallery, tappe della storia …): **Aggiungi**, **▲▼** per l'ordine, cestino per eliminare – solo nella scheda Italiano; le traduzioni seguono automaticamente.
+4. **Immagini**: «Scegli immagine» apre la libreria con le immagini del sito e quelle caricate in *Media*.
+5. **Salva bozza**: le modifiche restano interne. Più persone possono preparare modifiche su pagine diverse.
+6. **Anteprima**: crea una versione di prova del sito con tutte le bozze (link «Apri anteprima», circa 1–3 minuti).
+7. **Pubblica modifiche**: il sito viene ricostruito con le bozze (circa 1–3 minuti). Ogni pubblicazione crea una **versione**.
+8. **Versioni**: ogni stato pubblicato si può riportare in bozza e ripubblicare – nulla va perso.
+
+**Partner**: in *Contenuti → Partner e marchi* (nome, logo, sito, tipo/categoria, testo, ordine, «Visibile sul sito»). Inserire solo partnership confermate dall'azienda.
+**Gallery**: categorie disponibili anche *Rimorchi e semirimorchi*, *Il nostro team*, *Al lavoro*; una categoria compare sul sito solo se contiene foto.
+**Notizie**: *Contenuti → Notizie*: data, titolo, riassunto, testo, immagine, «Pubblicata». La pagina *Notizie* e il link nel piè di pagina compaiono dalla prima notizia pubblicata.
+**Pagine aggiuntive**: *Contenuti → Pagine aggiuntive*: indirizzo (es. `trasporto-frigo` → /trasporto-frigo/), titolo, introduzione, immagine, sezioni con testo e immagine, link nel piè di pagina facoltativo. Indirizzi già usati dal sito non sono ammessi.
+Nei testi: una riga vuota separa i paragrafi, `**parola**` scrive in grassetto, `[testo](https://…)` crea un link.
 
 ---
 
-## 11. Utenti e ruoli *(Direzione / Vecom Design)*
+## 11. Media
+
+Libreria di foto, PDF e video del sito. Trascinare i file nella zona di caricamento oppure sceglierli dal computer.
+
+- **Foto** (JPG, PNG, WEBP): vengono ridimensionate e ottimizzate automaticamente nel browser in più formati (WebP e JPEG, fino a 2400 px) – il sito carica sempre la dimensione adatta.
+- **PDF e video MP4**: fino a 5 MB (video più grandi: tramite Vecom Design o YouTube).
+- Per ogni file: testo alternativo e didascalia IT/DE/EN, categoria, indicazione **«Immagine generata/visualizzazione»** – queste immagini vengono contrassegnate sul sito. Pubblicare solo foto reali dell'azienda come foto.
+- Un file usato nei contenuti non può essere eliminato (il sistema indica dove è usato).
+
+---
+
+## 12. Vecom Service Center
+
+- **Richieste di supporto** (tutti gli utenti): domanda o segnalazione a Vecom Design con priorità; arriva per e-mail a Vecom Design (se la posta è configurata) e come notifica. Lo stato e la risposta sono visibili nella richiesta.
+- **Documentazione**: questo manuale e i contatti di Vecom Design; stato del contratto di assistenza. Servizi a pagamento solo secondo accordo scritto.
+- Solo per Vecom Design: **stato del sistema** (database, configurazione, ultimo backup), **registro errori**, **backup** (backup manuale, download, ripristino con conferma «RIPRISTINA» – prima viene salvata una copia di sicurezza).
+
+---
+
+## 13. Utenti e ruoli *(Direzione / Vecom Design)*
 
 - **Invita utente**: nome, e-mail, ruolo, sede (vuota = tutte le sedi), lingua. Il sistema crea il link di invito (inviato anche per e-mail se la posta è configurata).
 - **Sospendi / Riattiva**, **Nuovo link di accesso** (password dimenticata), **Azzera 2FA** (telefono perso).
@@ -137,7 +171,7 @@ Tutti i permessi sono controllati sul server, non solo nell'interfaccia.
 
 ---
 
-## 12. Impostazioni *(Direzione / Vecom Design)*
+## 14. Impostazioni *(Direzione / Vecom Design)*
 
 - **Dati aziendali**: compaiono nel PDF dei preventivi (inserire solo dati confermati: REA, PEC, capitale sociale ecc.).
 - **Preventivi**: prefisso, IVA predefinita, validità, condizioni di pagamento, note IVA disponibili, note standard.
@@ -147,22 +181,22 @@ Tutti i permessi sono controllati sul server, non solo nell'interfaccia.
 
 ---
 
-## 13. Registro attività *(Direzione / Vecom Design)*
+## 15. Registro attività *(Direzione / Vecom Design)*
 
 Ogni operazione rilevante (accessi, modifiche, approvazioni, invii, download di documenti, impostazioni) viene registrata con data, utente e indirizzo IP. Il registro non si può modificare.
 
 ---
 
-## 14. Protezione dei dati
+## 16. Protezione dei dati
 
 - I dati sono salvati nel database del progetto Netlify di Cavaleri. La regione di conservazione e il contratto per il trattamento dei dati (DPA) con Netlify vanno indicati nell'informativa privacy prima dell'uso con dati reali.
 - Documenti e allegati sono privati: nessun indirizzo pubblico, download solo dopo l'accesso e con il permesso corretto.
 - Sicurezza: password cifrate (scrypt), verifica in due passaggi obbligatoria, cookie di sessione protetti, protezione contro richieste esterne (CSRF), blocco dopo tentativi errati, registro attività.
-- **Backup automatico ogni notte** (ultimi 30 giorni conservati, comprese flotta, sedi, personale e carriere). Il ripristino viene eseguito da Vecom Design su richiesta.
+- **Backup automatico ogni notte** (ultimi 30 giorni conservati, compresi flotta, sedi, personale, carriere, contenuti del sito con tutte le versioni e l'elenco dei media; i file stessi restano nell'archivio protetto). Il ripristino viene eseguito da Vecom Design su richiesta.
 
 ---
 
-## 15. Assistenza
+## 17. Assistenza
 
 Vecom Design · kontakt@vecom-design.it
 

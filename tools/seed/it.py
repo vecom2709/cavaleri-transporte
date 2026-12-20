@@ -481,7 +481,7 @@ gallery = {
     "hero": {"immagine": "gallery-01", "eyebrow": "Gallery", "titolo": "Cavaleri in immagini",
              "testo": "Un'ampia fotogallery della Cavaleri S.r.l. e di alcuni dei servizi posti in essere dal nostro personale qualificato."},
     "categorie": {"tutti": "Tutti", "catania": "Nuova sede Catania", "azienda": "Azienda", "flotta": "Flotta", "trasporti": "Trasporti", "marittimo": "Trasporto marittimo",
-                  "carico": "Carico e scarico", "legname": "Legname", "edilizia": "Materiali edili", "deposito": "Deposito", "storia": "Storia", "altre": "Altre"},
+                  "carico": "Carico e scarico", "legname": "Legname", "edilizia": "Materiali edili", "deposito": "Deposito", "storia": "Storia", "altre": "Altre", "rimorchi": "Rimorchi e semirimorchi", "persone": "Il nostro team", "lavoro": "Al lavoro"},
     "immagini": [{"img": g[0], "cat": g[1], "didascalia": g[2]} for g in GALLERIA],
     "video": [{"src": "piazzale", "poster": "piazzale-poster", "cat": ["azienda", "flotta"], "didascalia": "Il piazzale Cavaleri"}],
     "nota": "Tutte le immagini di questa pagina sono fotografie dell'azienda.",

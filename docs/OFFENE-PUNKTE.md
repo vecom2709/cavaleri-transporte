@@ -74,3 +74,9 @@ Die beiden Originalfotos (1000119856.jpg, 1000119857.jpg) liegen unverändert in
 - **Echte Angaben** für Catania (Adresse, Telefon, Öffnungszeiten) trägt Cavaleri im Business Center ein und gibt sie dort frei.
 - **Fahrzeugdaten und -fotos** nur von Cavaleri (keine Flottengröße erfinden; nur echte Fotos des jeweiligen Fahrzeugs veröffentlichen).
 - **Stellenanzeigen** formuliert Cavaleri; Vecom kann Texte vorschlagen, veröffentlicht werden sie erst nach Freigabe.
+
+## Business Center (Etappe 3) – Einrichtung für die Online-Veröffentlichung
+
+- Netlify-Projekt mit GitHub verbinden (bisher manuelle Deploys vom PC); danach baut Netlify bei jeder Veröffentlichung.
+- Umgebungsvariablen `CAV_EXPORT_TOKEN`, `CAV_EXPORT_URL`, `CAV_BUILD_HOOK`; für die Vorschau Zweig `anteprima`, `CAV_BUILD_HOOK_ANTEPRIMA`, `CAV_URL_ANTEPRIMA`; optional `CAV_WEBHOOK_SECRET` + Deploy-Benachrichtigung.
+- Ab dann ist die Datenbank die Quelle der Inhalte – Inhaltsänderungen nur noch im Business Center (nicht mehr in `content/*.json`).

@@ -1,4 +1,7 @@
-# Gestione contenuti – Cavaleri S.r.l. (Decap CMS)
+# Feldbeschreibung der Website-Inhalte – Cavaleri S.r.l.
+# Seit Etappe 3 bearbeitet der Business Center (/gestione/ → Contenuti) die Inhalte anhand dieser Datei;
+# Decap CMS (/admin/) ist abgeschaltet und leitet zum Business Center um. Die Blöcke backend/media bleiben nur zur Dokumentation.
+# (bisher: Gestione contenuti – Decap CMS)
 # Ogni modifica viene salvata come versione nel repository: nulla va perso e ogni stato
 # precedente si può ripristinare. Dopo la pubblicazione Netlify ricostruisce il sito.
 backend:
@@ -27,7 +30,7 @@ i18n:
 
 # Bausteine
 _img: &img {label: "Immagine", name: immagine, widget: image, required: false, i18n: duplicate,
-  hint: "Nome di un'immagine della libreria (es. flotta-scania) oppure carica una nuova foto (JPG/PNG, min. 1600 px di larghezza)."}
+  hint: "Scegliere un'immagine della libreria; nuove foto si caricano in «Media» (min. 1600 px di larghezza)."}
 _seo: &seo {label: "SEO (Google)", name: seo, widget: object, collapsed: true, i18n: true, fields: [
   {label: "Titolo pagina (max 65 caratteri)", name: titolo, widget: string, i18n: true},
   {label: "Descrizione (max 160 caratteri)", name: descrizione, widget: text, i18n: true}]}
@@ -279,7 +282,8 @@ collections:
           - {label: "Titolo partner", name: partner_titolo, widget: string, i18n: true}
           - {label: "Partner", name: partner, widget: list, i18n: true, hint: "Aggiungere solo partnership confermate dall'azienda.", fields: [
               {label: ID, name: id, widget: string, i18n: duplicate}, {label: Nome, name: nome, widget: string, i18n: duplicate}, {label: Logo, name: logo, widget: image, i18n: duplicate},
-              {label: "Sito ufficiale", name: url, widget: string, required: false, i18n: duplicate}, {label: Tipo, name: tipo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true}]}
+              {label: "Sito ufficiale", name: url, widget: string, required: false, i18n: duplicate}, {label: "Tipo / categoria", name: tipo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true},
+              {label: "Visibile sul sito", name: visibile, widget: boolean, required: false, default: true, i18n: duplicate}]}
           - {label: "Testi marchi", name: marchi, widget: object, collapsed: true, i18n: true, fields: [{label: Sopratitolo, name: eyebrow, widget: string, i18n: true}, {label: Titolo, name: titolo, widget: string, i18n: true}, {label: Testo, name: testo, widget: text, i18n: true}, {label: "Link sito", name: visita, widget: string, i18n: true}]}
           - {label: "Marchi trattati", name: elenco_marchi, widget: list, i18n: true, fields: [
               {label: ID, name: id, widget: string, i18n: duplicate}, {label: Nome, name: nome, widget: string, i18n: duplicate}, {label: Logo, name: logo, widget: image, i18n: duplicate},
@@ -297,14 +301,16 @@ collections:
               {label: Tutti, name: tutti, widget: string, i18n: true}, {label: "Nuova sede Catania", name: catania, widget: string, i18n: true}, {label: Azienda, name: azienda, widget: string, i18n: true}, {label: Flotta, name: flotta, widget: string, i18n: true},
               {label: Trasporti, name: trasporti, widget: string, i18n: true}, {label: "Trasporto marittimo", name: marittimo, widget: string, i18n: true}, {label: "Carico e scarico", name: carico, widget: string, i18n: true},
               {label: Legname, name: legname, widget: string, i18n: true}, {label: "Materiali edili", name: edilizia, widget: string, i18n: true}, {label: Deposito, name: deposito, widget: string, i18n: true},
+              {label: "Rimorchi e semirimorchi", name: rimorchi, widget: string, required: false, i18n: true}, {label: "Il nostro team", name: persone, widget: string, required: false, i18n: true},
+              {label: "Al lavoro", name: lavoro, widget: string, required: false, i18n: true},
               {label: Storia, name: storia, widget: string, i18n: true}, {label: Altre, name: altre, widget: string, i18n: true}]}
           - {label: "Foto", name: immagini, widget: list, i18n: true, hint: "Solo fotografie reali dell'azienda.", fields: [
               {label: Immagine, name: img, widget: image, i18n: duplicate},
-              {label: Categorie, name: cat, widget: select, multiple: true, options: [catania, azienda, flotta, trasporti, marittimo, carico, legname, edilizia, deposito, storia, altre], i18n: duplicate},
+              {label: Categorie, name: cat, widget: select, multiple: true, options: [catania, azienda, flotta, rimorchi, trasporti, marittimo, carico, legname, edilizia, deposito, persone, lavoro, storia, altre], i18n: duplicate},
               {label: Didascalia, name: didascalia, widget: string, i18n: true}]}
           - {label: "Video", name: video, widget: list, i18n: true, fields: [
-              {label: "File video (nome in static/media, senza estensione)", name: src, widget: string, i18n: duplicate}, {label: "Immagine di anteprima", name: poster, widget: image, i18n: duplicate},
-              {label: Categorie, name: cat, widget: select, multiple: true, options: [catania, azienda, flotta, trasporti, marittimo, carico, legname, edilizia, deposito, storia, altre], i18n: duplicate},
+              {label: "File video (nome in static/media, senza estensione – gestito da Vecom Design)", name: src, widget: string, i18n: duplicate}, {label: "Immagine di anteprima", name: poster, widget: image, i18n: duplicate},
+              {label: Categorie, name: cat, widget: select, multiple: true, options: [catania, azienda, flotta, rimorchi, trasporti, marittimo, carico, legname, edilizia, deposito, persone, lavoro, storia, altre], i18n: duplicate},
               {label: Didascalia, name: didascalia, widget: string, i18n: true}]}
           - {label: "Nota", name: nota, widget: string, i18n: true}
       - name: contatti
@@ -334,3 +340,46 @@ collections:
               {label: Sezioni, name: sezioni, widget: list, i18n: true, field: {label: Sezione, name: s, widget: list, field: {label: "Titolo / testo", name: t, widget: text}}}]}
           - {label: "Note legali", name: note, widget: object, i18n: true, fields: [{label: Titolo, name: titolo, widget: string, i18n: true}, {label: "Descrizione SEO", name: seo, widget: string, i18n: true},
               {label: Sezioni, name: sezioni, widget: list, i18n: true, field: {label: Sezione, name: s, widget: list, field: {label: "Titolo / testo", name: t, widget: text}}}]}
+
+  - name: aggiuntivi
+    label: "Notizie e pagine aggiuntive"
+    description: "Notizie dell'azienda e pagine nuove (es. una pagina per un servizio o un evento)."
+    files:
+      - name: notizie
+        label: "Notizie"
+        file: content/notizie.json
+        format: json
+        i18n: true
+        fields:
+          - *seo
+          - {label: "Intestazione", name: hero, widget: object, i18n: true, fields: [{label: "Sopratitolo", name: eyebrow, widget: string, required: false, i18n: true}, {label: "Titolo", name: titolo, widget: string, i18n: true}, {label: "Testo", name: testo, widget: text, i18n: true}]}
+          - {label: "Articoli", name: articoli, widget: list, i18n: true, hint: "Solo notizie vere e confermate dall'azienda. Testo: righe vuote separano i paragrafi; link con [testo](https://…).", fields: [
+              {label: "Indirizzo (slug)", name: slug, widget: string, i18n: duplicate, hint: "Solo lettere minuscole, numeri e trattini, es. nuova-sede-catania."},
+              {label: "Data (AAAA-MM-GG)", name: data, widget: string, i18n: duplicate},
+              {label: "Pubblicata", name: pubblicata, widget: boolean, required: false, default: false, i18n: duplicate},
+              {label: "Titolo", name: titolo, widget: string, i18n: true},
+              {label: "Riassunto", name: riassunto, widget: text, i18n: true},
+              {label: "Testo", name: testo, widget: text, i18n: true},
+              {label: "Immagine", name: immagine, widget: image, required: false, i18n: duplicate},
+              {label: "Didascalia immagine", name: didascalia, widget: string, required: false, i18n: true}]}
+      - name: pagine
+        label: "Pagine aggiuntive"
+        file: content/pagine.json
+        format: json
+        i18n: true
+        fields:
+          - {label: "Pagine", name: pagine, widget: list, i18n: true, hint: "Ogni pagina appare all'indirizzo /slug/ (IT) e /de/slug/, /en/slug/.", fields: [
+              {label: "Indirizzo (slug)", name: slug, widget: string, i18n: duplicate, hint: "Solo lettere minuscole, numeri e trattini. Non usare indirizzi già esistenti."},
+              {label: "Pubblicata", name: pubblicata, widget: boolean, required: false, default: false, i18n: duplicate},
+              {label: "Link nel piè di pagina", name: footer, widget: boolean, required: false, default: false, i18n: duplicate},
+              {label: "Titolo nel menu / piè di pagina", name: menu, widget: string, i18n: true},
+              *seo,
+              {label: "Sopratitolo", name: eyebrow, widget: string, required: false, i18n: true},
+              {label: "Titolo", name: titolo, widget: string, i18n: true},
+              {label: "Introduzione", name: intro, widget: text, required: false, i18n: true},
+              {label: "Immagine principale", name: immagine, widget: image, required: false, i18n: duplicate},
+              {label: "Sezioni", name: sezioni, widget: list, i18n: true, fields: [
+                {label: "Titolo", name: titolo, widget: string, required: false, i18n: true},
+                {label: "Testo", name: testo, widget: text, i18n: true},
+                {label: "Immagine", name: immagine, widget: image, required: false, i18n: duplicate}]},
+              {label: "Mostra invito a richiedere un preventivo", name: cta, widget: boolean, required: false, default: true, i18n: duplicate}]}

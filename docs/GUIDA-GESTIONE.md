@@ -1,3 +1,5 @@
+> **Hinweis (20.12.2026):** Decap CMS (/admin/) ist abgeschaltet. Inhalte werden jetzt im **Cavaleri Business Center** unter *Sito web → Contenuti* gepflegt (Entwurf, Vorschau, Veröffentlichen, Versionen) – siehe `docs/MANUALE-BUSINESS-CENTER.md`, Kapitel 10–11. Der folgende Text beschreibt den früheren Ablauf und bleibt zur Nachvollziehbarkeit erhalten.
+
 # Guida rapida – gestione del sito Cavaleri
 
 **Accesso:** www.cavaleri.it/admin → «Accedi con GitHub». Serve un account GitHub abilitato da Vecom Design.

@@ -177,6 +177,55 @@ await q2("UPDATE candidature SET conserva_fino = current_date - 1");
 assert.equal(await pulisciCandidature(), 1); assert.equal((await v2("GET", "/candidature")).d.candidature.length, 0);
 assert.equal((await q2("SELECT count(*)::int AS n FROM documenti WHERE ambito = 'candidatura'"))[0].n, 0); ok("Bewerbung nach Aufbewahrungsfrist samt Lebenslauf gelöscht (DSGVO)");
 
+// 9 Etappe 3: Website-Inhalte, Medien, Service Center
+const ci = await v2("GET", "/contenuti"); assert.equal(ci.status, 200); assert.ok(ci.d.contenuti.length >= 13); ok("Inhalte aus der Website übernommen (" + ci.d.contenuti.length + " Dateien)");
+const home = (await v2("GET", "/contenuti/home")).d; assert.equal(home.versione, 1); assert.ok(home.dati.it.hero);
+const nuovoHome = JSON.parse(JSON.stringify(home.dati)); nuovoHome.it.hero.titolo = "Titolo di prova Business Center";
+assert.equal((await v2("PUT", "/contenuti/home", { dati: { it: { x: "<script>alert(1)</script>" } } })).status, 422); ok("Skript in Inhalten abgelehnt");
+assert.equal((await v2("PUT", "/contenuti/home", { dati: { fr: {} } })).status, 422);
+assert.equal((await v2("PUT", "/contenuti/home", { dati: nuovoHome })).status, 200);
+assert.equal((await r2("GET", "/contenuti/home")).status, 200); ok("Entwurf gespeichert; Rolle Redaktion darf Inhalte bearbeiten");
+process.env.CAV_EXPORT_TOKEN = "e".repeat(32);
+assert.equal((await anon("GET", "/interno/esporta")).status, 404);
+const exp0 = await api(new Request(ORIGINE + "/api/v1/interno/esporta", { headers: { "x-cav-export": "e".repeat(32) } }), {}); const e0 = await exp0.json();
+assert.notEqual(e0.contenuti.home.it.hero.titolo, "Titolo di prova Business Center"); ok("Export ohne Schlüssel gesperrt; veröffentlicht ≠ Entwurf");
+const expB = await (await api(new Request(ORIGINE + "/api/v1/interno/esporta?stato=bozza", { headers: { "x-cav-export": "e".repeat(32) } }), {})).json();
+assert.equal(expB.contenuti.home.it.hero.titolo, "Titolo di prova Business Center"); ok("Vorschau-Export enthält den Entwurf");
+const pubC = await v2("POST", "/contenuti/pubblica", { nota: "Test" }); assert.equal(pubC.status, 200); assert.deepEqual(pubC.d.chiavi, ["home"]); assert.equal(pubC.d.stato, "non_configurata");
+const home2 = (await v2("GET", "/contenuti/home")).d; assert.equal(home2.versione, 2); assert.equal(home2.ha_bozza, false); ok("Veröffentlicht (Version 2, Build-Hook noch nicht eingerichtet)");
+assert.equal((await v2("POST", "/contenuti/pubblica", {})).status, 422);
+assert.equal((await v2("POST", "/contenuti/home/ripristina", { versione: 1 })).status, 200);
+assert.notEqual((await v2("GET", "/contenuti/home")).d.dati.it.hero.titolo, "Titolo di prova Business Center"); ok("Version 1 in den Entwurf zurückgeholt");
+await v2("POST", "/contenuti/home/scarta");
+// Medien
+const WEBP = Buffer.from("UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoEAAMAAUAmJaACdLoB+AADsAD+98Rf/ziWOp3d2f/xZyMR2XgAAA==", "base64");
+const JPG = Buffer.from("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==", "base64");
+const mf = new FormData(); mf.append("tipo", "immagine"); mf.append("larghezza", "4"); mf.append("altezza", "3"); mf.append("titolo_it", "Foto prova"); mf.append("categoria", "flotta");
+mf.append("file_480_webp", new File([WEBP], "a.webp")); mf.append("file_480_jpg", new File([JPG], "a.jpg"));
+const mu = await v2("POST", "/media", mf); assert.equal(mu.status, 200, JSON.stringify(mu.d)); const mnome = mu.d.nome;
+const mfBad = new FormData(); mfBad.append("tipo", "immagine"); mfBad.append("file_480_webp", new File([JPG], "a.webp")); mfBad.append("file_480_jpg", new File([JPG], "a.jpg"));
+assert.equal((await v2("POST", "/media", mfBad)).status, 415); ok("Bild hochgeladen; falsches Format abgelehnt");
+const ml = (await v2("GET", "/media")).d.media; const mm = ml.find((x) => x.nome === mnome); assert.ok(mm.varianti[0].webp);
+const mediaFn = (await import("../netlify/functions/media.mjs")).default;
+const mres = await mediaFn(new Request(ORIGINE + "/m/" + mm.varianti[0].webp)); assert.equal(mres.status, 200); assert.equal(mres.headers.get("content-type"), "image/webp");
+assert.equal((await mediaFn(new Request(ORIGINE + "/m/../../etc/passwd"))).status, 404); ok("Öffentliche Auslieferung /m/ mit sicheren Namen");
+const conImg = JSON.parse(JSON.stringify(home.dati)); conImg.it.hero.immagine = mnome;
+await v2("PUT", "/contenuti/home", { dati: conImg });
+assert.equal((await v2("DELETE", "/media/" + mm.id)).status, 409); ok("Verwendetes Bild kann nicht gelöscht werden");
+const exp2 = await (await api(new Request(ORIGINE + "/api/v1/interno/esporta?stato=bozza", { headers: { "x-cav-export": "e".repeat(32) } }), {})).json();
+assert.ok(exp2.media[mnome] && exp2.media[mnome].urls["480.webp"].startsWith("/m/")); ok("Export liefert Medien-Liste für den Build");
+await v2("POST", "/contenuti/home/scarta");
+assert.equal((await v2("DELETE", "/media/" + mm.id)).status, 200); ok("Unbenutztes Bild gelöscht");
+// Service Center
+const sst = await v2("GET", "/service/stato"); assert.equal(sst.status, 200); assert.ok(sst.d.conteggi.contenuti >= 13);
+assert.equal((await r2("GET", "/service/stato")).status, 403); ok("Systemzustand nur für Vecom Design");
+const sup = await r2("POST", "/supporto", { oggetto: "Domanda", testo: "Come si pubblica?", priorita: "normale" }); assert.equal(sup.status, 200);
+assert.equal((await r2("GET", "/supporto")).d.richieste.length, 1); assert.equal((await v2("GET", "/supporto")).d.richieste.length, 1);
+assert.equal((await v2("PATCH", "/supporto/" + sup.d.id, { stato: "risolta", risposta: "Con il pulsante Pubblica." })).status, 200);
+assert.equal((await r2("PATCH", "/supporto/" + sup.d.id, { stato: "chiusa" })).status, 403); ok("Supportanfrage an Vecom Design mit Antwort");
+const { q: q3 } = await import("../netlify/server/db.mjs"); await q3("INSERT INTO errori (metodo, percorso, messaggio) VALUES ('GET','/x','prova')");
+assert.equal((await v2("GET", "/service/errori")).d.errori.length >= 1, true); ok("Fehlerprotokoll");
+
 // 7 Datensicherung und Wiederherstellung
 const { eseguiBackup } = await import("../netlify/server/backup.mjs");
 const bk = await eseguiBackup(); assert.ok(bk.byte > 500); ok(`Sicherung erstellt (${bk.righe.preventivi} Angebote, ${bk.righe.clienti} Kunden)`);

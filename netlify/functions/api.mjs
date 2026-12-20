@@ -9,8 +9,11 @@ import crm from "../server/rotte/crm.mjs";
 import preventivi from "../server/rotte/preventivi.mjs";
 import operativo from "../server/rotte/operativo.mjs";
 import carriere from "../server/rotte/carriere.mjs";
+import contenuti from "../server/rotte/contenuti.mjs";
+import service from "../server/rotte/service.mjs";
+import { q } from "../server/db.mjs";
 
-const ROTTE = [...auth, ...amministrazione, ...rotteSetup, ...crm, ...preventivi, ...operativo, ...carriere].map(([metodo, schema, fn, accesso]) => {
+const ROTTE = [...auth, ...amministrazione, ...rotteSetup, ...crm, ...preventivi, ...operativo, ...carriere, ...contenuti, ...service].map(([metodo, schema, fn, accesso]) => {
   const nomi = []; const re = new RegExp("^" + schema.replace(/:(\w+)/g, (_, n) => { nomi.push(n); return "([^/]+)"; }) + "$");
   return { metodo, re, nomi, fn, accesso };
 });
@@ -37,6 +40,7 @@ export default async (req, ctx) => {
   } catch (e) {
     if (e instanceof Errore) return json({ ok: false, errore: e.codice, campi: e.campi }, e.status);
     console.error("Business Center:", req.method, via, e);
+    q("INSERT INTO errori (metodo, percorso, messaggio, dettagli) VALUES ($1,$2,$3,$4)", [req.method, via.slice(0, 200), String(e?.message || e).slice(0, 500), String(e?.stack || "").slice(0, 3000)]).catch(() => {});
     return json({ ok: false, errore: "server" }, 500);
   }
 };

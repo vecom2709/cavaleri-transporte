@@ -16,6 +16,9 @@ import { ElencoFlotta, DettaglioVeicolo } from "./pagine/flotta.js";
 import Sedi from "./pagine/sedi.js";
 import { ElencoPersonale, DettaglioDipendente } from "./pagine/personale.js";
 import { Carriere, DettaglioCandidatura } from "./pagine/carriere.js";
+import { ElencoContenuti, EditorContenuto } from "./pagine/contenuti.js";
+import Media from "./pagine/media.js";
+import Service from "./pagine/service.js";
 
 const percorso = () => (location.hash.replace(/^#/, "") || "/").split("?")[0];
 function usePercorso() {
@@ -121,10 +124,14 @@ const VOCI = [
   { h: "/sedi", k: "nav_sedi", i: "magazzino", perm: "sedi.vedi" },
   { h: "/personale", k: "nav_personale", i: "persone", perm: "personale.vedi" },
   { h: "/carriere", k: "nav_carriere", i: "valigia", perm: "carriere.gestisci" },
+  { gruppo: "gruppo_sito" },
+  { h: "/contenuti", k: "nav_contenuti", i: "doc", perm: "contenuti.modifica" },
+  { h: "/media", k: "nav_media", i: "immagine", perm: "media.gestisci" },
   { gruppo: "gruppo_amministrazione" },
   { h: "/utenti", k: "nav_utenti", i: "chiave", perm: "utenti.gestisci" },
   { h: "/impostazioni", k: "nav_impostazioni", i: "ingranaggio", perm: "impostazioni.modifica" },
   { h: "/registro", k: "nav_registro", i: "lista", perm: "registro.vedi" },
+  { h: "/service", k: "nav_service", i: "cuffie" },
 ];
 const puo = (u, p) => !p || u.permessi.includes("*") || u.permessi.includes(p);
 
@@ -185,6 +192,10 @@ function Pagina({ p, utente, onAggiornaUtente, onNotifiche }) {
   if (p === "/utenti") return nega("utenti.gestisci") || html`<${Utenti} utente=${utente} />`;
   if (p === "/impostazioni") return nega("impostazioni.modifica") || html`<${Impostazioni} />`;
   if (p === "/registro") return nega("registro.vedi") || html`<${Registro} />`;
+  if (p === "/contenuti") return nega("contenuti.modifica") || html`<${ElencoContenuti} />`;
+  if ((m = p.match(/^\/contenuti\/([a-z0-9_-]+)$/))) return nega("contenuti.modifica") || html`<${EditorContenuto} chiave=${m[1]} key=${m[1]} />`;
+  if (p === "/media") return nega("media.gestisci") || html`<${Media} />`;
+  if (p === "/service") return html`<${Service} utente=${utente} />`;
   if (p === "/profilo") return html`<${Profilo} utente=${utente} onAggiorna=${onAggiornaUtente} />`;
   return html`<div class="vuoto">404</div>`;
 }

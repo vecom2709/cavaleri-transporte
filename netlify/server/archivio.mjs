@@ -37,6 +37,7 @@ export function tipoFile(b) {
   if (h.slice(0, 4).toString() === "RIFF" && h.slice(8, 12).toString() === "WEBP") return "image/webp";
   if (h.slice(4, 8).toString() === "ftyp" && /hei|mif|avi/.test(h.slice(8, 12).toString())) return "image/heic";
   if (h[0] === 0x50 && h[1] === 0x4b && h[2] === 3 && h[3] === 4) return "application/zip"; // docx/xlsx
+  if (h.slice(4, 8).toString() === "ftyp" && /isom|mp4|avc1|M4V|iso[2-6]|dash/.test(h.slice(8, 12).toString())) return "video/mp4";
   if (h.slice(0, 8).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]))) return "application/msword"; // .doc (altes Office-Format)
   return null;
 }

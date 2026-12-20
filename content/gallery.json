@@ -22,7 +22,10 @@
    "edilizia": "Materiali edili",
    "deposito": "Deposito",
    "storia": "Storia",
-   "altre": "Altre"
+   "altre": "Altre",
+   "rimorchi": "Rimorchi e semirimorchi",
+   "persone": "Il nostro team",
+   "lavoro": "Al lavoro"
   },
   "immagini": [
    {
@@ -419,7 +422,10 @@
    "edilizia": "Baustoffe",
    "deposito": "Lager",
    "storia": "Geschichte",
-   "altre": "Weitere"
+   "altre": "Weitere",
+   "rimorchi": "Anhänger und Auflieger",
+   "persone": "Unser Team",
+   "lavoro": "Arbeitsabläufe"
   },
   "immagini": [
    {
@@ -596,7 +602,10 @@
    "edilizia": "Building materials",
    "deposito": "Depot",
    "storia": "History",
-   "altre": "Other"
+   "altre": "Other",
+   "rimorchi": "Trailers",
+   "persone": "Our team",
+   "lavoro": "At work"
   },
   "immagini": [
    {

@@ -7,7 +7,7 @@ import { invia, configSmtp } from "../posta.mjs";
 
 export const PERMESSI = ["panoramica", "richieste.vedi", "richieste.modifica", "clienti.vedi", "clienti.modifica", "clienti.esporta",
   "preventivi.vedi", "preventivi.modifica", "preventivi.approva", "preventivi.invia", "flotta.vedi", "flotta.modifica", "sedi.vedi", "sedi.modifica",
-  "personale.vedi", "personale.modifica", "carriere.gestisci", "contenuti.modifica", "media.gestisci", "utenti.gestisci", "impostazioni.modifica", "registro.vedi"];
+  "personale.vedi", "personale.modifica", "carriere.gestisci", "contenuti.modifica", "media.gestisci", "utenti.gestisci", "impostazioni.modifica", "registro.vedi", "service.gestisci"];
 const SEDI = ["caltanissetta", "catania"];
 const base = (req) => new URL(req.url).origin;
 

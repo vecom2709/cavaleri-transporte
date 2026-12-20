@@ -5,7 +5,7 @@ import { q, tx } from "./db.mjs";
 import { salva, elenco, elimina } from "./archivio.mjs";
 
 export const TABELLE = ["ruoli", "utenti", "impostazioni", "clienti", "contatti", "richieste", "preventivi", "preventivi_eventi", "comunicazioni", "documenti", "notifiche", "registro",
-  "veicoli", "manutenzioni", "sedi", "dipendenti", "posizioni", "candidature"];
+  "veicoli", "manutenzioni", "sedi", "dipendenti", "posizioni", "candidature", "contenuti", "contenuti_versioni", "media", "supporto"];
 const TENERE = 30;
 
 export async function eseguiBackup() {
@@ -31,7 +31,7 @@ export async function ripristina(dati) {
         const vals = cols.map((c) => (r[c] !== null && typeof r[c] === "object" ? JSON.stringify(r[c]) : r[c]));
         await k.q(`INSERT INTO ${t} (${cols.join(",")}) VALUES (${cols.map((_, i) => "$" + (i + 1)).join(",")})`, vals);
       }
-      if (t !== "impostazioni") await k.q(`SELECT setval(pg_get_serial_sequence('${t}', 'id'), coalesce((SELECT max(id) FROM ${t}), 0) + 1, false)`);
+      if (!["impostazioni", "contenuti"].includes(t)) await k.q(`SELECT setval(pg_get_serial_sequence('${t}', 'id'), coalesce((SELECT max(id) FROM ${t}), 0) + 1, false)`);
     }
   });
 }
