@@ -524,7 +524,7 @@ def layout(cx, key, slug, title, desc, body, og_img=None, jsonld=None, alt_slug=
 <p class="ft-sedi"><a href="{cx.u("magazzini")}">{ic("pin")}{e(g["footer"].get("sedi", ""))}</a></p>
 <div class="ft-social">{soc}</div></div>
 </div><div class="wrap ft-bot"><span>© {year} {e(d_["ragione_sociale"])} · {e(cx.ui["piva"])} {e(d_["piva"])} · {e(g["footer"]["diritti"])}</span>
-<nav aria-label="Legal"><a href="{cx.u("privacy")}">{e(g["footer"]["privacy"])}</a><a href="{cx.u("note")}">{e(g["footer"]["note"])}</a><a href="https://www.vecom-design.it" rel="noopener" target="_blank">{e(g["footer"]["crediti"])}</a></nav></div></footer>
+<nav aria-label="Legal"><a href="{cx.u("privacy")}">{e(g["footer"]["privacy"])}</a><a href="{cx.u("note")}">{e(g["footer"]["note"])}</a><a class="ft-area" href="/gestione/" rel="nofollow">{ic("scudo")}{e({"it": "Area riservata", "de": "Mitarbeiterbereich", "en": "Staff login"}[cx.lang])}</a><a href="https://www.vecom-design.it" rel="noopener" target="_blank">{e(g["footer"]["crediti"])}</a></nav></div></footer>
 {lb_dialog(cx)}
 <script type="application/json" id="i18n">{json.dumps(i18n, ensure_ascii=False).replace("</", "<\\/")}</script>
 </body></html>"""
